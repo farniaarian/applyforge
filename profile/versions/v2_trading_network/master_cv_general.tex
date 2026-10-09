@@ -1,0 +1,110 @@
+\documentclass[11pt,a4paper,sans]{moderncv}
+
+% ModernCV theme
+\moderncvstyle{classic}
+\moderncvcolor{blue}
+
+% Character encoding
+\usepackage[utf8]{inputenc}
+\usepackage[scale=0.82]{geometry}
+
+% Personal Information
+\name{Arian}{Farnia}
+\title{B.Sc. in Computer Science | Software \& Computer Vision Engineer}
+\address{Tehran, Iran / Muscat, Oman (Resident)}{Family Base: Ulm, Baden-Württemberg, Germany}{}
+\phone[mobile]{+98~912~000~0000} % Replace with actual phone if preferred
+\email{arian2012f@gmail.com}
+\social[github]{ArianFR}
+
+\begin{document}
+
+\makecvtitle
+
+\section{Professional Summary}
+Results-driven Computer Science graduate with strong mathematical, algorithmic, and computer vision competencies, alongside 2+ years of software development experience in Python. Proven track record in developing complex computational pipelines, including a medical ultrasound motion-tracking system utilizing Lucas-Kanade optical flow and SVD. Seeking a Master of Science program in Germany to specialize in Cognitive Systems, Artificial Intelligence, and Advanced Software Engineering.
+
+\section{Education}
+\cventry{2020--2024}{Bachelor of Science in Computer Science}{Islamic Azad University, Science and Research Branch (IAU-SRB)}{Tehran, Iran}{}{%
+\begin{itemize}
+    \item \textbf{Cumulative GPA:} 15.67 / 20.00 (German Bavarian Equivalent: \textbf{2.3} -- Classification: \textit{Gut / Good}).
+    \item \textbf{Accreditation:} Status \textbf{H+} in Anabin (Fully recognized institution of higher education in Germany).
+    \item \textbf{Core Theory:} Design \& Analysis of Algorithms, Data Structures, Automata \& Formal Languages, Linear Algebra, Discrete Math, Differential Equations, Probability \& Statistics.
+    \item \textbf{Core Systems \& AI:} Artificial Intelligence, Machine Learning Project, Software Engineering, Database Systems, Computer Networks, Operating Systems, Computer Architecture.
+\end{itemize}}
+
+\section{Professional Experience}
+\cventry{2022--Present}{Software \& Backend Developer}{Freelance \& Collaborative Engineering}{Tehran, Iran}{}{%
+\begin{itemize}
+    \item Engineered modular Python backend modules and RESTful APIs, facilitating data flow between computational engines and client user interfaces.
+    \item Developed automated data pipelines using NumPy and Pandas, reducing memory overhead and execution time by 30\%.
+    \item Refactored monolithic legacy code into clean, maintainable architectures following SOLID principles and object-oriented design patterns.
+    \item Maintained version control workflows with Git/GitHub, conducting code reviews and automated tests.
+\end{itemize}}
+
+\cventry{2021--2022}{Software Engineering Intern}{Applied Computing Lab}{Tehran, Iran}{}{%
+\begin{itemize}
+    \item Assisted faculty and peers in implementing algorithmic solutions and data structures in Python and C++.
+    \item Conducted benchmark evaluations of sorting, searching, and graph traversal algorithms.
+\end{itemize}}
+
+\section{Key Technical Projects}
+\cventry{2023--2024}{Hakim-Sono: Ultrasound Computer Vision \& Kinematics Tracking}{Lead Developer}{Python, OpenCV, SVD, NumPy}{}{%
+\begin{itemize}
+    \item Engineered an automated computer vision pipeline for real-time tracking of anatomical landmarks (cervix, rectum, ultrasound probe) in dynamic medical ultrasound sequences.
+    \item Integrated multi-point \textbf{Lucas-Kanade Pyramidal Optical Flow} (\texttt{calcOpticalFlowPyrLK}) with custom status verification to handle noisy, low-contrast clinical ultrasound frames.
+    \item Formulated quantitative kinematic metrics for \textbf{Directional Dissociation} and \textbf{Sliding Index (SI)} to evaluate tissue deformation.
+    \item Applied \textbf{Singular Value Decomposition (SVD)} on centered coordinate sets to determine principal deformation axes.
+    \item Built an interactive OpenCV scrubber with dynamic ROI selection and real-time trajectory visualization.
+\end{itemize}}
+
+\cventry{2023}{Academic Machine Learning \& Predictive Analytics Suite}{Developer}{Python, Scikit-learn, Pandas}{}{%
+\begin{itemize}
+    \item Developed end-to-end supervised machine learning pipelines for classification and regression tasks.
+    \item Implemented feature scaling, outlier filtering, k-fold cross-validation, and hyperparameter tuning with Grid Search.
+    \item Evaluated model performance using ROC/AUC metrics, precision-recall trade-offs, and confusion matrices.
+\end{itemize}}
+
+\cventry{2024}{SpeedRiskManager\_MT5 \& Trade Observatory: Algorithmic Trading Systems}{Lead Quantitative Developer}{MQL5, Python, AsyncIO, Pandas, Docker}{}{%
+\begin{itemize}
+    \item Developed \textbf{SpeedRiskManager\_MT5}, a high-performance execution and dynamic risk management Expert Advisor in MQL5 (C++ dialect) calculating tick-level lot sizing and real-time portfolio risk across multi-asset markets.
+    \item Engineered an interactive drag-and-drop MT5 chart GUI for dynamic SL/TP execution, automated breakeven adjustments, and 50\% partial profit scale-outs.
+    \item Built \textbf{Trade Observatory Bot}, an asynchronous Python scanner detecting regular and hidden RSI divergences with a mathematical 4-factor confidence scoring model, Telegram UI, and Docker deployment.
+\end{itemize}}
+
+\cventry{2023--2024}{MasterDnsVPN: Resilient DNS Tunneling \& Network Proxy}{Lead Systems Developer}{Go, Python, SOCKS5, Cryptography}{}{%
+\begin{itemize}
+    \item Designed and implemented a fault-tolerant DNS tunneling client and proxy architecture for reliable transport over lossy and high-latency network links.
+    \item Engineered an Automatic Repeat reQuest (ARQ) reliability protocol with sliding-window packet management and selective retransmission.
+    \item Implemented payload encryption using \textbf{ChaCha20} and \textbf{AES-128/256-GCM} to prevent packet inspection.
+    \item Developed dynamic MTU probing, stream-aware resolver failover, and local DNS cache persistence with concurrent Go workers.
+\end{itemize}}
+
+\cventry{2024}{SNI-Spoofing: Low-Level Packet Crafting \& DPI Circumvention}{Network Security Developer}{Python, Scapy, WinDivert, Raw Sockets}{}{%
+\begin{itemize}
+    \item Developed an advanced packet crafting tool to bypass Deep Packet Inspection (DPI) firewalls via IP and TCP header manipulation.
+    \item Engineered raw socket sniffing and reinjection to dynamically fragment TLS ClientHello packets and spoof Server Name Indication (SNI) records across macOS and Windows.
+\end{itemize}}
+
+\cventry{2022--2023}{Algorithmic Problem Solving \& Computational Optimization}{Developer}{Python, C++}{}{%
+\begin{itemize}
+    \item Solved 100+ advanced algorithmic challenges on the Quera programming platform, mastering dynamic programming, graph theory (Dijkstra, BFS/DFS), and computational geometry.
+\end{itemize}}
+
+\section{Technical Skills}
+\cvitem{Languages}{Python (Proficient/Core), Go, MQL5 / C++, C\#, SQL, JavaScript/TypeScript, Shell/Bash}
+\cvitem{Systems \& Networks}{DNS Tunneling, SOCKS5, Raw Sockets, Scapy, WinDivert, DPI Circumvention, ARQ Reliability Layer, Network Obfuscation}
+\cvitem{Quantitative Computing}{Algorithmic Execution, Dynamic Risk Modeling, Multi-Timeframe Technical Indicators, Financial Time-Series}
+\cvitem{Libraries \& AI}{OpenCV, NumPy, SciPy, Scikit-learn, Pandas, Matplotlib, Seaborn}
+\cvitem{Security}{ChaCha20, AES-GCM, Cryptographic Primitives, Secure Tunneling}
+\cvitem{Tools \& OS}{Git, GitHub, Linux (Ubuntu), macOS, VS Code, Conda Environments, Docker \& Docker Compose}
+
+\section{Languages}
+\cvitemwithcomment{English}{Advanced / Academic}{IELTS Academic in preparation (Target: 6.5--7.5 / CEFR C1)}
+\cvitemwithcomment{Persian}{Native}{Mother tongue}
+\cvitemwithcomment{German}{None / Planned}{Intended for social integration and daily life in Germany}
+
+\section{Residency \& Regional Ties}
+\cvitem{Oman Residency}{Holds valid Oman Resident Card (Eligible for direct visa processing at German Embassy Muscat)}
+\cvitem{Family in Germany}{Immediate family (parents and brother) established in Ulm, Baden-Württemberg (Guaranteed housing)}
+
+\end{document}
