@@ -17,6 +17,8 @@ async def run_profile_agent(
     linkedin_text = data.get("linkedin_text", "")
     key_projects = data.get("key_projects", "")
     technical_skills = data.get("technical_skills", "")
+    special_circumstances = data.get("special_circumstances", "")
+    applicant_wishes = data.get("applicant_wishes", "")
 
     github_context = "اطلاعات گیت‌هاب متصل نشده است."
     if github_data and github_data.get("available"):
@@ -45,6 +47,9 @@ async def run_profile_agent(
 
 - مهارت‌های فنی و ابزارها:
 {technical_skills}
+
+- شرایط خاص، تجارب غیرمعمول یا پس‌زمینه بین‌المللی:
+{special_circumstances if special_circumstances else 'قید نشده'}
 
 - تحلیل داده‌های GitHub (مخازن و زبان‌ها):
 {github_context}

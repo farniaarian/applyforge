@@ -266,5 +266,10 @@ async def test_full_dossier_pipeline_end_to_end(tmp_path):
     assert (dossier_dir / "checklist_and_timeline.md").exists()
     assert (dossier_dir / "dashboard.html").exists()
 
+    with open(dossier_dir / "master_profile.json", "r", encoding="utf-8") as f:
+        saved_profile = json.load(f)
+        assert "special_circumstances" in saved_profile["applicant"]
+
     db.close()
+
 

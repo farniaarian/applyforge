@@ -51,6 +51,11 @@ async def run_synthesizer_agent(
     plan_b = academic_res.get("plan_b", {})
     winning_cards = profile_res.get("winning_cards", [])
 
+    special_circs = data.get("special_circumstances", "")
+    app_wishes = data.get("applicant_wishes", "")
+    sec_cit = data.get("secondary_citizenship", "")
+    fam_det = data.get("family_details", "")
+
     # ۱. ذخیره Master Profile JSON
     master_profile_data = {
         "applicant": {
@@ -60,7 +65,11 @@ async def run_synthesizer_agent(
             "github_username": github_user,
             "target_field": target_field,
             "degree_sought": degree_sought,
-            "target_destination": f"{target_city}, {target_country}"
+            "target_destination": f"{target_city}, {target_country}",
+            "secondary_citizenship": sec_cit,
+            "family_details": fam_det,
+            "special_circumstances": special_circs,
+            "applicant_wishes": app_wishes
         },
         "academic_evaluation": grading_eval,
         "geolegal_intelligence": geolegal_res,
@@ -87,12 +96,20 @@ async def run_synthesizer_agent(
 قوانین ویزا و سفارت: {json.dumps(geolegal_res.get('visa_and_embassy_pathway', {}), ensure_ascii=False)}
 برگ‌های برنده استخراج‌شده: {json.dumps(winning_cards, ensure_ascii=False)}
 
+شرایط خاص، جزییات غیرمعمول و خواسته‌های متقاضی:
+- تابعیت دوم یا اقامت کشور ثالث: {sec_cit if sec_cit else 'ندارد'}
+- بستگان و اعضای خانواده در مقصد: {fam_det if fam_det else 'قید نشده'}
+- شرایط خاص، معافیت‌ها یا تجارب غیرمعمول: {special_circs if special_circs else 'قید نشده'}
+- خواسته‌ها و اولویت‌های متقاضی: {app_wishes if app_wishes else 'قید نشده'}
+- تحلیل اختصاصی شرایط خاص توسط ایجنت حقوقی: {json.dumps(geolegal_res.get('special_circumstances_analysis', {}), ensure_ascii=False)}
+
 ساختار سند باید شامل موارد زیر باشد:
 1. ارزیابی جامع شانس پذیرش بر مبنای نمره معادل استاندارد {target_country} و سوابق متقاضی.
 2. تحلیل استراتژی دو مسیره (پلن A فوق‌سریع و پلن B ممتاز).
 3. برگ‌های برنده تثبیت‌شده متقاضی و چرایی متمایز بودن او.
 4. تحلیل نقشه حقوقی ویزا، سفارت، تمکن/تعهد مالی و اسکان در شهر {target_city} ({target_country}).
-5. گام‌های طلایی پیش رو تا روز دریافت ویزا.
+5. استراتژی راهبردی اختصاصی برای شرایط خاص، خواسته‌ها، اقامت کشور ثالث یا حضور خانواده در مقصد.
+6. گام‌های طلایی پیش رو تا روز دریافت ویزا.
 فقط متن فرمت‌بندی‌شده Markdown بدون تگ‌های اضافی بنویسید.
 """
     analysis_md = await ai_service.chat_completion(
@@ -168,10 +185,17 @@ async def run_synthesizer_agent(
 سوابق شغلی و تحصیلی: {json.dumps(profile_res.get('curated_projects', [])[:2], ensure_ascii=False)}
 شهر و دانشگاه مقصد: {target_city} - {plan_a.get('university_name')}
 
+خواسته‌ها و شرایط اختصاصی متقاضی:
+- خواسته‌ها و اهداف آکادمیک متقاضی: {app_wishes if app_wishes else 'قید نشده'}
+- شرایط خاص یا زمینه بین‌المللی: {special_circs if special_circs else 'قید نشده'}
+- پیوند با منطقه/بستگان در مقصد: {fam_det if fam_det else 'قید نشده'}
+
 ویژگی‌های الزامی انگیزه‌نامه:
 - پاراگراف افتتاحیه جذاب و مشخص کردن دقیق نام برنامه و دانشگاه.
 - شرح پروژه‌های فنی/تحقیقاتی شاخص و نتایج ملموس آنها.
 - پیوند دادن تخصص متقاضی به سرفصل‌های دانشگاه، آزمایشگاه‌ها و اکوسیستم صنعتی شهر {target_city} ({target_country}).
+- انطباق دقیق انگیزه‌نامه با خواسته‌ها و اهدافی که متقاضی تصریح کرده است.
+- در صورت وجود بستگان یا پیوند با شهر مقصد، تبیین طبیعی این ارتباط به عنوان یک کشش منطقی و تعهد به ماندگاری در این محیط دانشگاهی بدون ایجاد شبهه مهاجرتی.
 - چرایی انتخاب این شهر و این دانشگاه خاص.
 - خاتمه قاطع و حرفه‌ای.
 تنها متن کامل انگیزه‌نامه به انگلیسی را بازگردانید.
@@ -188,9 +212,10 @@ async def run_synthesizer_agent(
     # ۶. تولید چک‌لیست و تقویم اجرایی
     checklist_prompt = f"""
 یک چک‌لیست گام‌به‌گام و تقویم اجرایی دوزبانه (فارسی-انگلیسی) با جدول‌های مارک‌داون برای اپلای دانشگاه‌های {target_city} ({plan_a.get('university_name')} و {plan_b.get('university_name')}) تولید کنید.
+حتماً شرایط خاص متقاضی (از جمله: تابعیت/اقامت کشور ثالث: {sec_cit if sec_cit else 'ندارد'}، حضور خانواده در مقصد: {fam_det if fam_det else 'ندارد'}، و خواسته‌ها: {app_wishes if app_wishes else 'عادی'}) را در چک‌لیست مدارک و تقویم سفارت مد نظر قرار دهید.
 شامل:
-- چک‌لیست مدارک مورد نیاز (مدارک ترجمه، انگیزه‌نامه، زبان، فرم‌های پورتال {plan_a.get('portal_type')}).
-- تقویم زمانی دقیق فازبندی‌شده از ددلاین‌ها، باز شدن پورتال، نوبت سفارت، تا صدور ویزا و ثبت‌نام در {target_city}.
+- چک‌لیست مدارک مورد نیاز (مدارک ترجمه، انگیزه‌نامه، زبان، مدارک اثبات مالی یا تعهد بستگان Verpflichtungserklärung در صورت وجود، فرم‌های پورتال {plan_a.get('portal_type')}).
+- تقویم زمانی دقیق فازبندی‌شده از ددلاین‌ها، باز شدن پورتال، نوبت سفارت (با توجه به امکان اقدام از سفارت‌های سریع‌تر یا حوزه اقامت ثالث)، تا صدور ویزا و ثبت‌نام در {target_city}.
 """
     checklist_text = await ai_service.chat_completion(
         messages=[{"role": "user", "content": checklist_prompt}],

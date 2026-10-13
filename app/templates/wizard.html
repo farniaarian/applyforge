@@ -57,6 +57,11 @@
                     <input type="text" id="citizenship" value="Iranian"
                            class="w-full bg-slate-950 border border-slate-800 rounded-xl px-4 py-2.5 text-sm text-slate-200 focus:outline-none focus:border-sky-500">
                 </div>
+                <div>
+                    <label class="block text-xs font-bold text-slate-300 mb-1.5">تابعیت دوم یا اقامت کشور ثالث (اختیاری):</label>
+                    <input type="text" id="secondary_citizenship" placeholder="مثلاً اقامت ترکیه، کارت اقامت عمان، پاسپورت دوم..."
+                           class="w-full bg-slate-950 border border-slate-800 rounded-xl px-4 py-2.5 text-sm text-slate-200 focus:outline-none focus:border-sky-500">
+                </div>
             </div>
 
             <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
@@ -247,6 +252,37 @@
                 </div>
             </div>
 
+            <div>
+                <label class="block text-xs font-bold text-slate-300 mb-1.5">جزییات حضور خانواده و بستگان در مقصد (در صورت وجود):</label>
+                <input type="text" id="family_details" placeholder="مثلاً: برادر بزرگترم در شهر مقصد ساکن است و امکان ارائه اسکان رایگان، ثبت آدرس فوری (Anmeldung) یا تعهدنامه مالی دارد..."
+                       class="w-full bg-slate-950 border border-slate-800 rounded-xl px-4 py-2.5 text-sm text-slate-200 focus:outline-none focus:border-sky-500">
+            </div>
+
+            <!-- Dedicated Section for Special Circumstances & Custom Directives -->
+            <div class="bg-gradient-to-r from-sky-500/10 via-indigo-500/10 to-slate-950 p-6 rounded-2xl border border-sky-500/30 space-y-4">
+                <div class="flex items-center gap-2 border-b border-slate-800 pb-3">
+                    <span class="text-xl">🎯</span>
+                    <div>
+                        <h4 class="text-sm font-bold text-white">شرایط خاص، جزییات غیرمعمول و خواسته‌های اختصاصی شما</h4>
+                        <p class="text-[11px] text-slate-400">تمام مواردی که مختص شماست و در فرم‌های عادی نیست را اینجا بنویسید تا ایجنت‌ها دقیقاً روی آن استراتژی بسازند.</p>
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold text-sky-300 mb-1.5">۱. جزییات غیرمعمول و شرایط خاص متقاضی (Special Circumstances):</label>
+                    <textarea id="special_circumstances" rows="3" placeholder="مثال: من دارای اقامت کشور ثالث هستم و ترجیح می‌دهم مصاحبه ویزا را در سفارت آن کشور ثبت کنم تا سریع‌تر نوبت بگیرم. همچنین دارای گپ تحصیلی به علت کار در صنعت هستم / معافیت خاص نظام وظیفه دارم / تمایل به تحصیل همزمان با کار دارم..."
+                              class="w-full bg-slate-950 border border-slate-800 rounded-xl p-3 text-xs text-slate-200 focus:outline-none focus:border-sky-500"></textarea>
+                    <span class="text-[10px] text-slate-500 block mt-1">ایجنت‌های حقوقی و ویزا این شرایط را تحلیل کرده و در چک‌لیست و استراتژی پذیرش لحاظ می‌کنند.</span>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold text-indigo-300 mb-1.5">۲. خواسته‌ها، اهداف و اولویت‌های متقاضی از این پرونده (Applicant Directives):</label>
+                    <textarea id="applicant_wishes" rows="3" placeholder="مثال: اولویت من دانشگاه‌های بدون شهریه است. می‌خواهم رشته کاملاً انگلیسی باشد. ترجیح می‌دهم به دلیل حضور خانواده حتماً در شهر یا حومه نزدیک آن باشم. تمایل دارم روی فیلد هوش مصنوعی و رباتیک با اساتید این حوزه کار کنم..."
+                              class="w-full bg-slate-950 border border-slate-800 rounded-xl p-3 text-xs text-slate-200 focus:outline-none focus:border-indigo-500"></textarea>
+                    <span class="text-[10px] text-slate-500 block mt-1">این خواسته‌ها مستقیماً در تطبیق دانشگاه‌ها (Plan A & B) و متن انگیزه‌نامه (SOP) لحاظ می‌شوند.</span>
+                </div>
+            </div>
+
             <!-- Optional BYOK Section -->
             <div class="bg-slate-950/80 p-5 rounded-2xl border border-slate-800/80 space-y-3">
                 <div class="flex items-center justify-between">
@@ -330,6 +366,10 @@
             technical_skills: document.getElementById('technical_skills').value.trim(),
             financial_status: document.getElementById('financial_status').value,
             family_in_target: document.getElementById('family_in_target').value,
+            secondary_citizenship: (document.getElementById('secondary_citizenship') ? document.getElementById('secondary_citizenship').value.trim() : ''),
+            family_details: (document.getElementById('family_details') ? document.getElementById('family_details').value.trim() : ''),
+            special_circumstances: (document.getElementById('special_circumstances') ? document.getElementById('special_circumstances').value.trim() : ''),
+            applicant_wishes: (document.getElementById('applicant_wishes') ? document.getElementById('applicant_wishes').value.trim() : ''),
             custom_ai_base_url: document.getElementById('custom_ai_base_url').value.trim(),
             custom_ai_api_key: document.getElementById('custom_ai_api_key').value.trim(),
             custom_ai_model: document.getElementById('custom_ai_model').value.trim()

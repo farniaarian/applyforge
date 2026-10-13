@@ -17,10 +17,12 @@ async def run_academic_agent(
     current_university = data.get("current_university", "")
     current_major = data.get("current_major", "")
     language_skills = data.get("language_skills", "انگلیسی B2/C1")
+    applicant_wishes = data.get("applicant_wishes", "")
+    special_circumstances = data.get("special_circumstances", "")
 
     prompt = f"""
 شما یک مشاور ارشد پذیرش آکادمیک دانشگاه‌های بین‌المللی هستید.
-بر اساس مشخصات تحصیلی زیر، دانشگاه‌ها و برنامه‌های متناسب در شهر «{target_city}» (کشور {target_country}) و حومه آن (فاصله حداکثر ۱ ساعت قطار) را تحلیل و استخراج کنید:
+بر اساس مشخصات تحصیلی زیر، دانشگاه‌ها و برنامه‌های متناسب در شهر «{target_city}» (کشور {target_country}) و حومه آن (فاصله حداکثر ۱ ساعت قطار) را تحلیل و استخراج کنید و حتماً خواسته‌ها و ترجیحات خاص متقاضی را در اولویت قرار دهید:
 
 مشخصات متقاضی:
 - رشته هدف: {target_field}
@@ -30,6 +32,8 @@ async def run_academic_agent(
 - ارزیابی معدل در استاندارد رسمی {target_country} ({grading_eval.get('system_name', '')}): معادل {grading_eval.get('converted_grade')} (ارزیابی کیفی: {grading_eval.get('classification_fa', '')})
 - نمره اصلی: {grading_eval.get('original_gpa')} از {grading_eval.get('scale_max')}
 - مهارت‌های زبانی: {language_skills}
+- خواسته‌ها، ترجیحات و اولویت‌های متقاضی: {applicant_wishes if applicant_wishes else 'قید نشده'}
+- شرایط خاص یا محدودیت‌های متقاضی: {special_circumstances if special_circumstances else 'قید نشده'}
 
 لطفاً دقیقاً یک شیء JSON با ساختار زیر بازگردانید (بدون هیچ متن اضافی):
 {{

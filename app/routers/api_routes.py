@@ -62,6 +62,11 @@ class CreateDossierRequest(BaseModel):
     technical_skills: str = ""
     financial_status: str = "حساب مسدود یا ساپورت خانواده"
     family_in_target: str = "خیر"
+    # فیلدهای جدید برای شرایط خاص، جزییات غیرمعمول و خواسته‌های متقاضی
+    secondary_citizenship: str = ""
+    family_details: str = ""
+    special_circumstances: str = ""
+    applicant_wishes: str = ""
     # تنظیمات اختیاری BYOK کاربر
     custom_ai_base_url: str = ""
     custom_ai_api_key: str = ""

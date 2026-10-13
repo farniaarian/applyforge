@@ -13,10 +13,14 @@ async def run_geolegal_agent(ai_service: AIService, data: Dict[str, Any]) -> Dic
     residency = data.get("residency", "Iran")
     financial_status = data.get("financial_status", "حساب مسدود یا ساپورت خانواده")
     family_in_target = data.get("family_in_target", "خیر")
+    secondary_citizenship = data.get("secondary_citizenship", "")
+    family_details = data.get("family_details", "")
+    special_circumstances = data.get("special_circumstances", "")
+    applicant_wishes = data.get("applicant_wishes", "")
 
     prompt = f"""
 شما یک مشاور ارشد حقوق مهاجرت تحصیلی و قوانین بین‌المللی دانشگاهی هستید.
-وظیفه شما این است که برای مقصد زیر، دقیق‌ترین تحلیل حقوقی، مالی و ویزایی را استخراج کنید:
+وظیفه شما این است که برای مقصد زیر، دقیق‌ترین تحلیل حقوقی، مالی و ویزایی را با توجه به تمامی ریزجزییات و شرایط خاص متقاضی استخراج کنید:
 
 اطلاعات متقاضی:
 - کشور هدف: {target_country}
@@ -24,8 +28,12 @@ async def run_geolegal_agent(ai_service: AIService, data: Dict[str, Any]) -> Dic
 - ایالت یا استان: {target_region}
 - تابعیت متقاضی: {citizenship}
 - کشور محل اقامت فعلی: {residency}
+- تابعیت دوم یا اقامت کشور ثالث (در صورت وجود): {secondary_citizenship if secondary_citizenship else 'ندارد'}
 - وضعیت تمکن مالی / اسکان: {financial_status}
 - حضور خانواده یا فامیل در شهر مقصد: {family_in_target}
+- جزییات خانواده و بستگان در مقصد: {family_details if family_details else 'قید نشده'}
+- شرایط خاص و جزییات غیرمعمول متقاضی: {special_circumstances if special_circumstances else 'مورد خاصی قید نشده'}
+- خواسته‌ها و اولویت‌های متقاضی: {applicant_wishes if applicant_wishes else 'قید نشده'}
 
 لطفاً دقیقاً یک شیء JSON با ساختار زیر تولید کنید (بدون متن اضافه قبل یا بعد از JSON):
 {{
@@ -41,7 +49,7 @@ async def run_geolegal_agent(ai_service: AIService, data: Dict[str, Any]) -> Dic
   }},
   "visa_and_embassy_pathway": {{
     "primary_jurisdiction": "حوزه قضایی سفارت اصلی برای مصاحبه ویزا بر اساس اقامت فعلی متقاضی",
-    "fast_track_options": "مسیرهای سریع‌تر احتمالی (مثلاً سفارت در مسقط با اقامت عمان، یا سایر حوزه‌های خلیج فارس و همسایه)",
+    "fast_track_options": "مسیرهای سریع‌تر احتمالی (مثلاً سفارت در مسقط با اقامت عمان، یا سایر حوزه‌های خلیج فارس و همسایه با توجه به تابعیت دوم/اقامت ثالث)",
     "estimated_waiting_and_processing": "تخمین زمان انتظار نوبت و زمان صدور ویزا",
     "military_or_exit_guidance": "راهنمای وثیقه خروج و نظام وظیفه (سامانه سجاد/سخا) در صورت مشمول بودن متقاضی ایرانی"
   }},
@@ -49,6 +57,11 @@ async def run_geolegal_agent(ai_service: AIService, data: Dict[str, Any]) -> Dic
     "registration_office": "نام اداره ثبت شهروندان و اقامت در شهر هدف (مانند Bürgeramt و Ausländerbehörde)",
     "student_dorms": "نهاد ارائه‌دهنده خوابگاه دانشجویی (مانند Studierendenwerk مربوط به آن شهر)",
     "housing_strategy": "راهکار عملی برای یافتن خانه و ثبت آدرس (Anmeldung)"
+  }},
+  "special_circumstances_analysis": {{
+    "third_country_impact": "تاثیر تابعیت دوم، پاسپورت یا اقامت کشور ثالث متقاضی در کاهش زمان انتظار یا تسهیل پروسه ویزا",
+    "family_leverage_strategy": "نحوه استفاده حداکثری از حضور بستگان در مقصد برای اسکان، ثبت آدرس و کاهش هزینه‌ها",
+    "custom_recommendations": "پاسخ حقوقی و اجرایی به خواسته‌ها و شرایط خاص مطرح شده متقاضی"
   }}
 }}
 """
