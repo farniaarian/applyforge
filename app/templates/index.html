@@ -1,95 +1,593 @@
 {% extends "base.html" %}
 
-{% block title %}ApplyForge SaaS — سیستم هوشمند ساخت پرونده اپلای و پذیرش تحصیلی{% endblock %}
+{% block title %}ApplyForge — پلتفرم جامع هوش مصنوعی پذیرش و مهاجرت تحصیلی بین‌المللی{% endblock %}
+
+{% block head %}
+<!-- Schema.org FAQ & WebSite Structured Data for Automated SEO -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://apply.cinnamonroll.ir/#website",
+      "url": "https://apply.cinnamonroll.ir/",
+      "name": "ApplyForge SaaS",
+      "description": "پلتفرم جامع هوش مصنوعی پرونده‌سازی پذیرش تحصیلی بین‌المللی و رادار هوشمند قوانین ویزا و تمکن مالی",
+      "inLanguage": "fa"
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://apply.cinnamonroll.ir/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "سیستم ApplyForge چه اسنادی را برای پذیرش تحصیلی تولید می‌کند؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "پلتفرم ApplyForge در کمتر از ۵ دقیقه یک پکیج جامع شامل رزومه آکادمیک استاندارد بین‌المللی (مارک‌داون و سورس کامپایل‌پذیر LaTeX ModernCV)، انگیزه‌نامه تخصصی (Statement of Purpose)، تحلیل شانس قبولی با تبدیل معدل به استاندارد رسمی مقصد، چک‌لیست سفارت و ددلاین‌ها، و یک داشبورد تعاملی وب اختصاصی به شما تحویل می‌دهد."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "رادار قوانین و تمکن مالی (Legal Sentinel) چگونه کار می‌کند؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "ایجنت Legal Sentinel هر روز ساعت ۹:۰۰ صبح مراجع معتبر و رسمی مانند Auswärtiges Amt و DAAD آلمان، IRCC کانادا، Campus France و UKVI بریتانیا را رصد می‌کند و تغییرات مبالغ حساب مسدود (Sperrkonto)، حداقل تمکن مالی و قوانین شهریه را مستقیماً به کاربر و سایر ایجنت‌ها اعلام می‌نماید."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "اگر معدل پایینی داشته باشم آیا این پلتفرم راهکاری دارد؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "بله؛ ایجنت بررسی سوابق (Profile Agent) با تحلیل کدهای گیت‌هاب، سوابق کاری و پروژه‌های فنی، برگ‌های برنده پنهان شما را استخراج کرده و آنها را در رزومه و انگیزه‌نامه به گونه‌ای برجسته می‌سازد تا ضعف معدل با توانایی‌های عملی جبران شود."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "آیا شرایط خاص مانند بستگان در مقصد یا اقامت کشور ثالث لحاظ می‌شود؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "بله؛ در فرم ویزارد یک بخش اختصاصی برای شرایط خاص و جزییات غیرمعمول وجود دارد که مواردی مثل داشتن بستگان درجه یک، اقامت یا پاسپورت کشور ثالث، معافیت‌های سربازی و خواسته‌های خاص را تحلیل کرده و در استراتژی ویزا و انگیزه‌نامه منعکس می‌کند."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+{% endblock %}
 
 {% block content %}
-<div class="relative overflow-hidden pt-12 pb-24">
-    <!-- Background glow effects -->
-    <div class="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[300px] bg-sky-500/10 blur-[120px] rounded-full pointer-events-none"></div>
-    <div class="absolute top-1/3 right-1/4 w-[400px] h-[250px] bg-indigo-500/10 blur-[100px] rounded-full pointer-events-none"></div>
+<!-- Hero Section -->
+<section class="relative overflow-hidden pt-12 pb-24 md:pt-20 md:pb-32 border-b border-slate-900">
+    <!-- Ambient backdrops -->
+    <div class="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] h-[350px] bg-gradient-to-tr from-sky-600/15 to-indigo-600/15 blur-[140px] rounded-full pointer-events-none"></div>
 
-    <div class="max-w-6xl mx-auto px-6 relative z-10 text-center">
-        <!-- Badge -->
-        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-sky-500/10 border border-sky-500/20 text-sky-400 text-xs font-bold mb-6">
-            <span>✨</span> پلتفرم تجاری و یونیورسال پذیرش تحصیلی با هوش مصنوعی
+    <div class="max-w-7xl mx-auto px-6 relative z-10 text-center space-y-8">
+        <!-- Live Alert Badge -->
+        <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-slate-900/90 border border-slate-800 text-xs shadow-xl">
+            <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+            <span class="text-slate-300 font-medium">پلتفرم هوشمند پذیرش تحصیلی و مهاجرت بین‌المللی</span>
+            <span class="text-sky-400 font-bold bg-sky-500/10 px-2 py-0.5 rounded-md border border-sky-500/20">نسخه ۲۰۲۶</span>
         </div>
 
-        <!-- Headline -->
-        <h1 class="text-3xl md:text-5xl lg:text-6xl font-black text-white leading-tight mb-6 tracking-tight">
-            تبدیل اطلاعات خام به یک <span class="text-transparent bg-clip-text bg-gradient-to-r from-sky-400 to-indigo-400">پرونده پذیرش برنده</span>
-            <br class="hidden md:block"/>برای هر دانشگاه، هر رشته و هر شهر
+        <!-- Main Headline -->
+        <h1 class="text-3xl sm:text-5xl lg:text-6xl font-black text-white leading-[1.25] tracking-tight max-w-5xl mx-auto">
+            پرونده کامل، رزومه استاندارد <span class="font-mono text-sky-400">LaTeX</span> و انگیزه‌نامه برنده
+            <br/>
+            <span class="text-transparent bg-clip-text bg-gradient-to-r from-sky-400 via-indigo-300 to-sky-200">
+                برای هر دانشگاه و هر کشور دنیا — در ۵ دقیقه
+            </span>
         </h1>
 
         <!-- Subheading -->
-        <p class="text-base md:text-lg text-slate-300 max-w-3xl mx-auto leading-relaxed mb-8">
-            سامانه ApplyForge با اتصال به درگاه‌های هوش مصنوعی <code class="text-sky-400 bg-slate-800 px-2 py-0.5 rounded">9router</code> و <code class="text-sky-400 bg-slate-800 px-2 py-0.5 rounded">opencode</code>، داده‌های خام تحصیلی، سوابق <span class="text-sky-300 font-bold">LinkedIn</span> و کدهای <span class="text-sky-300 font-bold">GitHub</span> شما را تحلیل کرده و در چند دقیقه پکیج کامل مدارک شامل رزومه لاتک ModernCV، انگیزه‌نامه، فرمول باواریا و داشبورد تعاملی را به شما تحویل می‌دهد.
+        <p class="text-base sm:text-lg text-slate-300 max-w-3xl mx-auto leading-relaxed font-normal">
+            بدون نیاز به وکلای گران‌قیمت چند ده میلیونی؛ سوابق تحصیلی، کدهای <span class="text-sky-400 font-bold">GitHub</span> و تجارب کاری خود را به یک بسته جامع پذیرش تبدیل کنید — کاملاً منطبق بر آخرین تغییرات رسمی تمکن مالی و قوانین سفارت‌ها در سال ۲۰۲۶.
         </p>
 
-        <!-- CTAs -->
-        <div class="flex flex-wrap items-center justify-center gap-4 mb-16">
+        <!-- CTA Buttons -->
+        <div class="flex flex-wrap items-center justify-center gap-4 pt-2">
             {% if user %}
-                <a href="/wizard" class="bg-gradient-to-r from-sky-500 to-indigo-600 hover:from-sky-400 hover:to-indigo-500 text-white font-bold px-8 py-3.5 rounded-xl text-base shadow-xl shadow-sky-500/25 transition">
-                    🚀 ایجاد پرونده جدید
+                <a href="/wizard" class="bg-gradient-to-r from-sky-500 to-indigo-600 hover:from-sky-400 hover:to-indigo-500 text-white font-black px-8 py-4 rounded-2xl text-sm shadow-xl shadow-sky-500/25 transition-all hover:scale-[1.02] flex items-center gap-2">
+                    <span>➕</span> ایجاد پرونده جدید
                 </a>
-                <a href="/dashboard" class="bg-slate-800 hover:bg-slate-700 text-slate-200 font-bold px-6 py-3.5 rounded-xl text-base border border-slate-700 transition">
-                    ورود به پنل کاربری
+                <a href="/dashboard" class="bg-slate-900 hover:bg-slate-800 text-slate-200 font-bold px-7 py-4 rounded-2xl text-sm border border-slate-700/80 transition">
+                    ورود به میز کار من
                 </a>
             {% else %}
-                <a href="/register" class="bg-gradient-to-r from-sky-500 to-indigo-600 hover:from-sky-400 hover:to-indigo-500 text-white font-bold px-8 py-3.5 rounded-xl text-base shadow-xl shadow-sky-500/25 transition">
-                    🎁 ثبت‌نام با ۱ اعتبار هدیه تست
+                <a href="/register" class="bg-gradient-to-r from-sky-500 to-indigo-600 hover:from-sky-400 hover:to-indigo-500 text-white font-black px-8 py-4 rounded-2xl text-sm shadow-xl shadow-sky-500/25 transition-all hover:scale-[1.02] flex items-center gap-2">
+                    <span>🚀</span> ساخت پرونده با ۱ تست هدیه رایگان
                 </a>
-                <a href="/login" class="bg-slate-800 hover:bg-slate-700 text-slate-200 font-bold px-6 py-3.5 rounded-xl text-base border border-slate-700 transition">
-                    ورود به حساب
+                <a href="#radar" class="bg-slate-900 hover:bg-slate-800 text-slate-200 font-bold px-7 py-4 rounded-2xl text-sm border border-slate-700/80 transition flex items-center gap-2">
+                    <span>📡</span> مشاهده رادار زنده قوانین
                 </a>
             {% endif %}
         </div>
 
-        <!-- 4 Core Pillars Grid -->
-        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 text-right">
-            <!-- Pillar 1 -->
-            <div class="bg-slate-900/80 p-6 rounded-2xl border border-slate-800 hover:border-slate-700 transition">
-                <div class="w-12 h-12 rounded-xl bg-sky-500/10 text-sky-400 flex items-center justify-center text-2xl mb-4">
-                    🔍
-                </div>
-                <h3 class="text-base font-bold text-white mb-2">بازرسی GitHub و LinkedIn</h3>
-                <p class="text-xs text-slate-400 leading-relaxed">
-                    استخراج زنده مخازن، زبان‌ها و پروژه‌های شاخص از گیت‌هاب و فرموله کردن سوابق شغلی لینکدین به عنوان برگ‌های برنده در کمیته پذیرش.
-                </p>
+        <!-- Trust & Speed Badges -->
+        <div class="pt-6 flex flex-wrap items-center justify-center gap-6 text-xs text-slate-400">
+            <div class="flex items-center gap-1.5 bg-slate-900/60 px-3.5 py-1.5 rounded-xl border border-slate-800">
+                <span class="text-sky-400">⚡</span> تولید پکیج کامل در ۵ دقیقه
             </div>
+            <div class="flex items-center gap-1.5 bg-slate-900/60 px-3.5 py-1.5 rounded-xl border border-slate-800">
+                <span class="text-emerald-400">🏛️</span> مستند به مراجع رسمی DAAD، IRCC و Campus France
+            </div>
+            <div class="flex items-center gap-1.5 bg-slate-900/60 px-3.5 py-1.5 rounded-xl border border-slate-800">
+                <span class="text-indigo-400">🌍</span> پشتیبانی از تمامی مقاصد دنیا
+            </div>
+            <div class="flex items-center gap-1.5 bg-slate-900/60 px-3.5 py-1.5 rounded-xl border border-slate-800">
+                <span class="text-amber-400">📄</span> سورس آماده کامپایل ModernCV بدون خطا
+            </div>
+        </div>
 
-            <!-- Pillar 2 -->
-            <div class="bg-slate-900/80 p-6 rounded-2xl border border-slate-800 hover:border-slate-700 transition">
-                <div class="w-12 h-12 rounded-xl bg-emerald-500/10 text-emerald-400 flex items-center justify-center text-2xl mb-4">
+        <!-- Interactive Hero Showcase Card -->
+        <div class="pt-8 max-w-4xl mx-auto">
+            <div class="bg-slate-900/90 rounded-3xl border border-slate-800 p-6 md:p-8 shadow-2xl text-right space-y-6 relative overflow-hidden">
+                <div class="flex flex-wrap items-center justify-between gap-4 border-b border-slate-800/80 pb-4">
+                    <div class="flex items-center gap-3">
+                        <div class="w-3 h-3 rounded-full bg-rose-500/80"></div>
+                        <div class="w-3 h-3 rounded-full bg-amber-500/80"></div>
+                        <div class="w-3 h-3 rounded-full bg-emerald-500/80"></div>
+                        <span class="text-xs text-slate-400 font-mono mr-2">ApplyForge Master Dossier Preview</span>
+                    </div>
+                    <span class="text-xs font-bold text-emerald-400 bg-emerald-500/10 px-3 py-1 rounded-full border border-emerald-500/20">
+                        خروجی‌های آماده تحویل شما
+                    </span>
+                </div>
+
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 text-center">
+                    <div class="bg-slate-950/80 p-4 rounded-2xl border border-slate-800 space-y-1">
+                        <span class="text-2xl block">📄</span>
+                        <h4 class="text-xs font-bold text-white">رزومه لاتک ModernCV</h4>
+                        <p class="text-[10px] text-slate-400">سورس Tex و Markdown</p>
+                    </div>
+                    <div class="bg-slate-950/80 p-4 rounded-2xl border border-slate-800 space-y-1">
+                        <span class="text-2xl block">✍️</span>
+                        <h4 class="text-xs font-bold text-white">انگیزه‌نامه تخصصی (SOP)</h4>
+                        <p class="text-[10px] text-slate-400">منطبق بر دانشگاه و استاد</p>
+                    </div>
+                    <div class="bg-slate-950/80 p-4 rounded-2xl border border-slate-800 space-y-1">
+                        <span class="text-2xl block">📊</span>
+                        <h4 class="text-xs font-bold text-white">معادل‌سازی رسمی معدل</h4>
+                        <p class="text-[10px] text-slate-400">مقیاس استاندارد مقصد</p>
+                    </div>
+                    <div class="bg-slate-950/80 p-4 rounded-2xl border border-slate-800 space-y-1">
+                        <span class="text-2xl block">🌐</span>
+                        <h4 class="text-xs font-bold text-white">داشبورد تعاملی وب</h4>
+                        <p class="text-[10px] text-slate-400">پورتال اختصاصی متقاضی</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Section: Features & Capabilities -->
+<section id="features" class="py-24 max-w-7xl mx-auto px-6 space-y-16">
+    <div class="text-center space-y-4 max-w-3xl mx-auto">
+        <span class="text-xs font-bold text-sky-400 bg-sky-500/10 px-3.5 py-1.5 rounded-full border border-sky-500/20">امکانات فوق‌پیشرفته</span>
+        <h2 class="text-3xl md:text-4xl font-black text-white">
+            هر آنچه برای یک اپلای موفق و اخذ ویزا نیاز دارید
+        </h2>
+        <p class="text-sm text-slate-400 leading-relaxed">
+            تیم ایجنت‌های هوشمند ApplyForge دقیقاً وظایف یک تیم حرفه‌ای از مشاورین پذیرش، وکلای مهاجرت و نویسندگان رزومه آکادمیک را با دقتی بی‌سابقه به صورت خودکار انجام می‌دهند.
+        </p>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        <!-- Feature 1: Universal GPA Engine -->
+        <div class="bg-slate-900/70 p-8 rounded-3xl border border-slate-800 hover:border-sky-500/40 transition-all space-y-4 flex flex-col justify-between">
+            <div class="space-y-4">
+                <div class="w-12 h-12 rounded-2xl bg-sky-500/10 text-sky-400 flex items-center justify-center text-2xl font-black">
                     📐
                 </div>
-                <h3 class="text-base font-bold text-white mb-2">فرمول رسمی باواریا</h3>
-                <p class="text-xs text-slate-400 leading-relaxed">
-                    تبدیل دقیق سیستم نمره‌دهی هر کشور (از جمله نمره ۰ تا ۲۰ ایران) به مقیاس ۱ تا ۴ آلمان و ارزیابی شانس قبولی در دوره‌های رقابتی.
+                <h3 class="text-lg font-bold text-white">معادل‌سازی رسمی معدل برای هر کشور</h3>
+                <p class="text-xs text-slate-300 leading-relaxed">
+                    نمره شما با دقت بالا به سیستم استاندارد کشور مقصد تبدیل می‌شود:
+                    <br/>
+                    • <strong>آمریکا و کانادا:</strong> مقیاس ۴.۰ رسمی WES
+                    <br/>
+                    • <strong>آلمان و اتریش:</strong> سیستم معکوس ۱ تا ۴ (خیلی خوب تا مشروط)
+                    <br/>
+                    • <strong>بریتانیا:</strong> دسته‌بندی افتخارات (1st, 2:1, 2:2)
+                    <br/>
+                    • <strong>ایتالیا و فرانسه:</strong> مقیاس‌های ۱۱۰ و ۲۰ نمره‌ای همراه با بررسی شانس بورسیه استانی DSU.
                 </p>
             </div>
+            <span class="text-[11px] font-mono text-sky-400 block pt-2 border-t border-slate-800/80">Universal Grading Engine</span>
+        </div>
 
-            <!-- Pillar 3 -->
-            <div class="bg-slate-900/80 p-6 rounded-2xl border border-slate-800 hover:border-slate-700 transition">
-                <div class="w-12 h-12 rounded-xl bg-indigo-500/10 text-indigo-400 flex items-center justify-center text-2xl mb-4">
+        <!-- Feature 2: LaTeX CV & SOP -->
+        <div class="bg-slate-900/70 p-8 rounded-3xl border border-slate-800 hover:border-sky-500/40 transition-all space-y-4 flex flex-col justify-between">
+            <div class="space-y-4">
+                <div class="w-12 h-12 rounded-2xl bg-emerald-500/10 text-emerald-400 flex items-center justify-center text-2xl font-black">
                     📄
                 </div>
-                <h3 class="text-base font-bold text-white mb-2">رزومه LaTeX و انگیزه‌نامه</h3>
-                <p class="text-xs text-slate-400 leading-relaxed">
-                    تولید سورس آماده کامپایل ModernCV بدون خطای سینتکسی به همراه Statement of Purpose متقاعدکننده خطاب به اساتید شهر مقصد.
+                <h3 class="text-lg font-bold text-white">رزومه کامپایل‌پذیر ModernCV و انگیزه‌نامه</h3>
+                <p class="text-xs text-slate-300 leading-relaxed">
+                    تولید سورس بدون نقص <code class="text-emerald-400">LaTeX ModernCV</code> با قالب‌های بین‌المللی که مستقیماً در Overleaf و پورتال‌های دانشگاهی کامپایل می‌شود. به همراه انگیزه‌نامه (SOP) اختصاصی که دستاوردها و اهداف شما را به آزمایشگاه‌ها و رشته انتخابی پیوند می‌دهد.
+                </p>
+            </div>
+            <span class="text-[11px] font-mono text-emerald-400 block pt-2 border-t border-slate-800/80">LaTeX & Motivation Synthesizer</span>
+        </div>
+
+        <!-- Feature 3: GitHub & Work Experience -->
+        <div class="bg-slate-900/70 p-8 rounded-3xl border border-slate-800 hover:border-sky-500/40 transition-all space-y-4 flex flex-col justify-between">
+            <div class="space-y-4">
+                <div class="w-12 h-12 rounded-2xl bg-indigo-500/10 text-indigo-400 flex items-center justify-center text-2xl font-black">
+                    ⭐
+                </div>
+                <h3 class="text-lg font-bold text-white">استخراج برگ‌های برنده از GitHub و سوابق کاری</h3>
+                <p class="text-xs text-slate-300 leading-relaxed">
+                    بررسی مخازن گیت‌هاب، فناوری‌ها، پروژه‌های شاخص و سوابق کاری شما؛ و ترجمه آن‌ها به برگ‌های برنده ملموس رقابتی که نظر کمیته پذیرش و اساتید راهنما را جلب نموده و نقاط ضعف معدل را پوشش می‌دهد.
+                </p>
+            </div>
+            <span class="text-[11px] font-mono text-indigo-400 block pt-2 border-t border-slate-800/80">Winning Cards Profiler</span>
+        </div>
+
+        <!-- Feature 4: Special Circumstances -->
+        <div class="bg-slate-900/70 p-8 rounded-3xl border border-slate-800 hover:border-sky-500/40 transition-all space-y-4 flex flex-col justify-between">
+            <div class="space-y-4">
+                <div class="w-12 h-12 rounded-2xl bg-amber-500/10 text-amber-400 flex items-center justify-center text-2xl font-black">
+                    🧩
+                </div>
+                <h3 class="text-lg font-bold text-white">پوشش شرایط خاص و ریزه‌کاری‌های شخصی</h3>
+                <p class="text-xs text-slate-300 leading-relaxed">
+                    آیا بستگانی در مقصد دارید؟ آیا تابعیت یا اقامت کشور ثالث دارید؟ آیا با مسائل نظام وظیفه یا گپ تحصیلی مواجهید؟ ایجنت حقوقی، تمام این ریزجزییات غیرمعمول را در راهبرد ویزا، محل مصاحبه سفارت و کاهش هزینه‌های اسکان لحاظ می‌کند.
+                </p>
+            </div>
+            <span class="text-[11px] font-mono text-amber-400 block pt-2 border-t border-slate-800/80">Special Circumstances Agent</span>
+        </div>
+
+        <!-- Feature 5: Academic Matchmaking -->
+        <div class="bg-slate-900/70 p-8 rounded-3xl border border-slate-800 hover:border-sky-500/40 transition-all space-y-4 flex flex-col justify-between">
+            <div class="space-y-4">
+                <div class="w-12 h-12 rounded-2xl bg-rose-500/10 text-rose-400 flex items-center justify-center text-2xl font-black">
+                    🎯
+                </div>
+                <h3 class="text-lg font-bold text-white">تطبیق دانشگاه‌ها در دو پلن راهبردی (Plan A & B)</h3>
+                <p class="text-xs text-slate-300 leading-relaxed">
+                    معرفی دقیق دانشگاه و دپارتمان‌های مقصد در دو مسیر: پلن A (اقدام سریع و کم‌ریسک) و پلن B (دانشگاه ممتاز و تحقیقاتی)، به همراه نوع پورتال، ددلاین‌ها، شهریه واقعی و شروط آزمون زبان.
+                </p>
+            </div>
+            <span class="text-[11px] font-mono text-rose-400 block pt-2 border-t border-slate-800/80">Academic Matchmaker</span>
+        </div>
+
+        <!-- Feature 6: Dedicated Web Dashboard -->
+        <div class="bg-slate-900/70 p-8 rounded-3xl border border-slate-800 hover:border-sky-500/40 transition-all space-y-4 flex flex-col justify-between">
+            <div class="space-y-4">
+                <div class="w-12 h-12 rounded-2xl bg-teal-500/10 text-teal-400 flex items-center justify-center text-2xl font-black">
+                    🌐
+                </div>
+                <h3 class="text-lg font-bold text-white">داشبورد تعاملی آنلاین برای هر پرونده</h3>
+                <p class="text-xs text-slate-300 leading-relaxed">
+                    علاوه بر فایل‌های دانلودی Markdown و LaTeX، یک وب‌سایت دارک‌مود اختصاصی با تب‌های مستقل برای مرور آنلاین، آمادگی قبل از مصاحبه و پرینت مدارک در اختیار شما قرار می‌گیرد.
+                </p>
+            </div>
+            <span class="text-[11px] font-mono text-teal-400 block pt-2 border-t border-slate-800/80">Interactive Web Cockpit</span>
+        </div>
+    </div>
+</section>
+
+<!-- Section: Live Regulatory News & Blog with SEO -->
+<section id="radar" class="py-24 bg-slate-950/90 border-y border-slate-900">
+    <div class="max-w-7xl mx-auto px-6 space-y-12">
+        <div class="flex flex-wrap items-end justify-between gap-6 border-b border-slate-800/80 pb-8">
+            <div class="space-y-3">
+                <div class="flex items-center gap-2">
+                    <span class="inline-flex items-center gap-1.5 text-xs font-bold text-emerald-400 bg-emerald-500/10 px-3.5 py-1 rounded-full border border-emerald-500/20">
+                        <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
+                        رادار فعال | اسکن روزانه ۹:۰۰ صبح
+                    </span>
+                    <span class="text-xs text-sky-400 font-bold bg-sky-500/10 px-3 py-1 rounded-full border border-sky-500/20">Legal Sentinel Agent</span>
+                </div>
+                <h2 class="text-2xl md:text-4xl font-black text-white">
+                    رادار و مجله هوشمند قوانین مهاجرتی و تمکن مالی
+                </h2>
+                <p class="text-xs md:text-sm text-slate-400 max-w-2xl leading-relaxed">
+                    رصد آخرین بخشنامه‌های رسمی، نوسانات تمکن حساب‌های مسدود (Sperrkonto)، قوانین شهریه و ساعات کار دانشجویی از مراجع معتبر بین‌المللی
                 </p>
             </div>
 
-            <!-- Pillar 4 -->
-            <div class="bg-slate-900/80 p-6 rounded-2xl border border-slate-800 hover:border-slate-700 transition">
-                <div class="w-12 h-12 rounded-xl bg-amber-500/10 text-amber-400 flex items-center justify-center text-2xl mb-4">
-                    🎟️
+            <!-- Country Filter Pills -->
+            <div class="flex flex-wrap items-center gap-2" id="landingRadarFilters">
+                <button onclick="filterLandingRadar('all', this)" class="landing-filter-btn active bg-sky-500 text-slate-950 font-bold text-xs px-4 py-2 rounded-xl transition">
+                    همه مقاصد
+                </button>
+                <button onclick="filterLandingRadar('Germany', this)" class="landing-filter-btn bg-slate-900 hover:bg-slate-800 text-slate-300 font-semibold text-xs px-4 py-2 rounded-xl border border-slate-800 transition">
+                    🇩🇪 آلمان
+                </button>
+                <button onclick="filterLandingRadar('Canada', this)" class="landing-filter-btn bg-slate-900 hover:bg-slate-800 text-slate-300 font-semibold text-xs px-4 py-2 rounded-xl border border-slate-800 transition">
+                    🇨🇦 کانادا
+                </button>
+                <button onclick="filterLandingRadar('France', this)" class="landing-filter-btn bg-slate-900 hover:bg-slate-800 text-slate-300 font-semibold text-xs px-4 py-2 rounded-xl border border-slate-800 transition">
+                    🇫🇷 فرانسه
+                </button>
+                <button onclick="filterLandingRadar('Italy', this)" class="landing-filter-btn bg-slate-900 hover:bg-slate-800 text-slate-300 font-semibold text-xs px-4 py-2 rounded-xl border border-slate-800 transition">
+                    🇮🇹 ایتالیا
+                </button>
+                <button onclick="filterLandingRadar('United Kingdom', this)" class="landing-filter-btn bg-slate-900 hover:bg-slate-800 text-slate-300 font-semibold text-xs px-4 py-2 rounded-xl border border-slate-800 transition">
+                    🇬🇧 بریتانیا
+                </button>
+            </div>
+        </div>
+
+        <!-- Radar Cards Grid / SEO Blog Feed -->
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" id="landingRadarGrid">
+            {% for item in sentinel_updates %}
+            <article class="landing-radar-card bg-slate-900/80 p-6 rounded-3xl border border-slate-800 hover:border-sky-500/40 transition-all flex flex-col justify-between space-y-4"
+                     data-country="{{ item.country }}">
+                <div class="space-y-3">
+                    <div class="flex items-center justify-between gap-2">
+                        <span class="text-xs font-bold px-3 py-1 rounded-xl bg-sky-500/10 text-sky-400 border border-sky-500/20">
+                            {% if item.country == "Germany" %}🇩🇪 آلمان
+                            {% elif item.country == "Canada" %}🇨🇦 کانادا
+                            {% elif item.country == "France" %}🇫🇷 فرانسه
+                            {% elif item.country == "Italy" %}🇮🇹 ایتالیا
+                            {% elif item.country == "United Kingdom" %}🇬🇧 بریتانیا
+                            {% else %}🌍 {{ item.country }}{% endif %}
+                        </span>
+
+                        {% if "بحرانی" in item.impact_level %}
+                            <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-rose-500/10 text-rose-400 border border-rose-500/30">
+                                ⚠️ {{ item.impact_level }}
+                            </span>
+                        {% elif "مهم" in item.impact_level %}
+                            <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-amber-500/10 text-amber-400 border border-amber-500/30">
+                                ⚡ {{ item.impact_level }}
+                            </span>
+                        {% else %}
+                            <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-slate-800 text-slate-300 border border-slate-700">
+                                ℹ️ {{ item.impact_level }}
+                            </span>
+                        {% endif %}
+                    </div>
+
+                    <div class="text-[11px] text-slate-400 font-mono">
+                        دسته‌بندی: <strong class="text-slate-300">{{ item.category }}</strong>
+                    </div>
+
+                    <h3 class="text-base font-bold text-white leading-snug">
+                        <a href="/news/{{ item.id }}" class="hover:text-sky-300 transition">
+                            {{ item.title }}
+                        </a>
+                    </h3>
+
+                    <p class="text-xs text-slate-300 leading-relaxed line-clamp-3">
+                        {{ item.summary }}
+                    </p>
+
+                    {% if item.key_changes %}
+                    <div class="bg-slate-950/70 p-3.5 rounded-2xl border border-slate-800/80 text-xs text-slate-200 whitespace-pre-line leading-relaxed">
+                        <span class="text-[10px] text-sky-400 font-bold block mb-1">📌 تغییرات کلیدی و مبالغ جدید:</span>
+                        {{ item.key_changes }}
+                    </div>
+                    {% endif %}
                 </div>
-                <h3 class="text-base font-bold text-white mb-2">سیستم لایسنسینگ آفلاین</h3>
+
+                <div class="pt-4 border-t border-slate-800/80 flex items-center justify-between text-xs">
+                    <span class="text-slate-400 truncate max-w-[170px]" title="{{ item.source_name }}">🏛️ {{ item.source_name }}</span>
+                    <a href="/news/{{ item.id }}" class="text-sky-400 hover:text-sky-300 font-bold flex items-center gap-1 transition">
+                        تحلیل کامل <span>←</span>
+                    </a>
+                </div>
+            </article>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<!-- Section: Comparison Matrix (ApplyForge vs Traditional Agencies) -->
+<section id="compare" class="py-24 max-w-7xl mx-auto px-6 space-y-12">
+    <div class="text-center space-y-4 max-w-2xl mx-auto">
+        <span class="text-xs font-bold text-emerald-400 bg-emerald-500/10 px-3.5 py-1.5 rounded-full border border-emerald-500/20">تفاوت آشکار در کیفیت و هزینه</span>
+        <h2 class="text-3xl md:text-4xl font-black text-white">
+            چرا ApplyForge بهتر از موسسات سنتی مهاجرت است؟
+        </h2>
+        <p class="text-xs md:text-sm text-slate-400 leading-relaxed">
+            مقایسه شفاف فناوری هوش مصنوعی چند ایجنتی با روش‌های پرهزینه، زمان‌بر و غیرشفاف مشاوره‌های سنتی
+        </p>
+    </div>
+
+    <div class="bg-slate-900/80 rounded-3xl border border-slate-800 overflow-hidden shadow-2xl">
+        <div class="overflow-x-auto">
+            <table class="w-full text-right text-xs md:text-sm">
+                <thead class="bg-slate-950 text-slate-400 border-b border-slate-800">
+                    <tr>
+                        <th class="p-5 font-bold">معیار مقایسه</th>
+                        <th class="p-5 font-black text-sky-400 bg-sky-950/20 border-r border-l border-sky-500/20">⚡ پلتفرم ApplyForge SaaS</th>
+                        <th class="p-5 font-semibold text-slate-400">موسسات و وکلای سنتی مهاجرت</th>
+                    </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-800/70 text-slate-300">
+                    <tr class="hover:bg-slate-800/30 transition">
+                        <td class="p-5 font-bold text-white">هزینه نهایی</td>
+                        <td class="p-5 font-black text-emerald-400 bg-sky-950/10 border-r border-l border-sky-500/20">
+                            ۱ پرونده کاملاً رایگان (کدهای اقتصادی برای پرونده‌های بعدی)
+                        </td>
+                        <td class="p-5 text-slate-400">
+                            بین ۳۰ الی ۱۰۰ میلیون تومان حق مشاوره و قرارداد
+                        </td>
+                    </tr>
+                    <tr class="hover:bg-slate-800/30 transition">
+                        <td class="p-5 font-bold text-white">مدت زمان تحویل مدارک</td>
+                        <td class="p-5 font-bold text-sky-400 bg-sky-950/10 border-r border-l border-sky-500/20">
+                            کمتر از ۵ دقیقه به صورت آنی
+                        </td>
+                        <td class="p-5 text-slate-400">
+                            بین ۱ تا ۳ ماه انتظار برای نگارش یک رزومه و انگیزه‌نامه معمولی
+                        </td>
+                    </tr>
+                    <tr class="hover:bg-slate-800/30 transition">
+                        <td class="p-5 font-bold text-white">به‌روز بودن قوانین تمکن و سفارت</td>
+                        <td class="p-5 font-bold text-sky-400 bg-sky-950/10 border-r border-l border-sky-500/20">
+                            رصد روزانه و خودکار ساعت ۹ صبح از DAAD, IRCC, UKVI
+                        </td>
+                        <td class="p-5 text-slate-400">
+                            متکی به حافظه شخصی و اطلاعات غالباً تاریخ‌گذشته
+                        </td>
+                    </tr>
+                    <tr class="hover:bg-slate-800/30 transition">
+                        <td class="p-5 font-bold text-white">فرمت و کیفیت خروجی رزومه</td>
+                        <td class="p-5 font-bold text-sky-400 bg-sky-950/10 border-r border-l border-sky-500/20">
+                            سورس کامپایل‌پذیر LaTeX ModernCV + مارک‌داون استاندارد ATS
+                        </td>
+                        <td class="p-5 text-slate-400">
+                            فایل‌های وُرد یا پی‌دی‌اف‌های قالب آماده Canava غیرقابل ویرایش
+                        </td>
+                    </tr>
+                    <tr class="hover:bg-slate-800/30 transition">
+                        <td class="p-5 font-bold text-white">محدودیت دانشگاه و مقصد</td>
+                        <td class="p-5 font-bold text-sky-400 bg-sky-950/10 border-r border-l border-sky-500/20">
+                            تمامی دانشگاه‌ها و شهرهای دنیا بدون هیچ محدودیت
+                        </td>
+                        <td class="p-5 text-slate-400">
+                            هدایت متقاضی به سمت دانشگاه‌های دارای پورسانت و پولی
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</section>
+
+<!-- Section: How It Works -->
+<section id="how-it-works" class="py-24 bg-slate-950/60 border-t border-slate-900">
+    <div class="max-w-7xl mx-auto px-6 space-y-16">
+        <div class="text-center space-y-4 max-w-2xl mx-auto">
+            <span class="text-xs font-bold text-indigo-400 bg-indigo-500/10 px-3.5 py-1.5 rounded-full border border-indigo-500/20">فرایند ساده و بی‌دغدغه</span>
+            <h2 class="text-3xl md:text-4xl font-black text-white">
+                در ۳ گام پرونده برنده خود را تحویل بگیرید
+            </h2>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8 text-center relative">
+            <div class="bg-slate-900/80 p-8 rounded-3xl border border-slate-800 space-y-4">
+                <div class="w-12 h-12 rounded-2xl bg-sky-500 text-slate-950 font-black text-lg flex items-center justify-center mx-auto shadow-lg shadow-sky-500/20">
+                    ۱
+                </div>
+                <h3 class="text-base font-bold text-white">تکمیل فرم ویزارد ۵ مرحله‌ای</h3>
                 <p class="text-xs text-slate-400 leading-relaxed">
-                    مدیریت فروش و شارژ پرونده‌ها با کدهای لایسنس آفلاین بدون نیاز به درگاه‌های بانکی، مناسب فروش در کانال‌ها و سایت‌های شخصی.
+                    معدل، سوابق تحصیلی، مقصد هدف (شهر و کشور)، مشخصات گیت‌هاب و شرایط اختصاصی خود را وارد می‌کنید.
+                </p>
+            </div>
+
+            <div class="bg-slate-900/80 p-8 rounded-3xl border border-slate-800 space-y-4">
+                <div class="w-12 h-12 rounded-2xl bg-indigo-500 text-white font-black text-lg flex items-center justify-center mx-auto shadow-lg shadow-indigo-500/20">
+                    ۲
+                </div>
+                <h3 class="text-base font-bold text-white">تحلیل خط لوله چند ایجنتی</h3>
+                <p class="text-xs text-slate-400 leading-relaxed">
+                    ایجنت‌های تبدیل معدل، رصد قوانین ویزا، تطبیق دانشگاهی و استخراج برگ‌های برنده همزمان در پس‌زمینه اجرا می‌شوند.
+                </p>
+            </div>
+
+            <div class="bg-slate-900/80 p-8 rounded-3xl border border-slate-800 space-y-4">
+                <div class="w-12 h-12 rounded-2xl bg-emerald-500 text-slate-950 font-black text-lg flex items-center justify-center mx-auto shadow-lg shadow-emerald-500/20">
+                    ۳
+                </div>
+                <h3 class="text-base font-bold text-white">دریافت پکیج و داشبورد زنده</h3>
+                <p class="text-xs text-slate-400 leading-relaxed">
+                    رزومه لاتک، انگیزه‌نامه، گزارش راهبردی و داشبورد آنلاین پرونده را به همراه فایل ZIP یکجا دانلود می‌کنید.
                 </p>
             </div>
         </div>
     </div>
-</div>
+</section>
+
+<!-- Section: FAQ Accordion -->
+<section id="faq" class="py-24 max-w-4xl mx-auto px-6 space-y-12">
+    <div class="text-center space-y-4">
+        <span class="text-xs font-bold text-sky-400 bg-sky-500/10 px-3.5 py-1.5 rounded-full border border-sky-500/20">پاسخ به ابهامات متداول</span>
+        <h2 class="text-3xl font-black text-white">سوالات متداول متقاضیان اپلای</h2>
+    </div>
+
+    <div class="space-y-4 text-right">
+        <details class="bg-slate-900/80 p-6 rounded-2xl border border-slate-800 group" open>
+            <summary class="font-bold text-white text-sm cursor-pointer list-none flex items-center justify-between">
+                <span>چگونه می‌توانم پرونده اول خود را به صورت رایگان دریافت کنم؟</span>
+                <span class="text-sky-400 text-lg group-open:rotate-180 transition-transform">▾</span>
+            </summary>
+            <p class="text-xs text-slate-300 leading-relaxed mt-4 pt-4 border-t border-slate-800/80">
+                به محض ثبت‌نام در سامانه ApplyForge، ۱ اعتبار هدیه رایگان به حساب شما تخصیص می‌یابد و می‌توانید بدون نیاز به کارت بانکی یا پرداخت وجه، اولین پرونده کامل خود را برای هر دانشگاهی بسازید.
+            </p>
+        </details>
+
+        <details class="bg-slate-900/80 p-6 rounded-2xl border border-slate-800 group">
+            <summary class="font-bold text-white text-sm cursor-pointer list-none flex items-center justify-between">
+                <span>آیا رزومه LaTeX تولید شده استاندارد است و در Overleaf کامپایل می‌شود؟</span>
+                <span class="text-sky-400 text-lg group-open:rotate-180 transition-transform">▾</span>
+            </summary>
+            <p class="text-xs text-slate-300 leading-relaxed mt-4 pt-4 border-t border-slate-800/80">
+                بله، سورس تولید شده به فرمت کاملاً معتبر پکیج ModernCV است. تمام کاراکترهای ویژه به درستی اسکیپ شده و مستقیماً در Overleaf یا هر کامپایلر استاندارد لاتک خروجی PDF تمیز و بی‌نقص تولید می‌کند.
+            </p>
+        </details>
+
+        <details class="bg-slate-900/80 p-6 rounded-2xl border border-slate-800 group">
+            <summary class="font-bold text-white text-sm cursor-pointer list-none flex items-center justify-between">
+                <span>رادار قوانین مهاجرتی (Legal Sentinel) چگونه مبالغ تمکن را به‌روز نگه می‌دارد؟</span>
+                <span class="text-sky-400 text-lg group-open:rotate-180 transition-transform">▾</span>
+            </summary>
+            <p class="text-xs text-slate-300 leading-relaxed mt-4 pt-4 border-t border-slate-800/80">
+                این ایجنت به صورت خودکار هر روز راس ساعت ۹:۰۰ صبح مراجع رسمی از جمله وزارت امور خارجه آلمان (Auswärtiges Amt)، اداره مهاجرت کانادا (IRCC) و سازمان Campus France را اسکن کرده و مبالغ جدید حساب‌های مسدود (مثل افزایش رقم Sperrkonto به ۱۱,۹۰۴ یورو) را در سیستم ذخیره می‌کند.
+            </p>
+        </details>
+
+        <details class="bg-slate-900/80 p-6 rounded-2xl border border-slate-800 group">
+            <summary class="font-bold text-white text-sm cursor-pointer list-none flex items-center justify-between">
+                <span>اگر شرایط خاصی مانند اقامت کشور دیگر یا خانواده در مقصد داشته باشم چه می‌شود؟</span>
+                <span class="text-sky-400 text-lg group-open:rotate-180 transition-transform">▾</span>
+            </summary>
+            <p class="text-xs text-slate-300 leading-relaxed mt-4 pt-4 border-t border-slate-800/80">
+                در مرحله سوم ویزارد، بخشی برای ثبت شرایط خاص در نظر گرفته شده است. این اطلاعات توسط ایجنت حقوقی تحلیل شده و برای مسائلی مانند اثبات اسکان، دریافت نوبت سریع‌تر از سفارت در کشور ثالث و تعهدنامه مالی بستگان راهکار عملی پیشنهاد می‌دهد.
+            </p>
+        </details>
+    </div>
+</section>
+
+<!-- Final CTA Section -->
+<section class="py-20 max-w-7xl mx-auto px-6">
+    <div class="bg-gradient-to-r from-sky-600/30 via-indigo-600/30 to-sky-600/20 p-10 md:p-16 rounded-3xl border border-sky-500/30 text-center space-y-6 shadow-2xl relative overflow-hidden">
+        <h2 class="text-3xl md:text-5xl font-black text-white leading-tight">
+            همین امروز مسیر اپلای و مهاجرت تحصیلی خود را دگرگون کنید
+        </h2>
+        <p class="text-sm md:text-base text-slate-300 max-w-2xl mx-auto leading-relaxed">
+            با ۱ پرونده هدیه رایگان، کیفیت فوق‌العاده اسناد هوشمند و قدرت رادار قوانین ApplyForge را خودتان آزمایش کنید.
+        </p>
+        <div class="pt-4">
+            {% if user %}
+                <a href="/wizard" class="bg-sky-500 hover:bg-sky-400 text-slate-950 font-black px-10 py-4 rounded-2xl text-sm transition-all shadow-xl shadow-sky-500/25 inline-flex items-center gap-2">
+                    <span>➕</span> ساخت فوری پرونده جدید
+                </a>
+            {% else %}
+                <a href="/register" class="bg-sky-500 hover:bg-sky-400 text-slate-950 font-black px-10 py-4 rounded-2xl text-sm transition-all shadow-xl shadow-sky-500/25 inline-flex items-center gap-2">
+                    <span>🎁</span> ثبت‌نام و دریافت ۱ پرونده رایگان
+                </a>
+            {% endif %}
+        </div>
+    </div>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script>
+    function filterLandingRadar(country, btn) {
+        document.querySelectorAll('.landing-filter-btn').forEach(b => {
+            b.className = 'landing-filter-btn bg-slate-900 hover:bg-slate-800 text-slate-300 font-semibold text-xs px-4 py-2 rounded-xl border border-slate-800 transition';
+        });
+        btn.className = 'landing-filter-btn active bg-sky-500 text-slate-950 font-bold text-xs px-4 py-2 rounded-xl transition';
+
+        const cards = document.querySelectorAll('.landing-radar-card');
+        cards.forEach(c => {
+            const cardCountry = c.getAttribute('data-country') || '';
+            if (country === 'all' || cardCountry.toLowerCase().includes(country.toLowerCase())) {
+                c.classList.remove('hidden');
+            } else {
+                c.classList.add('hidden');
+            }
+        });
+    }
+</script>
 {% endblock %}

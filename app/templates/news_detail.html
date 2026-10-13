@@ -1,0 +1,195 @@
+{% extends "base.html" %}
+
+{% block title %}{{ update.title }} — رادار اخبار و قوانین مهاجرتی | ApplyForge{% endblock %}
+
+{% block meta_description %}{{ update.summary[:160] }}{% endblock %}
+
+{% block meta_keywords %}{{ update.country }}, قوانین مهاجرتی, تمکن مالی, {{ update.category }}, ویزای تحصیلی, سفارت{% endblock %}
+
+{% block canonical_url %}https://apply.cinnamonroll.ir/news/{{ update.id }}{% endblock %}
+
+{% block og_type %}article{% endblock %}
+{% block og_title %}{{ update.title }}{% endblock %}
+{% block og_description %}{{ update.summary[:200] }}{% endblock %}
+{% block og_url %}https://apply.cinnamonroll.ir/news/{{ update.id }}{% endblock %}
+
+{% block head %}
+<!-- Schema.org NewsArticle JSON-LD for Automated SEO -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "NewsArticle",
+  "headline": "{{ update.title }}",
+  "description": "{{ update.summary }}",
+  "datePublished": "{{ update.created_at.isoformat() if update.created_at else '2026-10-14T09:00:00+03:30' }}",
+  "dateModified": "{{ update.updated_at.isoformat() if update.updated_at else '2026-10-14T09:00:00+03:30' }}",
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://apply.cinnamonroll.ir/news/{{ update.id }}"
+  },
+  "author": {
+    "@type": "Organization",
+    "name": "ApplyForge Legal Sentinel",
+    "url": "https://apply.cinnamonroll.ir"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "ApplyForge",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://apply.cinnamonroll.ir/favicon.ico"
+    }
+  },
+  "articleSection": "{{ update.category }}",
+  "inLanguage": "fa"
+}
+</script>
+{% endblock %}
+
+{% block content %}
+<div class="max-w-4xl mx-auto px-6 py-12">
+    <!-- Breadcrumbs -->
+    <nav class="flex items-center gap-2 text-xs text-slate-400 mb-8" aria-label="Breadcrumb">
+        <a href="/" class="hover:text-sky-400 transition">صفحه اصلی</a>
+        <span>›</span>
+        <a href="/#radar" class="hover:text-sky-400 transition">رادار قوانین و تمکن مالی</a>
+        <span>›</span>
+        <span class="text-slate-300 font-semibold truncate">{{ update.country }}</span>
+    </nav>
+
+    <!-- Main Article Container -->
+    <article class="bg-slate-900/90 rounded-3xl border border-slate-800 p-8 md:p-12 shadow-2xl space-y-8">
+        <header class="space-y-4 border-b border-slate-800 pb-8">
+            <div class="flex flex-wrap items-center gap-2">
+                <span class="text-xs font-bold px-3 py-1 rounded-full bg-sky-500/10 text-sky-400 border border-sky-500/20">
+                    {% if update.country == "Germany" %}🇩🇪 آلمان
+                    {% elif update.country == "Canada" %}🇨🇦 کانادا
+                    {% elif update.country == "France" %}🇫🇷 فرانسه
+                    {% elif update.country == "Italy" %}🇮🇹 ایتالیا
+                    {% elif update.country == "United Kingdom" %}🇬🇧 بریتانیا
+                    {% else %}🌍 {{ update.country }}{% endif %}
+                </span>
+
+                <span class="text-xs font-semibold px-3 py-1 rounded-full bg-slate-800 text-slate-300 border border-slate-700">
+                    {{ update.category }}
+                </span>
+
+                {% if "بحرانی" in update.impact_level %}
+                    <span class="text-xs font-bold px-3 py-1 rounded-full bg-rose-500/10 text-rose-400 border border-rose-500/20">
+                        ⚠️ سطح اهمیت: بحرانی
+                    </span>
+                {% elif "مهم" in update.impact_level %}
+                    <span class="text-xs font-bold px-3 py-1 rounded-full bg-amber-500/10 text-amber-400 border border-amber-500/20">
+                        ⚡ سطح اهمیت: مهم
+                    </span>
+                {% else %}
+                    <span class="text-xs font-bold px-3 py-1 rounded-full bg-slate-800 text-slate-300 border border-slate-700">
+                        ℹ️ سطح اهمیت: اطلاع‌رسانی
+                    </span>
+                {% endif %}
+            </div>
+
+            <h1 class="text-2xl md:text-4xl font-black text-white leading-tight">
+                {{ update.title }}
+            </h1>
+
+            <div class="flex flex-wrap items-center justify-between gap-4 text-xs text-slate-400 pt-2">
+                <div class="flex items-center gap-2">
+                    <span>🏛️ مرجع استناد رسمی:</span>
+                    <strong class="text-slate-200">{{ update.source_name }}</strong>
+                </div>
+                {% if update.effective_date %}
+                <div class="flex items-center gap-1 font-mono">
+                    <span>📅 تاریخ لازم‌الاجرا شدن:</span>
+                    <span class="text-sky-400">{{ update.effective_date }}</span>
+                </div>
+                {% endif %}
+            </div>
+        </header>
+
+        <!-- Summary & Key Changes Box -->
+        <div class="space-y-6">
+            <div>
+                <h2 class="text-lg font-bold text-white mb-3">خلاصه بخشنامه و آخرین ابلاغیه</h2>
+                <p class="text-slate-300 text-sm md:text-base leading-relaxed text-justify">
+                    {{ update.summary }}
+                </p>
+            </div>
+
+            {% if update.key_changes %}
+            <div class="bg-gradient-to-r from-sky-950/40 via-slate-900 to-slate-950 p-6 rounded-2xl border border-sky-500/30">
+                <h3 class="text-sm font-bold text-sky-400 mb-3 flex items-center gap-2">
+                    <span>📌</span> نکات کلیدی، مبالغ جدید و الزامات اجرایی:
+                </h3>
+                <div class="text-xs md:text-sm text-slate-200 leading-relaxed whitespace-pre-line space-y-1">
+                    {{ update.key_changes }}
+                </div>
+            </div>
+            {% endif %}
+
+            <div class="bg-slate-950/70 p-6 rounded-2xl border border-slate-800/80 space-y-3">
+                <h3 class="text-sm font-bold text-white">تحلیل راهبردی برای متقاضیان این مقصد</h3>
+                <p class="text-xs text-slate-400 leading-relaxed">
+                    این مصوبه به صورت خودکار در سیستم محاسبات و هوش چند ایجنتی <strong class="text-slate-200">ApplyForge</strong> یکپارچه شده است. در صورتی که مقصد تحصیلی خود را <span class="text-sky-400 font-semibold">{{ update.country }}</span> انتخاب کنید، ایجنت‌های حقوقی و نگارش اسناد، مبالغ تمکن مالی، ساعات مجاز کار و استراتژی ویزای شما را دقیقا منطبق بر این بخشنامه تنظیم خواهند کرد.
+                </p>
+            </div>
+        </div>
+
+        <!-- Official Link if available -->
+        {% if update.source_url %}
+        <div class="pt-4 border-t border-slate-800 flex items-center justify-between text-xs">
+            <span class="text-slate-400">مشاهده صفحه رسمی منبع:</span>
+            <a href="{{ update.source_url }}" target="_blank" rel="noopener noreferrer" class="text-sky-400 hover:text-sky-300 flex items-center gap-1 font-mono">
+                {{ update.source_name }} <span>↗</span>
+            </a>
+        </div>
+        {% endif %}
+
+        <!-- High-Conversion Action Box -->
+        <div class="bg-gradient-to-r from-sky-600/20 via-indigo-600/20 to-sky-600/10 p-8 rounded-3xl border border-sky-500/30 text-center space-y-4">
+            <h3 class="text-lg md:text-xl font-bold text-white">
+                آماده‌اید پرونده اپلای خود برای {{ update.country }} را بسازید؟
+            </h3>
+            <p class="text-xs text-slate-300 max-w-xl mx-auto leading-relaxed">
+                با پر کردن فرم اطلاعات در کمتر از ۵ دقیقه، رزومه استاندارد LaTeX ModernCV، انگیزه‌نامه اختصاصی (SOP) و ارزیابی شانس قبولی خود را دریافت کنید.
+            </p>
+            <div class="pt-2">
+                {% if user %}
+                    <a href="/wizard" class="inline-flex items-center gap-2 bg-sky-500 hover:bg-sky-400 text-slate-950 font-bold px-8 py-3 rounded-xl text-xs transition shadow-lg shadow-sky-500/20">
+                        🚀 شروع ساخت پرونده جدید
+                    </a>
+                {% else %}
+                    <a href="/register" class="inline-flex items-center gap-2 bg-sky-500 hover:bg-sky-400 text-slate-950 font-bold px-8 py-3 rounded-xl text-xs transition shadow-lg shadow-sky-500/20">
+                        🎁 ثبت‌نام و ساخت پرونده با ۱ تست هدیه
+                    </a>
+                {% endif %}
+            </div>
+        </div>
+    </article>
+
+    <!-- Related Articles -->
+    {% if related_updates %}
+    <div class="mt-12 space-y-6">
+        <h3 class="text-base font-bold text-white flex items-center gap-2">
+            <span>📚</span> سایر بخشنامه‌ها و تغییرات اخیر قوانین
+        </h3>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+            {% for r in related_updates %}
+            <a href="/news/{{ r.id }}" class="bg-slate-900/60 p-5 rounded-2xl border border-slate-800 hover:border-sky-500/40 transition block space-y-2 group">
+                <div class="flex items-center justify-between text-[11px]">
+                    <span class="text-sky-400 font-bold">{{ r.country }}</span>
+                    <span class="text-slate-500 font-mono">{{ r.category }}</span>
+                </div>
+                <h4 class="text-xs font-bold text-white group-hover:text-sky-300 transition line-clamp-2 leading-relaxed">
+                    {{ r.title }}
+                </h4>
+                <p class="text-[11px] text-slate-400 line-clamp-2">
+                    {{ r.summary }}
+                </p>
+            </a>
+            {% endfor %}
+        </div>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}

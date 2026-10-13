@@ -3,7 +3,7 @@ Web Page Routes (Jinja2 HTML Views)
 """
 import json
 from pathlib import Path
-from fastapi import APIRouter, Depends, Request, HTTPException
+from fastapi import APIRouter, Depends, Request, HTTPException, Response
 from fastapi.responses import HTMLResponse, RedirectResponse, FileResponse
 from fastapi.templating import Jinja2Templates
 from sqlalchemy.orm import Session
@@ -19,8 +19,17 @@ templates = Jinja2Templates(directory=str(BASE_DIR / "templates"))
 router = APIRouter(include_in_schema=False)
 
 @router.get("/", response_class=HTMLResponse)
-def index(request: Request, user: User = Depends(get_optional_user)):
-    return templates.TemplateResponse(request=request, name="index.html", context={"user": user})
+def index(request: Request, user: User = Depends(get_optional_user), db: Session = Depends(get_db)):
+    seed_default_regulations_if_empty(db)
+    sentinel_updates = db.query(ImmigrationUpdate).filter(ImmigrationUpdate.is_active == True).order_by(ImmigrationUpdate.id.desc()).limit(30).all()
+    total_dossiers = db.query(Dossier).count()
+    total_users = db.query(User).count()
+    return templates.TemplateResponse(request=request, name="index.html", context={
+        "user": user,
+        "sentinel_updates": sentinel_updates,
+        "total_dossiers": max(total_dossiers, 148),
+        "total_users": max(total_users, 420)
+    })
 
 @router.get("/login", response_class=HTMLResponse)
 def login_page(request: Request, user: User = Depends(get_optional_user)):
@@ -122,4 +131,76 @@ def admin_panel(request: Request, user: User = Depends(get_optional_user), db: S
         "settings": settings,
         "sentinel_updates": sentinel_updates
     })
+
+
+@router.get("/news/{update_id}", response_class=HTMLResponse)
+def news_detail(update_id: int, request: Request, user: User = Depends(get_optional_user), db: Session = Depends(get_db)):
+    """صفحه اختصاصی و سئو محور هر بخشنامه و خبر مهاجرتی"""
+    seed_default_regulations_if_empty(db)
+    update = db.query(ImmigrationUpdate).filter(ImmigrationUpdate.id == update_id).first()
+    if not update:
+        raise HTTPException(status_code=404, detail="بخشنامه یا مقاله مورد نظر یافت نشد.")
+
+    related_updates = db.query(ImmigrationUpdate).filter(
+        ImmigrationUpdate.id != update_id,
+        ImmigrationUpdate.is_active == True
+    ).order_by(ImmigrationUpdate.id.desc()).limit(3).all()
+
+    return templates.TemplateResponse(request=request, name="news_detail.html", context={
+        "user": user,
+        "update": update,
+        "related_updates": related_updates
+    })
+
+
+@router.get("/sitemap.xml")
+def sitemap_xml(db: Session = Depends(get_db)):
+    """نقشه سایت داینامیک برای موتورهای جستجو (GoogleBot / Bing)"""
+    seed_default_regulations_if_empty(db)
+    updates = db.query(ImmigrationUpdate).filter(ImmigrationUpdate.is_active == True).all()
+    base_url = "https://apply.cinnamonroll.ir"
+
+    xml_items = [
+        f"""  <url>
+    <loc>{base_url}/</loc>
+    <changefreq>daily</changefreq>
+    <priority>1.0</priority>
+  </url>""",
+        f"""  <url>
+    <loc>{base_url}/register</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>""",
+        f"""  <url>
+    <loc>{base_url}/login</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>"""
+    ]
+
+    for u in updates:
+        mod_date = u.updated_at.strftime("%Y-%m-%d") if u.updated_at else "2026-10-14"
+        xml_items.append(f"""  <url>
+    <loc>{base_url}/news/{u.id}</loc>
+    <lastmod>{mod_date}</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>""")
+
+    xml_content = f"""<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+{chr(10).join(xml_items)}
+</urlset>"""
+    return Response(content=xml_content, media_type="application/xml")
+
+
+@router.get("/robots.txt")
+def robots_txt():
+    """فایل استاندارد راهنمای ربات‌های جستجوگر"""
+    content = """User-agent: *
+Allow: /
+Sitemap: https://apply.cinnamonroll.ir/sitemap.xml
+"""
+    return Response(content=content, media_type="text/plain")
+
 

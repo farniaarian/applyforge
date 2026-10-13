@@ -265,3 +265,46 @@ def test_api_sentinel_endpoints():
     del_res = client.delete(f"/api/admin/sentinel/update/{update_id}", headers=auth_header)
     assert del_res.status_code == 200
     assert del_res.json()["success"] is True
+
+
+def test_landing_page_and_seo_routes():
+    """
+    بررسی لندینگ پیج جدید، صفحات وبلاگی مجزای اخبار و فایل‌های SEO
+    """
+    client = TestClient(app)
+    db = TestingSessionLocal()
+    seed_default_regulations_if_empty(db)
+    sample_news = db.query(ImmigrationUpdate).first()
+    db.close()
+
+    # ۱. تست لندینگ پیج اصلی (/)
+    res_index = client.get("/")
+    assert res_index.status_code == 200
+    html_index = res_index.text
+    assert "اپلای‌فورج" in html_index or "ApplyForge" in html_index
+    assert "رادار و مجله هوشمند قوانین مهاجرتی" in html_index
+    assert "ماشین حساب باواریا" not in html_index
+    assert "9router" not in html_index
+
+    # ۲. تست صفحه جزییات خبر و رگولیشن با متاتگ‌های SEO
+    assert sample_news is not None
+    res_news = client.get(f"/news/{sample_news.id}")
+    assert res_news.status_code == 200
+    html_news = res_news.text
+    assert sample_news.title in html_news
+    assert "schema.org" in html_news
+    assert "NewsArticle" in html_news
+
+    # ۳. تست sitemap.xml
+    res_sitemap = client.get("/sitemap.xml")
+    assert res_sitemap.status_code == 200
+    assert "application/xml" in res_sitemap.headers.get("content-type", "")
+    assert "<urlset" in res_sitemap.text
+    assert f"<loc>https://apply.cinnamonroll.ir/news/{sample_news.id}</loc>" in res_sitemap.text
+
+    # ۴. تست robots.txt
+    res_robots = client.get("/robots.txt")
+    assert res_robots.status_code == 200
+    assert "text/plain" in res_robots.headers.get("content-type", "")
+    assert "Sitemap: https://apply.cinnamonroll.ir/sitemap.xml" in res_robots.text
+
