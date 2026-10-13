@@ -114,7 +114,7 @@ def register(req: RegisterRequest, response: Response, db: Session = Depends(get
         email=req.email.lower().strip(),
         hashed_password=hash_password(req.password),
         role="user",
-        credits=1  # ۱ اعتبار هدیه رایگان برای تجربه اولین پرونده
+        credits=0  # شروع بدون اعتبار رایگان؛ اعمال ۵۰٪ تخفیف برای اولین پرونده
     )
     db.add(new_user)
     db.commit()

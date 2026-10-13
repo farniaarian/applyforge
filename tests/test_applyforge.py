@@ -139,7 +139,7 @@ def test_api_auth_and_user_flow():
     assert reg_res.status_code == 200
     data = reg_res.json()
     assert data["success"] is True
-    assert data["user"]["credits"] == 1  # ۱ اعتبار هدیه اولیه
+    assert data["user"]["credits"] == 0  # شروع بدون اعتبار رایگان؛ ۵۰٪ تخفیف اعمال می‌شود
 
     token = data["token"]
     headers = {"Authorization": f"Bearer {token}"}
@@ -148,7 +148,7 @@ def test_api_auth_and_user_flow():
     me_res = client.get("/api/user/me", headers=headers)
     assert me_res.status_code == 200
     assert me_res.json()["email"] == "newuser@test.com"
-    assert me_res.json()["credits"] == 1
+    assert me_res.json()["credits"] == 0
 
 import json
 from unittest.mock import patch

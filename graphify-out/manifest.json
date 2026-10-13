@@ -264,21 +264,21 @@
     "semantic_hash": ""
   },
   "app/models.py": {
-    "mtime": 1791931895.560246,
-    "seen": 1791933071.529032,
-    "ast_hash": "7387e7ecabb9bd73859679d997d9e0aa",
+    "mtime": 1791935041.970007,
+    "seen": 1791935526.066348,
+    "ast_hash": "76f7c0d0a8e4546d61607873050f464f",
     "semantic_hash": ""
   },
   "app/routers/api_routes.py": {
-    "mtime": 1791932350.5643287,
-    "seen": 1791933071.529033,
-    "ast_hash": "dfaddb3b85a1c303d2a07906e208c081",
+    "mtime": 1791935053.0389218,
+    "seen": 1791935526.066349,
+    "ast_hash": "87c5bad6188376628c028e00bc31123e",
     "semantic_hash": ""
   },
   "app/routers/web_routes.py": {
-    "mtime": 1791933950.5281413,
-    "seen": 1791934269.731404,
-    "ast_hash": "6f93bda8fccf089275406fe76bd30a49",
+    "mtime": 1791935340.1675854,
+    "seen": 1791935526.066349,
+    "ast_hash": "a3ac4449ea521687b2cc00bd615ddf3a",
     "semantic_hash": ""
   },
   "app/services/agents/__init__.py": {
@@ -342,9 +342,9 @@
     "semantic_hash": ""
   },
   "tests/test_applyforge.py": {
-    "mtime": 1791932939.9850793,
-    "seen": 1791933071.529043,
-    "ast_hash": "7acb559848995e7f80eda9e7c4d928e2",
+    "mtime": 1791935451.32074,
+    "seen": 1791935526.066359,
+    "ast_hash": "e3132887ece99297ec9129b36cd64a04",
     "semantic_hash": ""
   },
   "app/templates/admin.html": {
@@ -354,15 +354,15 @@
     "semantic_hash": ""
   },
   "app/templates/base.html": {
-    "mtime": 1791934008.2196023,
-    "seen": 1791934269.7314198,
-    "ast_hash": "c797afda7596c580502df15dbc3c3eaa",
+    "mtime": 1791935074.0637567,
+    "seen": 1791935526.0663638,
+    "ast_hash": "9b0b3aebb4e51d685c94a4487a0d0c91",
     "semantic_hash": ""
   },
   "app/templates/dashboard.html": {
-    "mtime": 1791932576.053158,
-    "seen": 1791933071.529048,
-    "ast_hash": "6f0feeda85b65c9c9a65c4bd761b8dbe",
+    "mtime": 1791935422.8312912,
+    "seen": 1791935526.0663638,
+    "ast_hash": "58589ea92ac9b12706c82a7ea5856f13",
     "semantic_hash": ""
   },
   "app/templates/dossier_detail.html": {
@@ -372,21 +372,21 @@
     "semantic_hash": ""
   },
   "app/templates/index.html": {
-    "mtime": 1791934134.418019,
-    "seen": 1791934269.731422,
-    "ast_hash": "884606cd6af5033416ec0de31f2b4e2f",
+    "mtime": 1791935194.2227416,
+    "seen": 1791935526.066365,
+    "ast_hash": "7ddc5dd31ffa3ca94743c42faabed159",
     "semantic_hash": ""
   },
   "app/templates/login.html": {
-    "mtime": 1791930777.7187922,
-    "seen": 1791933071.52905,
-    "ast_hash": "cd9a045e292bf26b4c0099ee1d679e5e",
+    "mtime": 1791935114.39221,
+    "seen": 1791935526.066366,
+    "ast_hash": "6bc96676935d7084d5cb055abe247b00",
     "semantic_hash": ""
   },
   "app/templates/register.html": {
-    "mtime": 1791920772.1207097,
-    "seen": 1791921689.5419,
-    "ast_hash": "4a67dc445e35088454c1db54bcf8bb69",
+    "mtime": 1791935097.677876,
+    "seen": 1791935526.066367,
+    "ast_hash": "07cd08833d1aedd2ebc3d6ed554d5f16",
     "semantic_hash": ""
   },
   "app/templates/wizard.html": {
@@ -420,9 +420,9 @@
     "semantic_hash": ""
   },
   "tests/test_sentinel_agent.py": {
-    "mtime": 1791934245.924263,
-    "seen": 1791934269.731415,
-    "ast_hash": "226c6a0837964ec4e88bd62e0b37c1aa",
+    "mtime": 1791935481.592797,
+    "seen": 1791935526.06636,
+    "ast_hash": "fc9b839614e9bf932226ec5bd85415c8",
     "semantic_hash": ""
   },
   "app/templates/news_detail.html": {

@@ -1,17 +1,17 @@
 # Graph Report - joyful-bohr  (2026-10-14)
 
 ## Corpus Check
-- 60 files · ~113,959 words
+- 60 files · ~115,658 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 7 file(s) not represented in the graph (top: .tex 4, (none) 2, .example 1)
 
 ## Summary
-- 531 nodes · 904 edges · 43 communities (41 shown, 2 thin omitted)
-- Extraction: 91% EXTRACTED · 9% INFERRED · 0% AMBIGUOUS · INFERRED: 85 edges (avg confidence: 0.94)
+- 533 nodes · 910 edges · 43 communities (41 shown, 2 thin omitted)
+- Extraction: 90% EXTRACTED · 10% INFERRED · 0% AMBIGUOUS · INFERRED: 87 edges (avg confidence: 0.94)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `fa9c89b2`
+- Built from commit: `3a346bcc`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -61,7 +61,7 @@
 - test_applyforge.py
 
 ## God Nodes (most connected - your core abstractions)
-1. `User` - 42 edges
+1. `User` - 44 edges
 2. `AIService` - 23 edges
 3. `ImmigrationUpdate` - 21 edges
 4. `seed_default_regulations_if_empty()` - 21 edges
@@ -73,15 +73,15 @@
 10. `hash_password()` - 11 edges
 
 ## Surprising Connections (you probably didn't know these)
-- `setup_test_db()` --indirect_call--> `get_db()`  [INFERRED]
-  tests/test_applyforge.py → app/database.py
 - `setup_test_db()` --uses--> `User`  [INFERRED]
   tests/test_applyforge.py → app/models.py
 - `test_full_dossier_pipeline_end_to_end()` --uses--> `User`  [INFERRED]
   tests/test_applyforge.py → app/models.py
 - `setup_test_db()` --uses--> `User`  [INFERRED]
   tests/test_sentinel_agent.py → app/models.py
-- `setup_test_db()` --uses--> `SystemSettings`  [INFERRED]
+- `test_landing_page_and_seo_routes()` --uses--> `User`  [INFERRED]
+  tests/test_sentinel_agent.py → app/models.py
+- `test_full_dossier_pipeline_end_to_end()` --uses--> `Dossier`  [INFERRED]
   tests/test_applyforge.py → app/models.py
 
 ## Import Cycles
@@ -158,8 +158,8 @@ Cohesion: 0.22
 Nodes (8): الف) نقطه قوت بزرگ در منطق اپلای (Plausibility):, ب) نکته باریک مصاحبه ویزا (جلوگیری از شائبه الحاق به خانواده):, تحلیل جامع و استراتژیک استقرار خانواده در شهر اولم (Ulm), ۱. تاثیر مالی فوق‌العاده: حذف احتمالی حساب مسدود (Verpflichtungserklärung), ۲. معافیت از شهریه ۱۵۰۰ یورویی دانشگاه‌های بادن-وورتمبرگ (LHGebG), ۳. حل بزرگ‌ترین بحران دانشجویان خارجی: بحران مسکن و ثبت آدرس (Wohnungsnot & Anmeldung), ۴. تاثیر بر پرونده ویزا و انگیزه‌نامه (Visa Justification & Strategy), ۵. چک‌لیست اقدامات بر اساس شرایط خانواده
 
 ### Community 17 - "dashboard_sync.py"
-Cohesion: 0.17
-Nodes (14): os, re, extract_title_and_summary(), generate_dashboard_html(), get_file_category(), main(), Dynamic Dashboard Auto-Synchronizer for Arian Farnia's Master's Dossier…, scan_all_files() (+6 more)
+Cohesion: 0.15
+Nodes (15): dotenv, os, re, extract_title_and_summary(), generate_dashboard_html(), get_file_category(), main(), Dynamic Dashboard Auto-Synchronizer for Arian Farnia's Master's Dossier… (+7 more)
 
 ### Community 19 - "فهرست رویدادها و تصمیمات کلیدی (Chronological Decision Log)"
 Cohesion: 0.15
@@ -234,41 +234,41 @@ Cohesion: 0.25
 Nodes (7): سامانه کنترل نسخه و بایگانی اسناد (Version Control & Document Snapshots), نسخه ۱ (V1 - Initial Hakim-Sono Focus), نسخه ۲ (V2 - Quantitative Trading & Network Security Focus), نسخه ۳ (V3 - Systems, Linux, Virtualization & DevOps Architecture - CURRENT ACTIVE), ۱. ساختار دایرکتوری‌های نسخه‌بندی (Archive Directory Tree), ۲. مشخصات و تفاوت‌های نسخه‌ها (Version Comparison & Timeline), ۳. سیاست بازگشت به نسخه‌های قبلی (Rollback Policy)
 
 ### Community 37 - "api_routes.py"
-Cohesion: 0.09
-Nodes (53): create_access_token(), get_current_admin(), verify_password(), LicenseKey, User, admin_create_or_edit_update(), admin_delete_update(), admin_generate_licenses() (+45 more)
+Cohesion: 0.11
+Nodes (44): create_access_token(), get_current_admin(), verify_password(), User, admin_create_or_edit_update(), admin_delete_update(), admin_generate_licenses(), admin_get_stats() (+36 more)
 
 ### Community 38 - "orchestrator.py"
-Cohesion: 0.10
-Nodes (29): Any, Academic & University Matchmaking Agent تطبیق هوشمند رشته و نمرات متقاضی با…, run_academic_agent(), Any, Profile & Evidence Inspector Agent تحلیل عمیق سوابق کاری، داده‌های لینکدین و…, run_profile_agent(), escape_latex(), generate_applicant_html_dashboard() (+21 more)
+Cohesion: 0.09
+Nodes (33): Any, Academic & University Matchmaking Agent تطبیق هوشمند رشته و نمرات متقاضی با…, run_academic_agent(), Any, GeoLegal & Immigration Intelligence Agent تحلیل تخصصی قوانین شهریه، اقامت،…, run_geolegal_agent(), Multi-Agent Universal Architecture Package, Any (+25 more)
 
 ### Community 39 - "test_sentinel_agent.py"
 Cohesion: 0.09
-Nodes (46): hash_password(), get_db(), daily_sentinel_scheduler(), lifespan(), ApplyForge SaaS - Main Application Entrypoint, برنامه‌ریزی خودکار اجرای روزانه رادار هوشمند قوانین راس ساعت ۰۹:۰۰ صبح (به وقت…, ImmigrationUpdate, SystemSettings (+38 more)
+Nodes (49): get_current_user(), get_optional_user(), get_token_from_request(), hash_password(), Request, Session, get_db(), daily_sentinel_scheduler() (+41 more)
 
 ### Community 40 - "web_routes.py"
-Cohesion: 0.17
-Nodes (26): get_current_user(), get_optional_user(), get_token_from_request(), Request, Session, Dossier, admin_panel(), create_wizard() (+18 more)
+Cohesion: 0.19
+Nodes (23): Dossier, admin_panel(), create_wizard(), dossier_dashboard_view(), dossier_detail(), generate_profile_enhancement_tips(), index(), login_page() (+15 more)
 
 ### Community 42 - "test_applyforge.py"
-Cohesion: 0.08
-Nodes (29): calculate_bavarian_gpa(), Backward Compatibility Wrapper for Grading Service, calculate_destination_gpa(), Any, Universal Destination Grading Engine موتور تبدیل و انطباق نمرات متقاضی متناسب…, تبدیل نمره متقاضی بر اساس کشور مقصد, fastapi_testclient, pytest (+21 more)
+Cohesion: 0.07
+Nodes (35): LicenseKey, calculate_bavarian_gpa(), Backward Compatibility Wrapper for Grading Service, calculate_destination_gpa(), Any, Universal Destination Grading Engine موتور تبدیل و انطباق نمرات متقاضی متناسب…, تبدیل نمره متقاضی بر اساس کشور مقصد, create_license_keys() (+27 more)
 
 ## Knowledge Gaps
 - **205 isolated node(s):** `🧭 نقشه جامع پرونده و مستندات (Master System Navigation)`, `⚡ چکیده استراتژی دو مسیره (Dual-Track Summary)`, `💡 برگ‌های برنده تثبیت‌شده در پرونده`, `۱. مدارک مورد نیاز (Application Dossier)`, `۲. زمان‌بندی و پورتال ثبت‌نام` (+200 more)
-  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 319 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
+  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 320 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
 - **2 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
 - **Why does `User` connect `api_routes.py` to `web_routes.py`, `test_applyforge.py`, `test_sentinel_agent.py`?**
-  _High betweenness centrality (0.021) - this node is a cross-community bridge._
+  _High betweenness centrality (0.024) - this node is a cross-community bridge._
 - **Why does `AIService` connect `orchestrator.py` to `api_routes.py`, `test_sentinel_agent.py`?**
   _High betweenness centrality (0.014) - this node is a cross-community bridge._
 - **Why does `process_dossier_pipeline()` connect `orchestrator.py` to `web_routes.py`, `test_applyforge.py`, `api_routes.py`, `test_sentinel_agent.py`?**
   _High betweenness centrality (0.009) - this node is a cross-community bridge._
-- **Are the 32 inferred relationships involving `User` (e.g. with `get_current_admin()` and `get_current_user()`) actually correct?**
-  _`User` has 32 INFERRED edges - model-reasoned connections that need verification._
+- **Are the 34 inferred relationships involving `User` (e.g. with `get_current_admin()` and `get_current_user()`) actually correct?**
+  _`User` has 34 INFERRED edges - model-reasoned connections that need verification._
 - **Are the 8 inferred relationships involving `AIService` (e.g. with `admin_trigger_sentinel_scan()` and `run_academic_agent()`) actually correct?**
   _`AIService` has 8 INFERRED edges - model-reasoned connections that need verification._
 - **Are the 13 inferred relationships involving `ImmigrationUpdate` (e.g. with `admin_create_or_edit_update()` and `admin_delete_update()`) actually correct?**

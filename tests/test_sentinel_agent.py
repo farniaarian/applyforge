@@ -295,16 +295,33 @@ def test_landing_page_and_seo_routes():
     assert "schema.org" in html_news
     assert "NewsArticle" in html_news
 
-    # ۳. تست sitemap.xml
-    res_sitemap = client.get("/sitemap.xml")
-    assert res_sitemap.status_code == 200
-    assert "application/xml" in res_sitemap.headers.get("content-type", "")
-    assert "<urlset" in res_sitemap.text
-    assert f"<loc>https://apply.cinnamonroll.ir/news/{sample_news.id}</loc>" in res_sitemap.text
+    # ۳. تست sitemap.xml: عموم کاربران نباید به آن دسترسی داشته باشند (۴۰۴)
+    res_sitemap_public = client.get("/sitemap.xml")
+    assert res_sitemap_public.status_code == 404
 
-    # ۴. تست robots.txt
+    # ادمین سیستم با احراز هویت امکان مشاهده نقشه سایت را دارد
+    db = TestingSessionLocal()
+    admin_user = db.query(User).filter(User.role == "admin").first()
+    token = create_access_token({"sub": str(admin_user.id), "role": "admin"})
+    db.close()
+    client.cookies.set("access_token", token)
+
+    res_sitemap_admin = client.get("/sitemap.xml")
+    assert res_sitemap_admin.status_code == 200
+    assert "application/xml" in res_sitemap_admin.headers.get("content-type", "")
+    assert "<urlset" in res_sitemap_admin.text
+
+    # ۴. تست robots.txt: عدم افشای آدرس نقشه سایت به عموم
     res_robots = client.get("/robots.txt")
     assert res_robots.status_code == 200
     assert "text/plain" in res_robots.headers.get("content-type", "")
-    assert "Sitemap: https://apply.cinnamonroll.ir/sitemap.xml" in res_robots.text
+    assert "Sitemap:" not in res_robots.text
+
+    # ۵. تست داشبورد کاربری و بخش راهکارهای هوشمند ارتقای پرونده (Profile Booster Engine)
+    res_dashboard = client.get("/dashboard")
+    assert res_dashboard.status_code == 200
+    html_dash = res_dashboard.text
+    assert "راهکارهای هوشمند ارتقای شانس پذیرش پرونده" in html_dash
+    assert "امتیاز آمادگی پرونده" in html_dash
+    assert "Profile Booster Engine" in html_dash
 

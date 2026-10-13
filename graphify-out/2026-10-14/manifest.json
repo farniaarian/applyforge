@@ -276,9 +276,9 @@
     "semantic_hash": ""
   },
   "app/routers/web_routes.py": {
-    "mtime": 1791932456.8011336,
-    "seen": 1791933071.529034,
-    "ast_hash": "cb2c5e04cd0c8d3ec9ab47f45f9a51da",
+    "mtime": 1791933950.5281413,
+    "seen": 1791934269.731404,
+    "ast_hash": "6f93bda8fccf089275406fe76bd30a49",
     "semantic_hash": ""
   },
   "app/services/agents/__init__.py": {
@@ -354,9 +354,9 @@
     "semantic_hash": ""
   },
   "app/templates/base.html": {
-    "mtime": 1791920725.1259227,
-    "seen": 1791921689.541897,
-    "ast_hash": "911057461046a071ba37c3109385fe5c",
+    "mtime": 1791934008.2196023,
+    "seen": 1791934269.7314198,
+    "ast_hash": "c797afda7596c580502df15dbc3c3eaa",
     "semantic_hash": ""
   },
   "app/templates/dashboard.html": {
@@ -372,9 +372,9 @@
     "semantic_hash": ""
   },
   "app/templates/index.html": {
-    "mtime": 1791920744.2215798,
-    "seen": 1791921689.541899,
-    "ast_hash": "5d388002786e42579c3c2844fc82417a",
+    "mtime": 1791934134.418019,
+    "seen": 1791934269.731422,
+    "ast_hash": "884606cd6af5033416ec0de31f2b4e2f",
     "semantic_hash": ""
   },
   "app/templates/login.html": {
@@ -420,9 +420,15 @@
     "semantic_hash": ""
   },
   "tests/test_sentinel_agent.py": {
-    "mtime": 1791933013.1635892,
-    "seen": 1791933071.529043,
-    "ast_hash": "677f09fcdd8031118e47c5a3da539a23",
+    "mtime": 1791934245.924263,
+    "seen": 1791934269.731415,
+    "ast_hash": "226c6a0837964ec4e88bd62e0b37c1aa",
+    "semantic_hash": ""
+  },
+  "app/templates/news_detail.html": {
+    "mtime": 1791934044.1950622,
+    "seen": 1791934269.731423,
+    "ast_hash": "981a272a043612af5b13175512c8ce86",
     "semantic_hash": ""
   }
 }
