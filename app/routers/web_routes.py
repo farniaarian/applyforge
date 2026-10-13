@@ -24,6 +24,8 @@ def index(request: Request, user: User = Depends(get_optional_user)):
 @router.get("/login", response_class=HTMLResponse)
 def login_page(request: Request, user: User = Depends(get_optional_user)):
     if user:
+        if user.role == "admin":
+            return RedirectResponse("/admin", status_code=302)
         return RedirectResponse("/dashboard", status_code=302)
     return templates.TemplateResponse(request=request, name="login.html")
 
@@ -34,7 +36,9 @@ def register_page(request: Request, user: User = Depends(get_optional_user)):
     return templates.TemplateResponse(request=request, name="register.html")
 
 @router.get("/dashboard", response_class=HTMLResponse)
-def user_dashboard(request: Request, user: User = Depends(get_current_user), db: Session = Depends(get_db)):
+def user_dashboard(request: Request, user: User = Depends(get_optional_user), db: Session = Depends(get_db)):
+    if not user:
+        return RedirectResponse("/login?next=/dashboard", status_code=302)
     dossiers = db.query(Dossier).filter(Dossier.user_id == user.id).order_by(Dossier.id.desc()).all()
     return templates.TemplateResponse(request=request, name="dashboard.html", context={
         "user": user,
@@ -42,13 +46,17 @@ def user_dashboard(request: Request, user: User = Depends(get_current_user), db:
     })
 
 @router.get("/wizard", response_class=HTMLResponse)
-def create_wizard(request: Request, user: User = Depends(get_current_user)):
+def create_wizard(request: Request, user: User = Depends(get_optional_user)):
+    if not user:
+        return RedirectResponse("/login?next=/wizard", status_code=302)
     if user.credits < 1:
         return RedirectResponse("/dashboard?need_credit=1", status_code=302)
     return templates.TemplateResponse(request=request, name="wizard.html", context={"user": user})
 
 @router.get("/dossiers/{dossier_id}", response_class=HTMLResponse)
-def dossier_detail(dossier_id: int, request: Request, user: User = Depends(get_current_user), db: Session = Depends(get_db)):
+def dossier_detail(dossier_id: int, request: Request, user: User = Depends(get_optional_user), db: Session = Depends(get_db)):
+    if not user:
+        return RedirectResponse(f"/login?next=/dossiers/{dossier_id}", status_code=302)
     dossier = db.query(Dossier).filter(Dossier.id == dossier_id).first()
     if not dossier:
         raise HTTPException(status_code=404, detail="پرونده یافت نشد.")
@@ -72,7 +80,9 @@ def dossier_detail(dossier_id: int, request: Request, user: User = Depends(get_c
     })
 
 @router.get("/dossiers/{dossier_id}/dashboard-view", response_class=HTMLResponse)
-def dossier_dashboard_view(dossier_id: int, user: User = Depends(get_current_user), db: Session = Depends(get_db)):
+def dossier_dashboard_view(dossier_id: int, request: Request, user: User = Depends(get_optional_user), db: Session = Depends(get_db)):
+    if not user:
+        return RedirectResponse(f"/login?next=/dossiers/{dossier_id}/dashboard-view", status_code=302)
     dossier = db.query(Dossier).filter(Dossier.id == dossier_id).first()
     if not dossier:
         raise HTTPException(status_code=404, detail="پرونده یافت نشد.")
@@ -86,16 +96,23 @@ def dossier_dashboard_view(dossier_id: int, user: User = Depends(get_current_use
     return FileResponse(dashboard_file, media_type="text/html")
 
 @router.get("/admin", response_class=HTMLResponse)
-def admin_panel(request: Request, admin: User = Depends(get_current_admin), db: Session = Depends(get_db)):
+def admin_panel(request: Request, user: User = Depends(get_optional_user), db: Session = Depends(get_db)):
+    if not user:
+        return RedirectResponse("/login?next=/admin", status_code=302)
+    if user.role != "admin":
+        return RedirectResponse("/dashboard?error=admin_required", status_code=302)
+
     licenses = db.query(LicenseKey).order_by(LicenseKey.id.desc()).limit(100).all()
     users = db.query(User).order_by(User.id.desc()).limit(50).all()
     dossiers = db.query(Dossier).order_by(Dossier.id.desc()).limit(50).all()
     settings = db.query(SystemSettings).first()
 
     return templates.TemplateResponse(request=request, name="admin.html", context={
-        "admin": admin,
+        "user": user,
+        "admin": user,
         "licenses": licenses,
         "users": users,
         "dossiers": dossiers,
         "settings": settings
     })
+
