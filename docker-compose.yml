@@ -9,6 +9,7 @@ services:
       - "${APPLYFORGE_PORT:-8002}:8000"
     volumes:
       - ./storage:/app/storage
+      - ./app:/app/app
     env_file:
       - .env
     environment:
