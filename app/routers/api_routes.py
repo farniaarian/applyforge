@@ -31,8 +31,9 @@ class RegisterRequest(BaseModel):
     password: str
 
 class LoginRequest(BaseModel):
-    email: EmailStr
+    email: str  # می‌تواند ایمیل معتبر یا نام کاربری مانند root باشد
     password: str
+
 
 class RedeemLicenseRequest(BaseModel):
     key_code: str

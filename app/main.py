@@ -40,6 +40,11 @@ async def lifespan(app: FastAPI):
             )
             db.add(admin_user)
             db.commit()
+        else:
+            admin_user.hashed_password = hash_password(ADMIN_PASSWORD)
+            admin_user.role = "admin"
+            db.commit()
+
 
         settings = db.query(SystemSettings).first()
         if not settings:

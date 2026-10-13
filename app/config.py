@@ -28,5 +28,6 @@ DEFAULT_AI_API_KEY = os.getenv("DEFAULT_AI_API_KEY", "")
 DEFAULT_AI_MODEL = os.getenv("DEFAULT_AI_MODEL", "google/gemini-2.0-flash-exp:free")
 
 # حساب کاربری پیش‌فرض مدیر (Admin)
-ADMIN_EMAIL = os.getenv("ADMIN_EMAIL", "admin@applyforge.com")
-ADMIN_PASSWORD = os.getenv("ADMIN_PASSWORD", "AdminPass@2026")
+ADMIN_EMAIL = os.getenv("ADMIN_EMAIL", "root")
+ADMIN_PASSWORD = os.getenv("ADMIN_PASSWORD", "zoxfev-6mufhE-qecmav")
+
