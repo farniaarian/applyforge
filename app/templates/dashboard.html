@@ -1,0 +1,176 @@
+{% extends "base.html" %}
+
+{% block title %}داشبورد کاربری | ApplyForge{% endblock %}
+
+{% block content %}
+<div class="max-w-7xl mx-auto px-6 py-10">
+    <!-- Header banner with Balance & Actions -->
+    <div class="bg-gradient-to-r from-slate-900 to-slate-800/90 p-8 rounded-3xl border border-slate-700/80 mb-10 flex flex-wrap items-center justify-between gap-6 shadow-2xl">
+        <div>
+            <div class="flex items-center gap-2 mb-2">
+                <span class="text-xs font-bold text-sky-400 bg-sky-500/10 px-3 py-1 rounded-full border border-sky-500/20">حساب فعال کاربری</span>
+                <span class="text-xs text-slate-400 font-mono">{{ user.email }}</span>
+            </div>
+            <h1 class="text-2xl md:text-3xl font-black text-white">میز کار و مدیریت پرونده‌های اپلای</h1>
+            <p class="text-xs text-slate-400 mt-1">پرونده‌های ساخته‌شده خود را مدیریت و اسناد لاتک، انگیزه‌نامه و داشبوردها را دریافت کنید</p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-4">
+            <div class="bg-slate-950/80 px-6 py-3 rounded-2xl border border-slate-700/80 text-center">
+                <span class="text-xs text-slate-400 block mb-0.5">اعتبار پرونده باقی‌مانده</span>
+                <span class="text-2xl font-black text-emerald-400" id="creditDisplay">{{ user.credits }}</span>
+                <span class="text-[10px] text-slate-400 block">پرونده مجاز</span>
+            </div>
+
+            <button onclick="openRedeemModal()" class="bg-slate-800 hover:bg-slate-700 text-sky-400 border border-sky-500/30 px-5 py-3.5 rounded-2xl text-xs font-bold transition flex items-center gap-2">
+                <span>🎟️</span> فعال‌سازی کد لایسنس
+            </button>
+
+            <a href="/wizard" class="bg-gradient-to-r from-sky-500 to-indigo-600 hover:from-sky-400 hover:to-indigo-500 text-white font-bold px-6 py-3.5 rounded-2xl text-sm shadow-xl shadow-sky-500/20 transition flex items-center gap-2">
+                <span>➕</span> ایجاد پرونده جدید
+            </a>
+        </div>
+    </div>
+
+    <!-- Dossiers List -->
+    <div class="bg-slate-900/80 rounded-2xl border border-slate-800 overflow-hidden shadow-xl">
+        <div class="p-6 border-b border-slate-800 flex items-center justify-between">
+            <h3 class="text-lg font-bold text-white flex items-center gap-2">
+                <span>📁</span> لیست پرونده‌های من
+            </h3>
+            <span class="text-xs text-slate-400">{{ dossiers|length }} پرونده ثبت‌شده</span>
+        </div>
+
+        {% if dossiers %}
+            <div class="divide-y divide-slate-800/80">
+                {% for d in dossiers %}
+                <div class="p-6 flex flex-wrap items-center justify-between gap-4 hover:bg-slate-800/30 transition">
+                    <div class="space-y-1">
+                        <div class="flex items-center gap-3">
+                            <h4 class="text-base font-bold text-white">{{ d.title }}</h4>
+                            {% if d.status == "completed" %}
+                                <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-emerald-500/10 text-emerald-400 border border-emerald-500/30">تکمیل شده ✅</span>
+                            {% elif d.status == "processing" %}
+                                <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-sky-500/10 text-sky-400 border border-sky-500/30 animate-pulse">در حال پردازش هوش مصنوعی ⚙️</span>
+                            {% elif d.status == "failed" %}
+                                <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-rose-500/10 text-rose-400 border border-rose-500/30">خطا در پردازش ⚠️</span>
+                            {% else %}
+                                <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-slate-700 text-slate-300">در صف انتظار ⏳</span>
+                            {% endif %}
+                        </div>
+                        <p class="text-xs text-slate-400">
+                            مقصد: <span class="text-slate-300 font-semibold">{{ d.target_city }}، {{ d.target_country }}</span> | رشته: <span class="text-slate-300 font-semibold">{{ d.target_field }}</span>
+                        </p>
+                        <p class="text-[11px] text-slate-500">
+                            وضعیت مرحله: {{ d.step_progress }}
+                        </p>
+                    </div>
+
+                    <div class="flex items-center gap-2">
+                        <a href="/dossiers/{{ d.id }}" class="bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-semibold px-4 py-2.5 rounded-xl border border-slate-700 transition">
+                            مشاهده و اسناد
+                        </a>
+                        {% if d.status == "completed" %}
+                            <a href="/dossiers/{{ d.id }}/dashboard-view" target="_blank" class="bg-sky-500/20 hover:bg-sky-500/30 text-sky-400 text-xs font-semibold px-4 py-2.5 rounded-xl border border-sky-500/30 transition flex items-center gap-1.5">
+                                <span>🌐</span> داشبورد تعاملی
+                            </a>
+                            <a href="/api/dossier/{{ d.id }}/download-zip" class="bg-indigo-600/30 hover:bg-indigo-600/50 text-indigo-300 text-xs font-semibold px-4 py-2.5 rounded-xl border border-indigo-500/30 transition flex items-center gap-1">
+                                <span>📥</span> دانلود ZIP
+                            </a>
+                        {% endif %}
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        {% else %}
+            <div class="p-16 text-center">
+                <div class="w-16 h-16 rounded-2xl bg-slate-800 text-slate-500 flex items-center justify-center text-3xl mx-auto mb-4">
+                    📝
+                </div>
+                <h4 class="text-base font-bold text-white mb-2">هنوز پرونده‌ای ایجاد نکرده‌اید</h4>
+                <p class="text-xs text-slate-400 max-w-sm mx-auto mb-6">با پر کردن فرم چندمرحله‌ای، اولین پرونده پذیرش دانشگاهی و شغلی خود را بسازید.</p>
+                <a href="/wizard" class="inline-flex items-center gap-2 bg-sky-500 hover:bg-sky-400 text-slate-950 font-bold px-6 py-3 rounded-xl text-xs transition">
+                    شروع و ایجاد اولین پرونده
+                </a>
+            </div>
+        {% endif %}
+    </div>
+</div>
+
+<!-- Modal: Redeem License -->
+<div id="redeemModal" class="fixed inset-0 bg-slate-950/80 backdrop-blur-sm z-50 hidden flex items-center justify-center p-6">
+    <div class="bg-slate-900 border border-slate-800 w-full max-w-md p-6 rounded-2xl shadow-2xl relative">
+        <button onclick="closeRedeemModal()" class="absolute top-4 left-4 text-slate-400 hover:text-white text-lg">✕</button>
+        <h3 class="text-lg font-bold text-white mb-1">فعال‌سازی کد لایسنس</h3>
+        <p class="text-xs text-slate-400 mb-4">کد لایسنس خریداری‌شده را جهت افزایش اعتبار پرونده وارد نمایید</p>
+
+        <form onsubmit="handleRedeem(event)" class="space-y-4">
+            <div>
+                <label class="block text-xs font-bold text-slate-300 mb-1.5">کد لایسنس (Format: FORGE-XXXX-XXXX-XXXX):</label>
+                <input type="text" id="licenseKeyInput" required placeholder="FORGE-ABCD-1234-EFGH" dir="ltr"
+                       class="w-full bg-slate-950 border border-slate-800 rounded-xl px-4 py-2.5 text-sm text-center font-mono tracking-wider text-sky-400 focus:outline-none focus:border-sky-500 uppercase transition">
+            </div>
+
+            <div id="redeemResult" class="hidden text-xs p-3 rounded-xl"></div>
+
+            <button type="submit" id="redeemBtn" class="w-full bg-sky-500 hover:bg-sky-400 text-slate-950 font-bold py-2.5 rounded-xl text-xs transition">
+                ثبت و اعمال اعتبار
+            </button>
+        </form>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+    function openRedeemModal() {
+        document.getElementById('redeemModal').classList.remove('hidden');
+        document.getElementById('licenseKeyInput').focus();
+    }
+    function closeRedeemModal() {
+        document.getElementById('redeemModal').classList.add('hidden');
+    }
+
+    async function handleRedeem(e) {
+        e.preventDefault();
+        const key_code = document.getElementById('licenseKeyInput').value.trim();
+        const resBox = document.getElementById('redeemResult');
+        const btn = document.getElementById('redeemBtn');
+
+        resBox.classList.add('hidden');
+        btn.disabled = true;
+        btn.innerText = 'در حال اعتبارسنجی...';
+
+        try {
+            const res = await fetch('/api/license/redeem', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ key_code })
+            });
+            const data = await res.json();
+            if (res.ok) {
+                resBox.className = 'text-xs p-3 rounded-xl text-emerald-400 bg-emerald-500/10 border border-emerald-500/20';
+                resBox.innerText = data.message;
+                resBox.classList.remove('hidden');
+                document.getElementById('creditDisplay').innerText = data.new_balance;
+                setTimeout(() => {
+                    closeRedeemModal();
+                    window.location.reload();
+                }, 1200);
+            } else {
+                resBox.className = 'text-xs p-3 rounded-xl text-rose-400 bg-rose-500/10 border border-rose-500/20';
+                resBox.innerText = data.detail || 'کد لایسنس نامعتبر است.';
+                resBox.classList.remove('hidden');
+                btn.disabled = false;
+                btn.innerText = 'ثبت و اعمال اعتبار';
+            }
+        } catch (err) {
+            resBox.className = 'text-xs p-3 rounded-xl text-rose-400 bg-rose-500/10 border border-rose-500/20';
+            resBox.innerText = 'خطای اتصال به سرور رخ داد.';
+            resBox.classList.remove('hidden');
+            btn.disabled = false;
+            btn.innerText = 'ثبت و اعمال اعتبار';
+        }
+    }
+</script>
+{% endblock %}

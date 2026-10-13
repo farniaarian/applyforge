@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}ApplyForge SaaS — پلتفرم هوشمند پرونده‌سازی و پذیرش تحصیلی{% endblock %}</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Vazirmatn, Plus Jakarta Sans, JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700&family=Vazirmatn:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --font-fa: 'Vazirmatn', -apple-system, sans-serif;
+            --font-en: 'Plus Jakarta Sans', sans-serif;
+            --font-mono: 'JetBrains Mono', monospace;
+        }
+        body {
+            font-family: var(--font-fa);
+            background-color: #0a0f1d;
+            color: #f1f5f9;
+        }
+        .font-en { font-family: var(--font-en); }
+        .font-mono { font-family: var(--font-mono); }
+        pre, code {
+            font-family: var(--font-mono);
+            direction: ltr;
+            text-align: left;
+            unicode-bidi: isolate;
+        }
+    </style>
+    {% block head %}{% endblock %}
+</head>
+<body class="min-h-screen flex flex-col antialiased selection:bg-sky-500 selection:text-white">
+    <!-- Navbar -->
+    <nav class="bg-slate-900/90 backdrop-blur-md border-b border-slate-800 sticky top-0 z-50 px-6 py-3.5">
+        <div class="max-w-7xl mx-auto flex items-center justify-between">
+            <a href="/" class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-sky-500 to-indigo-600 flex items-center justify-center shadow-lg shadow-sky-500/20">
+                    <span class="text-white font-black text-xl">⚡</span>
+                </div>
+                <div>
+                    <span class="text-lg font-black text-white tracking-wide block">ApplyForge</span>
+                    <span class="text-[10px] text-sky-400 block -mt-1 font-mono">Universal Dossier AI</span>
+                </div>
+            </a>
+
+            <div class="flex items-center gap-4">
+                {% if user %}
+                    <div class="flex items-center gap-2 bg-slate-800/80 px-3 py-1.5 rounded-xl border border-slate-700">
+                        <span class="text-xs text-slate-400">اعتبار پرونده:</span>
+                        <span class="text-sm font-bold text-emerald-400">{{ user.credits }} عدد</span>
+                    </div>
+
+                    <a href="/dashboard" class="text-sm font-semibold text-slate-300 hover:text-white transition">داشبورد من</a>
+                    
+                    {% if user.role == "admin" %}
+                        <a href="/admin" class="text-sm font-semibold text-amber-400 hover:text-amber-300 transition">پنل مدیریت</a>
+                    {% endif %}
+
+                    <button onclick="handleLogout()" class="text-xs text-rose-400 hover:text-rose-300 bg-rose-500/10 hover:bg-rose-500/20 px-3 py-1.5 rounded-lg border border-rose-500/20 transition">خروج</button>
+                {% else %}
+                    <a href="/login" class="text-sm font-semibold text-slate-300 hover:text-white transition">ورود</a>
+                    <a href="/register" class="text-sm font-bold bg-sky-500 hover:bg-sky-400 text-slate-950 px-4 py-2 rounded-xl transition shadow-md shadow-sky-500/20">ثبت‌نام و تست رایگان</a>
+                {% endif %}
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="flex-1">
+        {% block content %}{% endblock %}
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-slate-900 border-t border-slate-800 py-6 text-center text-xs text-slate-500">
+        <div class="max-w-7xl mx-auto px-6 flex flex-wrap items-center justify-between gap-4">
+            <p>© 2026 پلتفرم تجاری ApplyForge SaaS — تمامی حقوق محفوظ است.</p>
+            <p class="font-mono text-[11px] text-slate-400">Powered by FastAPI & AI Routers (9router / opencode)</p>
+        </div>
+    </footer>
+
+    <script>
+        async function handleLogout() {
+            try {
+                await fetch('/api/auth/logout', { method: 'POST' });
+                window.location.href = '/login';
+            } catch(e) {
+                console.error(e);
+            }
+        }
+    </script>
+    {% block scripts %}{% endblock %}
+</body>
+</html>

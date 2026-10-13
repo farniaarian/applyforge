@@ -1,0 +1,76 @@
+{% extends "base.html" %}
+
+{% block title %}ثبت‌نام در سامانه | ApplyForge{% endblock %}
+
+{% block content %}
+<div class="max-w-md mx-auto my-16 px-6">
+    <div class="bg-slate-900 p-8 rounded-2xl border border-slate-800 shadow-2xl">
+        <h2 class="text-2xl font-black text-white text-center mb-2">ثبت‌نام و عضویت سریع</h2>
+        <p class="text-xs text-slate-400 text-center mb-6">با ثبت‌نام فوری، ۱ اعتبار پرونده هدیه برای تجربه سیستم دریافت کنید</p>
+
+        <form id="regForm" class="space-y-4" onsubmit="handleRegister(event)">
+            <div>
+                <label class="block text-xs font-bold text-slate-300 mb-1.5">ایمیل معتبر:</label>
+                <input type="email" id="email" required placeholder="name@domain.com" dir="ltr"
+                       class="w-full bg-slate-950 border border-slate-800 rounded-xl px-4 py-2.5 text-sm text-slate-200 focus:outline-none focus:border-sky-500 transition">
+            </div>
+
+            <div>
+                <label class="block text-xs font-bold text-slate-300 mb-1.5">کلمه عبور:</label>
+                <input type="password" id="password" required minlength="6" placeholder="حداقل ۶ کاراکتر" dir="ltr"
+                       class="w-full bg-slate-950 border border-slate-800 rounded-xl px-4 py-2.5 text-sm text-slate-200 focus:outline-none focus:border-sky-500 transition">
+            </div>
+
+            <div id="errorBox" class="hidden text-xs text-rose-400 bg-rose-500/10 border border-rose-500/20 p-3 rounded-xl"></div>
+
+            <button type="submit" id="submitBtn"
+                    class="w-full bg-gradient-to-r from-sky-500 to-indigo-600 hover:from-sky-400 hover:to-indigo-500 text-white font-bold py-3 rounded-xl text-sm transition shadow-lg shadow-sky-500/20 mt-2">
+                ثبت‌نام و دریافت اعتبار هدیه
+            </button>
+        </form>
+
+        <p class="text-xs text-center text-slate-400 mt-6">
+            قبلاً حساب کاربری ساخته‌اید؟
+            <a href="/login" class="text-sky-400 hover:underline font-bold">ورود به حساب</a>
+        </p>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+    async function handleRegister(e) {
+        e.preventDefault();
+        const email = document.getElementById('email').value.trim();
+        const password = document.getElementById('password').value;
+        const errBox = document.getElementById('errorBox');
+        const btn = document.getElementById('submitBtn');
+
+        errBox.classList.add('hidden');
+        btn.disabled = true;
+        btn.innerText = 'در حال ساخت حساب...';
+
+        try {
+            const res = await fetch('/api/auth/register', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ email, password })
+            });
+            const data = await res.json();
+            if (res.ok) {
+                window.location.href = '/dashboard';
+            } else {
+                errBox.innerText = data.detail || 'خطا در ثبت‌نام. لطفاً ایمیل دیگری وارد کنید.';
+                errBox.classList.remove('hidden');
+                btn.disabled = false;
+                btn.innerText = 'ثبت‌نام و دریافت اعتبار هدیه';
+            }
+        } catch (err) {
+            errBox.innerText = 'خطای اتصال به سرور رخ داد.';
+            errBox.classList.remove('hidden');
+            btn.disabled = false;
+            btn.innerText = 'ثبت‌نام و دریافت اعتبار هدیه';
+        }
+    }
+</script>
+{% endblock %}

@@ -54,9 +54,9 @@
     "semantic_hash": ""
   },
   "dashboard.html": {
-    "mtime": 1791587189.1181607,
-    "seen": 1791587298.0817542,
-    "ast_hash": "c04b8a4cc632f933f141f3c4caabd09a",
+    "mtime": 1791587902.6982632,
+    "seen": 1791587961.20245,
+    "ast_hash": "7a02e709f78094215f8957dc049a4829",
     "semantic_hash": ""
   },
   "intelligence/msrt_accreditation.md": {
@@ -114,9 +114,9 @@
     "semantic_hash": ""
   },
   "tools/dashboard_sync.py": {
-    "mtime": 1791587167.309727,
-    "seen": 1791587298.0817149,
-    "ast_hash": "f595d74b84f1647dfea03eb39d2111b6",
+    "mtime": 1791587875.2204735,
+    "seen": 1791587961.202432,
+    "ast_hash": "2f388fb53b7abc6cba19069cbe35b052",
     "semantic_hash": ""
   },
   "README.md": {
@@ -132,9 +132,9 @@
     "semantic_hash": ""
   },
   "docs/MENTOR_INSIGHTS_AND_TIPS.md": {
-    "mtime": 1791586262.80867,
-    "seen": 1791586339.675574,
-    "ast_hash": "ca9a49af9cce8a4e96f079eb46e362d9",
+    "mtime": 1791918600.262216,
+    "seen": 1791918616.12154,
+    "ast_hash": "c499be831c79c383da753d940e7a11c4",
     "semantic_hash": ""
   },
   "applications/hnu-neu-ulm/versions/v1_initial/cv_customized.md": {
@@ -231,6 +231,180 @@
     "mtime": 1791587391.2281578,
     "seen": 1791587596.554852,
     "ast_hash": "d0999428954cd7971c8f72af35b3c824",
+    "semantic_hash": ""
+  },
+  "app/__init__.py": {
+    "mtime": 1791920368.9678419,
+    "seen": 1791921689.541876,
+    "ast_hash": "95407ff9f6ab684f55351d0536be6c49",
+    "semantic_hash": ""
+  },
+  "app/auth.py": {
+    "mtime": 1791920419.8088398,
+    "seen": 1791921689.541879,
+    "ast_hash": "5c378e1e6c8d64ec251b1a4d060d8933",
+    "semantic_hash": ""
+  },
+  "app/config.py": {
+    "mtime": 1791921452.8851004,
+    "seen": 1791921689.5418801,
+    "ast_hash": "b1398fc611fe8cd8d455a45f261c3c8f",
+    "semantic_hash": ""
+  },
+  "app/database.py": {
+    "mtime": 1791920394.4598126,
+    "seen": 1791921689.5418801,
+    "ast_hash": "002e7f7cad7faf32d978ce42f59ae438",
+    "semantic_hash": ""
+  },
+  "app/main.py": {
+    "mtime": 1791920944.6502888,
+    "seen": 1791921689.541881,
+    "ast_hash": "74372bbe88d50f6f258536d0877b4f2d",
+    "semantic_hash": ""
+  },
+  "app/models.py": {
+    "mtime": 1791920406.958377,
+    "seen": 1791921689.541882,
+    "ast_hash": "f1baaf2b0113de8acff51565d5a8e6b2",
+    "semantic_hash": ""
+  },
+  "app/routers/api_routes.py": {
+    "mtime": 1791920677.3713853,
+    "seen": 1791921689.541883,
+    "ast_hash": "28cf9026bb5450c0a04f3fb8388ffada",
+    "semantic_hash": ""
+  },
+  "app/routers/web_routes.py": {
+    "mtime": 1791921350.3059602,
+    "seen": 1791921689.541883,
+    "ast_hash": "cc1b47da776f86c0f14adc3f4fb9e8c8",
+    "semantic_hash": ""
+  },
+  "app/services/agents/__init__.py": {
+    "mtime": 1791920506.696483,
+    "seen": 1791921689.541884,
+    "ast_hash": "4ebdfd48298eb8822d5a43b3b73c10cf",
+    "semantic_hash": ""
+  },
+  "app/services/agents/academic_agent.py": {
+    "mtime": 1791920553.657899,
+    "seen": 1791921689.541884,
+    "ast_hash": "418e136335503b6e620363242c92eb90",
+    "semantic_hash": ""
+  },
+  "app/services/agents/geolegal_agent.py": {
+    "mtime": 1791920524.5621183,
+    "seen": 1791921689.541885,
+    "ast_hash": "9030ccc72169c9000a75279cd9c3bf7f",
+    "semantic_hash": ""
+  },
+  "app/services/agents/profile_agent.py": {
+    "mtime": 1791920573.8363626,
+    "seen": 1791921689.541885,
+    "ast_hash": "1c32564eff9da4c0783b41140d86c35e",
+    "semantic_hash": ""
+  },
+  "app/services/agents/synthesizer_agent.py": {
+    "mtime": 1791920628.6911411,
+    "seen": 1791921689.5418859,
+    "ast_hash": "0ebb5ffa8106a55864ecd857db0c0e42",
+    "semantic_hash": ""
+  },
+  "app/services/ai_service.py": {
+    "mtime": 1791920488.8667812,
+    "seen": 1791921689.5418859,
+    "ast_hash": "cf56a1622c112de9770abb364392ea36",
+    "semantic_hash": ""
+  },
+  "app/services/bavarian_service.py": {
+    "mtime": 1791920450.9256227,
+    "seen": 1791921689.541887,
+    "ast_hash": "734406b767db5922115fdc583113020f",
+    "semantic_hash": ""
+  },
+  "app/services/github_service.py": {
+    "mtime": 1791920463.1323156,
+    "seen": 1791921689.541888,
+    "ast_hash": "979cd8048272386349017d58382e5655",
+    "semantic_hash": ""
+  },
+  "app/services/license_service.py": {
+    "mtime": 1791920435.4628553,
+    "seen": 1791921689.541888,
+    "ast_hash": "82c79762c96c74771b973cc0865971e6",
+    "semantic_hash": ""
+  },
+  "app/services/orchestrator.py": {
+    "mtime": 1791920647.6317496,
+    "seen": 1791921689.541889,
+    "ast_hash": "0d6ffeece3d46f22f63a03307043a4ac",
+    "semantic_hash": ""
+  },
+  "tests/test_applyforge.py": {
+    "mtime": 1791921187.701322,
+    "seen": 1791921689.541892,
+    "ast_hash": "f5d4fe43be2902341a84332388be45a0",
+    "semantic_hash": ""
+  },
+  "app/templates/admin.html": {
+    "mtime": 1791920927.4649332,
+    "seen": 1791921689.5418959,
+    "ast_hash": "f52fd3eba6c32ce02d84bad83d6b7c14",
+    "semantic_hash": ""
+  },
+  "app/templates/base.html": {
+    "mtime": 1791920725.1259227,
+    "seen": 1791921689.541897,
+    "ast_hash": "911057461046a071ba37c3109385fe5c",
+    "semantic_hash": ""
+  },
+  "app/templates/dashboard.html": {
+    "mtime": 1791920801.4612854,
+    "seen": 1791921689.541897,
+    "ast_hash": "71f6b4dab2ad784bd58608ee3fe3c5c6",
+    "semantic_hash": ""
+  },
+  "app/templates/dossier_detail.html": {
+    "mtime": 1791920894.3164463,
+    "seen": 1791921689.541898,
+    "ast_hash": "ae35cc16acc616aaddd1d4eb14999f04",
+    "semantic_hash": ""
+  },
+  "app/templates/index.html": {
+    "mtime": 1791920744.2215798,
+    "seen": 1791921689.541899,
+    "ast_hash": "5d388002786e42579c3c2844fc82417a",
+    "semantic_hash": ""
+  },
+  "app/templates/login.html": {
+    "mtime": 1791920759.5522606,
+    "seen": 1791921689.541899,
+    "ast_hash": "fc9baa64b4b69e7b5ed104d0b929ec70",
+    "semantic_hash": ""
+  },
+  "app/templates/register.html": {
+    "mtime": 1791920772.1207097,
+    "seen": 1791921689.5419,
+    "ast_hash": "4a67dc445e35088454c1db54bcf8bb69",
+    "semantic_hash": ""
+  },
+  "app/templates/wizard.html": {
+    "mtime": 1791920857.519222,
+    "seen": 1791921689.5419,
+    "ast_hash": "bb5cac632e09b1052a00bd91ab3625e7",
+    "semantic_hash": ""
+  },
+  "docker-compose.yml": {
+    "mtime": 1791921491.0747707,
+    "seen": 1791921689.5419142,
+    "ast_hash": "85fe973d1b161f9397b057d870b92b2b",
+    "semantic_hash": ""
+  },
+  "requirements.txt": {
+    "mtime": 1791921095.0712793,
+    "seen": 1791921689.5419252,
+    "ast_hash": "478d7aa7133bdd58f3a1dba3e45bb0e5",
     "semantic_hash": ""
   }
 }

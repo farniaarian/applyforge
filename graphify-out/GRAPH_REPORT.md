@@ -1,17 +1,17 @@
-# Graph Report - joyful-bohr  (2026-10-10)
+# Graph Report - joyful-bohr  (2026-10-13)
 
 ## Corpus Check
-- 38 files · ~81,931 words
+- 57 files · ~102,688 words
 - Verdict: corpus is large enough that graph structure adds value.
-- Unclassified: 5 file(s) not represented in the graph (top: .tex 4, .example 1)
+- Unclassified: 8 file(s) not represented in the graph (top: .tex 4, (none) 2, .example 1)
 
 ## Summary
-- 318 nodes · 290 edges · 37 communities (36 shown, 1 thin omitted)
-- Extraction: 100% EXTRACTED · 0% INFERRED · 0% AMBIGUOUS
+- 478 nodes · 703 edges · 43 communities (40 shown, 3 thin omitted)
+- Extraction: 92% EXTRACTED · 8% INFERRED · 0% AMBIGUOUS · INFERRED: 53 edges (avg confidence: 0.94)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `64179ec1`
+- Built from commit: `909a8ed4`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -53,30 +53,45 @@
 - Letter of Motivation (Motivationsschreiben)
 - Letter of Motivation (Motivationsschreiben)
 - سامانه کنترل نسخه و بایگانی اسناد (Version Control & Document Snapshots)
+- api_routes.py
+- orchestrator.py
+- web_routes.py
+- test_applyforge.py
+- app/__init__.py
+- agents/__init__.py
 
 ## God Nodes (most connected - your core abstractions)
-1. `فهرست رویدادها و تصمیمات کلیدی (Chronological Decision Log)` - 11 edges
-2. `SELECTED TECHNICAL PROJECTS` - 10 edges
-3. `SELECTED TECHNICAL PROJECTS` - 10 edges
-4. `SELECTED TECHNICAL PROJECTS` - 9 edges
-5. `CURRICULUM VITAE (Lebenslauf)` - 8 edges
-6. `CURRICULUM VITAE (Lebenslauf)` - 8 edges
-7. `CURRICULUM VITAE (Lebenslauf)` - 8 edges
-8. `CURRICULUM VITAE (Lebenslauf)` - 8 edges
-9. `Academic & Professional Curriculum Vitae (Lebenslauf)` - 7 edges
-10. `Academic & Professional Curriculum Vitae (Lebenslauf)` - 7 edges
+1. `User` - 35 edges
+2. `Dossier` - 16 edges
+3. `process_dossier_pipeline()` - 15 edges
+4. `AIService` - 14 edges
+5. `SystemSettings` - 13 edges
+6. `LicenseKey` - 11 edges
+7. `فهرست رویدادها و تصمیمات کلیدی (Chronological Decision Log)` - 11 edges
+8. `SELECTED TECHNICAL PROJECTS` - 10 edges
+9. `SELECTED TECHNICAL PROJECTS` - 10 edges
+10. `hash_password()` - 9 edges
 
 ## Surprising Connections (you probably didn't know these)
-- None detected - all connections are within the same source files.
+- `test_full_dossier_pipeline_end_to_end()` --uses--> `User`  [INFERRED]
+  tests/test_applyforge.py → app/models.py
+- `test_full_dossier_pipeline_end_to_end()` --uses--> `Dossier`  [INFERRED]
+  tests/test_applyforge.py → app/models.py
+- `test_full_dossier_pipeline_end_to_end()` --calls--> `hash_password()`  [EXTRACTED]
+  tests/test_applyforge.py → app/auth.py
+- `setup_test_db()` --uses--> `User`  [INFERRED]
+  tests/test_applyforge.py → app/models.py
+- `setup_test_db()` --uses--> `SystemSettings`  [INFERRED]
+  tests/test_applyforge.py → app/models.py
 
 ## Import Cycles
 - None detected.
 
-## Communities (37 total, 1 thin omitted)
+## Communities (43 total, 3 thin omitted)
 
 ### Community 0 - "دانشنامه نکات کلیدی و تجربیات منتورینگ اپلای آلمان (Mentor Insights & Expert Tips)"
-Cohesion: 0.11
-Nodes (17): دانشنامه نکات کلیدی و تجربیات منتورینگ اپلای آلمان (Mentor Insights & Expert Tips), ۱. نکات طلایی سفارت و ویزا (Embassy & Visa Insights), ۱.۱. برگ برنده سفارت مسقط در برابر تهران, ۱.۲. جزئیات فرم ملی VIDEX و مصاحبه, ۲. نکات طلایی تمکن مالی و حساب مسدود (Financial & Sperrkonto Tips), ۲.۱. معجزه تعهدنامه رسمی مالی (Verpflichtungserklärung), ۲.۲. افزایش مبلغ به ۱۱,۹۰۴ یورو, ۳. نکات طلایی شهریه و قوانین ایالت‌های بایرن و بادن-وورتمبرگ (+9 more)
+Cohesion: 0.09
+Nodes (21): دانشنامه نکات کلیدی و تجربیات منتورینگ اپلای آلمان (Mentor Insights & Expert Tips), ۱. نکات طلایی سفارت و ویزا (Embassy & Visa Insights), ۱.۱. برگ برنده سفارت مسقط در برابر تهران, ۱.۲. جزئیات فرم ملی VIDEX و مصاحبه, ۲. نکات طلایی تمکن مالی و حساب مسدود (Financial & Sperrkonto Tips), ۲.۱. معجزه تعهدنامه رسمی مالی (Verpflichtungserklärung), ۲.۲. افزایش مبلغ به ۱۱,۹۰۴ یورو, ۳. نکات طلایی شهریه و قوانین ایالت‌های بایرن و بادن-وورتمبرگ (+13 more)
 
 ### Community 1 - "تقویم زمانی دو مسیره مهاجرت تحصیلی (Dual-Track Master Timeline)"
 Cohesion: 0.33
@@ -143,8 +158,8 @@ Cohesion: 0.22
 Nodes (8): الف) نقطه قوت بزرگ در منطق اپلای (Plausibility):, ب) نکته باریک مصاحبه ویزا (جلوگیری از شائبه الحاق به خانواده):, تحلیل جامع و استراتژیک استقرار خانواده در شهر اولم (Ulm), ۱. تاثیر مالی فوق‌العاده: حذف احتمالی حساب مسدود (Verpflichtungserklärung), ۲. معافیت از شهریه ۱۵۰۰ یورویی دانشگاه‌های بادن-وورتمبرگ (LHGebG), ۳. حل بزرگ‌ترین بحران دانشجویان خارجی: بحران مسکن و ثبت آدرس (Wohnungsnot & Anmeldung), ۴. تاثیر بر پرونده ویزا و انگیزه‌نامه (Visa Justification & Strategy), ۵. چک‌لیست اقدامات بر اساس شرایط خانواده
 
 ### Community 17 - "dashboard_sync.py"
-Cohesion: 0.17
-Nodes (15): json, os, re, extract_title_and_summary(), generate_dashboard_html(), get_file_category(), main(), Dynamic Dashboard Auto-Synchronizer for Arian Farnia's Master's Dossier… (+7 more)
+Cohesion: 0.15
+Nodes (15): dotenv, os, re, extract_title_and_summary(), generate_dashboard_html(), get_file_category(), main(), Dynamic Dashboard Auto-Synchronizer for Arian Farnia's Master's Dossier… (+7 more)
 
 ### Community 19 - "فهرست رویدادها و تصمیمات کلیدی (Chronological Decision Log)"
 Cohesion: 0.15
@@ -218,23 +233,41 @@ Nodes (4): Academic Preparation & Applied Computer Vision Research, Career Visio
 Cohesion: 0.25
 Nodes (7): سامانه کنترل نسخه و بایگانی اسناد (Version Control & Document Snapshots), نسخه ۱ (V1 - Initial Hakim-Sono Focus), نسخه ۲ (V2 - Quantitative Trading & Network Security Focus), نسخه ۳ (V3 - Systems, Linux, Virtualization & DevOps Architecture - CURRENT ACTIVE), ۱. ساختار دایرکتوری‌های نسخه‌بندی (Archive Directory Tree), ۲. مشخصات و تفاوت‌های نسخه‌ها (Version Comparison & Timeline), ۳. سیاست بازگشت به نسخه‌های قبلی (Rollback Policy)
 
+### Community 37 - "api_routes.py"
+Cohesion: 0.09
+Nodes (50): create_access_token(), get_current_admin(), hash_password(), verify_password(), lifespan(), LicenseKey, SystemSettings, User (+42 more)
+
+### Community 38 - "orchestrator.py"
+Cohesion: 0.08
+Nodes (37): Any, Academic & University Matchmaking Agent تطبیق هوشمند رشته و نمرات متقاضی با…, run_academic_agent(), Any, GeoLegal & Immigration Intelligence Agent تحلیل تخصصی قوانین شهریه، اقامت،…, run_geolegal_agent(), Any, Profile & Evidence Inspector Agent تحلیل عمیق سوابق کاری، داده‌های لینکدین و… (+29 more)
+
+### Community 39 - "web_routes.py"
+Cohesion: 0.13
+Nodes (29): get_current_user(), get_optional_user(), get_token_from_request(), Request, Session, get_db(), ApplyForge SaaS - Main Application Entrypoint, Dossier (+21 more)
+
+### Community 40 - "test_applyforge.py"
+Cohesion: 0.12
+Nodes (14): asyncio, fastapi_testclient, pytest, sqlalchemy_pool, Automated Verification & Test Suite for ApplyForge SaaS, تست جریان اندپوینتهای ثبت‌نام، لاگین و دریافت پروفایل با TestClient, تست اجرای کامل ۵ مرحله پردازش خط لوله پرونده و تولید همه اسناد, تست فرمول باواریا برای مقیاس ۰ تا ۲۰ ایران (+6 more)
+
 ## Knowledge Gaps
-- **202 isolated node(s):** `🧭 نقشه جامع پرونده و مستندات (Master System Navigation)`, `⚡ چکیده استراتژی دو مسیره (Dual-Track Summary)`, `💡 برگ‌های برنده تثبیت‌شده در پرونده`, `۱. مدارک مورد نیاز (Application Dossier)`, `۲. زمان‌بندی و پورتال ثبت‌نام` (+197 more)
-  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 244 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
-- **1 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
+- **205 isolated node(s):** `🧭 نقشه جامع پرونده و مستندات (Master System Navigation)`, `⚡ چکیده استراتژی دو مسیره (Dual-Track Summary)`, `💡 برگ‌های برنده تثبیت‌شده در پرونده`, `۱. مدارک مورد نیاز (Application Dossier)`, `۲. زمان‌بندی و پورتال ثبت‌نام` (+200 more)
+  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 304 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
+- **3 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **What connects `🧭 نقشه جامع پرونده و مستندات (Master System Navigation)`, `⚡ چکیده استراتژی دو مسیره (Dual-Track Summary)`, `💡 برگ‌های برنده تثبیت‌شده در پرونده` to the rest of the system?**
-  _202 weakly-connected nodes found - possible documentation gaps or missing edges._
-- **Should `دانشنامه نکات کلیدی و تجربیات منتورینگ اپلای آلمان (Mentor Insights & Expert Tips)` be split into smaller, more focused modules?**
-  _Cohesion score 0.1111111111111111 - nodes in this community are weakly interconnected._
-- **Should `SELECTED TECHNICAL PROJECTS` be split into smaller, more focused modules?**
-  _Cohesion score 0.09523809523809523 - nodes in this community are weakly interconnected._
-- **Should `SELECTED TECHNICAL PROJECTS` be split into smaller, more focused modules?**
-  _Cohesion score 0.09523809523809523 - nodes in this community are weakly interconnected._
-- **Should `SELECTED TECHNICAL PROJECTS` be split into smaller, more focused modules?**
-  _Cohesion score 0.1 - nodes in this community are weakly interconnected._
-- **Should `CURRICULUM VITAE (Lebenslauf)` be split into smaller, more focused modules?**
-  _Cohesion score 0.125 - nodes in this community are weakly interconnected._
+- **Why does `User` connect `api_routes.py` to `test_applyforge.py`, `web_routes.py`?**
+  _High betweenness centrality (0.014) - this node is a cross-community bridge._
+- **Why does `process_dossier_pipeline()` connect `orchestrator.py` to `test_applyforge.py`, `api_routes.py`, `web_routes.py`?**
+  _High betweenness centrality (0.012) - this node is a cross-community bridge._
+- **Are the 26 inferred relationships involving `User` (e.g. with `get_current_admin()` and `get_current_user()`) actually correct?**
+  _`User` has 26 INFERRED edges - model-reasoned connections that need verification._
+- **Are the 10 inferred relationships involving `Dossier` (e.g. with `admin_get_stats()` and `create_dossier()`) actually correct?**
+  _`Dossier` has 10 INFERRED edges - model-reasoned connections that need verification._
+- **Are the 3 inferred relationships involving `process_dossier_pipeline()` (e.g. with `create_dossier()` and `Dossier`) actually correct?**
+  _`process_dossier_pipeline()` has 3 INFERRED edges - model-reasoned connections that need verification._
+- **Are the 4 inferred relationships involving `AIService` (e.g. with `run_academic_agent()` and `run_geolegal_agent()`) actually correct?**
+  _`AIService` has 4 INFERRED edges - model-reasoned connections that need verification._
+- **Are the 6 inferred relationships involving `SystemSettings` (e.g. with `lifespan()` and `admin_get_stats()`) actually correct?**
+  _`SystemSettings` has 6 INFERRED edges - model-reasoned connections that need verification._

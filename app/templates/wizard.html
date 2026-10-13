@@ -1,0 +1,361 @@
+{% extends "base.html" %}
+
+{% block title %}ویزارد ساخت پرونده جامع اپلای | ApplyForge{% endblock %}
+
+{% block content %}
+<div class="max-w-4xl mx-auto px-6 py-10">
+    <div class="mb-8">
+        <a href="/dashboard" class="text-xs text-slate-400 hover:text-sky-400 flex items-center gap-1 mb-2">
+            <span>←</span> بازگشت به داشبورد
+        </a>
+        <h1 class="text-2xl md:text-3xl font-black text-white">ویزارد جامع ایجاد پرونده هوشمند اپلای</h1>
+        <p class="text-xs text-slate-400 mt-1">مشخصات خود را در ۵ مرحله وارد کنید تا ایجنت‌های حقوقی، دانشگاهی و پروفایل فعال شوند</p>
+    </div>
+
+    <!-- Stepper indicator -->
+    <div class="grid grid-cols-5 gap-2 mb-8">
+        <div id="step-ind-1" class="step-indicator active py-2 text-center rounded-xl bg-sky-500 text-slate-950 font-bold text-xs transition">۱. مقصد و مشخصات</div>
+        <div id="step-ind-2" class="step-indicator py-2 text-center rounded-xl bg-slate-800 text-slate-400 font-bold text-xs transition">۲. معدل و دانشگاه</div>
+        <div id="step-ind-3" class="step-indicator py-2 text-center rounded-xl bg-slate-800 text-slate-400 font-bold text-xs transition">۳. شغلی و LinkedIn</div>
+        <div id="step-ind-4" class="step-indicator py-2 text-center rounded-xl bg-slate-800 text-slate-400 font-bold text-xs transition">۴. سورس GitHub</div>
+        <div id="step-ind-5" class="step-indicator py-2 text-center rounded-xl bg-slate-800 text-slate-400 font-bold text-xs transition">۵. تمکن و تأیید نهایی</div>
+    </div>
+
+    <form id="wizardForm" class="bg-slate-900 p-8 rounded-3xl border border-slate-800 shadow-2xl space-y-6" onsubmit="handleWizardSubmit(event)">
+        <!-- Step 1 -->
+        <div id="step-1" class="step-panel space-y-5">
+            <h3 class="text-base font-bold text-sky-400 border-b border-slate-800 pb-2 flex items-center gap-2">
+                <span>📍</span> مرحله ۱: اطلاعات هویتی و مقصد تحصیلی/شغلی
+            </h3>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div>
+                    <label class="block text-xs font-bold text-slate-300 mb-1.5">عنوان پرونده:</label>
+                    <input type="text" id="title" required value="پرونده کارشناسی ارشد" placeholder="مثلاً پرونده اولم - مستر علوم کامپیوتر"
+                           class="w-full bg-slate-950 border border-slate-800 rounded-xl px-4 py-2.5 text-sm text-slate-200 focus:outline-none focus:border-sky-500">
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-slate-300 mb-1.5">نام و نام خانوادگی کامل (انگلیسی):</label>
+                    <input type="text" id="full_name" required placeholder="e.g. John Doe" dir="ltr"
+                           class="w-full bg-slate-950 border border-slate-800 rounded-xl px-4 py-2.5 text-sm text-slate-200 focus:outline-none focus:border-sky-500">
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                <div>
+                    <label class="block text-xs font-bold text-slate-300 mb-1.5">ایمیل متقاضی:</label>
+                    <input type="email" id="email" required placeholder="john@example.com" dir="ltr"
+                           class="w-full bg-slate-950 border border-slate-800 rounded-xl px-4 py-2.5 text-sm text-slate-200 focus:outline-none focus:border-sky-500">
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-slate-300 mb-1.5">شماره تماس (اختیاری):</label>
+                    <input type="text" id="phone" placeholder="+98 912 ..." dir="ltr"
+                           class="w-full bg-slate-950 border border-slate-800 rounded-xl px-4 py-2.5 text-sm text-slate-200 focus:outline-none focus:border-sky-500">
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-slate-300 mb-1.5">تابعیت متقاضی:</label>
+                    <input type="text" id="citizenship" value="Iranian"
+                           class="w-full bg-slate-950 border border-slate-800 rounded-xl px-4 py-2.5 text-sm text-slate-200 focus:outline-none focus:border-sky-500">
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                <div>
+                    <label class="block text-xs font-bold text-slate-300 mb-1.5">کشور هدف:</label>
+                    <input type="text" id="target_country" required value="Germany" placeholder="Germany, Austria, Italy..."
+                           class="w-full bg-slate-950 border border-slate-800 rounded-xl px-4 py-2.5 text-sm text-slate-200 focus:outline-none focus:border-sky-500">
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-slate-300 mb-1.5">شهر هدف:</label>
+                    <input type="text" id="target_city" required placeholder="Ulm, Munich, Berlin, Aachen..."
+                           class="w-full bg-slate-950 border border-slate-800 rounded-xl px-4 py-2.5 text-sm text-slate-200 focus:outline-none focus:border-sky-500">
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-slate-300 mb-1.5">ایالت یا استان (اختیاری):</label>
+                    <input type="text" id="target_region" placeholder="Bavaria, Baden-Württemberg, NRW..."
+                           class="w-full bg-slate-950 border border-slate-800 rounded-xl px-4 py-2.5 text-sm text-slate-200 focus:outline-none focus:border-sky-500">
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div>
+                    <label class="block text-xs font-bold text-slate-300 mb-1.5">رشته تحصیلی هدف:</label>
+                    <input type="text" id="target_field" required placeholder="Computer Science, Cognitive Systems, Mechanical Eng..."
+                           class="w-full bg-slate-950 border border-slate-800 rounded-xl px-4 py-2.5 text-sm text-slate-200 focus:outline-none focus:border-sky-500">
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-slate-300 mb-1.5">مقطع مورد تقاضا:</label>
+                    <select id="degree_sought" class="w-full bg-slate-950 border border-slate-800 rounded-xl px-4 py-2.5 text-sm text-slate-200 focus:outline-none focus:border-sky-500">
+                        <option value="Master of Science (M.Sc.)">کارشناسی ارشد علوم (M.Sc.)</option>
+                        <option value="Master of Engineering (M.Eng.)">کارشناسی ارشد مهندسی (M.Eng.)</option>
+                        <option value="Bachelor of Science (B.Sc.)">کارشناسی (B.Sc.)</option>
+                        <option value="Ph.D. / Doctorate">دکتری تخصصی (Ph.D.)</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="flex justify-end pt-4">
+                <button type="button" onclick="nextStep(2)" class="bg-sky-500 hover:bg-sky-400 text-slate-950 font-bold px-6 py-2.5 rounded-xl text-xs transition">
+                    مرحله بعد: سوابق دانشگاهی ←
+                </button>
+            </div>
+        </div>
+
+        <!-- Step 2 -->
+        <div id="step-2" class="step-panel hidden space-y-5">
+            <h3 class="text-base font-bold text-sky-400 border-b border-slate-800 pb-2 flex items-center gap-2">
+                <span>🎓</span> مرحله ۲: سوابق تحصیلی و تبدیل معدل متناسب با کشور مقصد
+            </h3>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div>
+                    <label class="block text-xs font-bold text-slate-300 mb-1.5">دانشگاه مقطع قبلی:</label>
+                    <input type="text" id="current_university" placeholder="دانشگاه آزاد واحد علوم و تحقیقات تهران / دانشگاه تهران..."
+                           class="w-full bg-slate-950 border border-slate-800 rounded-xl px-4 py-2.5 text-sm text-slate-200 focus:outline-none focus:border-sky-500">
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-slate-300 mb-1.5">رشته تحصیلی گذرانده‌شده:</label>
+                    <input type="text" id="current_major" placeholder="مهندسی یا علوم کامپیوتر..."
+                           class="w-full bg-slate-950 border border-slate-800 rounded-xl px-4 py-2.5 text-sm text-slate-200 focus:outline-none focus:border-sky-500">
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4 bg-slate-950/60 p-4 rounded-2xl border border-slate-800/80">
+                <div>
+                    <label class="block text-xs font-bold text-slate-300 mb-1.5">معدل کسب‌شده متقاضی:</label>
+                    <input type="number" step="0.01" id="gpa" value="15.67" required dir="ltr"
+                           class="w-full bg-slate-900 border border-slate-800 rounded-xl px-4 py-2.5 text-sm text-emerald-400 font-bold focus:outline-none focus:border-sky-500">
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-slate-300 mb-1.5">بیشترین نمره ممکن (Scale Max):</label>
+                    <input type="number" step="0.1" id="scale_max" value="20.0" required dir="ltr"
+                           class="w-full bg-slate-900 border border-slate-800 rounded-xl px-4 py-2.5 text-sm text-slate-200 focus:outline-none focus:border-sky-500">
+                    <span class="text-[10px] text-slate-500 block mt-1">برای ایران ۲۰، برای آمریکا ۴، برای درصد ۱۰۰</span>
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-slate-300 mb-1.5">حداقل نمره قبولی (Scale Pass):</label>
+                    <input type="number" step="0.1" id="scale_min_pass" value="10.0" required dir="ltr"
+                           class="w-full bg-slate-900 border border-slate-800 rounded-xl px-4 py-2.5 text-sm text-slate-200 focus:outline-none focus:border-sky-500">
+                    <span class="text-[10px] text-slate-500 block mt-1">برای ایران ۱۰، برای آمریکا ۲، برای درصد ۵۰</span>
+                </div>
+            </div>
+
+            <div>
+                <label class="block text-xs font-bold text-slate-300 mb-1.5">سطح و مدارک زبان (انگلیسی / آلمانی / غیره):</label>
+                <input type="text" id="language_skills" value="English (C1 Fluent), German (A1/A2)"
+                       class="w-full bg-slate-950 border border-slate-800 rounded-xl px-4 py-2.5 text-sm text-slate-200 focus:outline-none focus:border-sky-500">
+            </div>
+
+            <div class="flex justify-between pt-4">
+                <button type="button" onclick="prevStep(1)" class="bg-slate-800 hover:bg-slate-700 text-slate-300 font-bold px-6 py-2.5 rounded-xl text-xs transition">
+                    → بازگشت به مرحله قبل
+                </button>
+                <button type="button" onclick="nextStep(3)" class="bg-sky-500 hover:bg-sky-400 text-slate-950 font-bold px-6 py-2.5 rounded-xl text-xs transition">
+                    مرحله بعد: سوابق شغلی و لینکدین ←
+                </button>
+            </div>
+        </div>
+
+        <!-- Step 3 -->
+        <div id="step-3" class="step-panel hidden space-y-5">
+            <h3 class="text-base font-bold text-sky-400 border-b border-slate-800 pb-2 flex items-center gap-2">
+                <span>💼</span> مرحله ۳: سوابق شغلی و اطلاعات LinkedIn
+            </h3>
+
+            <div>
+                <label class="block text-xs font-bold text-slate-300 mb-1.5">سوابق شغلی، شرکت‌ها، مسئولیت‌ها و دستاوردها:</label>
+                <textarea id="work_experience" rows="5" placeholder="مثال:
+- مهندس ارشد نرم‌افزار در شرکت X (۱۴۰۱ الی اکنون): بهینه‌سازی زیرساخت لینوکس و پیاده‌سازی مایکروسرویس‌ها
+- دستیار پژوهشی دانشگاه: پردازش تصاویر پزشکی و تست الگوریتم‌ها..."
+                          class="w-full bg-slate-950 border border-slate-800 rounded-xl px-4 py-2.5 text-sm text-slate-200 focus:outline-none focus:border-sky-500"></textarea>
+            </div>
+
+            <div>
+                <label class="block text-xs font-bold text-slate-300 mb-1.5">متن کامل یا خلاصه پروفایل LinkedIn (About, Experience, Skills):</label>
+                <textarea id="linkedin_text" rows="5" placeholder="می‌توانید متن بخش‌های مختلف لینکدین خود را در اینجا کپی و جای‌گذاری کنید تا هوش مصنوعی آن را تحلیل کند..."
+                          class="w-full bg-slate-950 border border-slate-800 rounded-xl px-4 py-2.5 text-sm text-slate-200 focus:outline-none focus:border-sky-500"></textarea>
+            </div>
+
+            <div class="flex justify-between pt-4">
+                <button type="button" onclick="prevStep(2)" class="bg-slate-800 hover:bg-slate-700 text-slate-300 font-bold px-6 py-2.5 rounded-xl text-xs transition">
+                    → بازگشت به مرحله قبل
+                </button>
+                <button type="button" onclick="nextStep(4)" class="bg-sky-500 hover:bg-sky-400 text-slate-950 font-bold px-6 py-2.5 rounded-xl text-xs transition">
+                    مرحله بعد: تحلیل گیت‌هاب و پروژه‌ها ←
+                </button>
+            </div>
+        </div>
+
+        <!-- Step 4 -->
+        <div id="step-4" class="step-panel hidden space-y-5">
+            <h3 class="text-base font-bold text-sky-400 border-b border-slate-800 pb-2 flex items-center gap-2">
+                <span>💻</span> مرحله ۴: سورس‌کدهای GitHub و مهارت‌های فنی
+            </h3>
+
+            <div>
+                <label class="block text-xs font-bold text-slate-300 mb-1.5">نام کاربری یا لینک پروفایل GitHub (جهت استعلام زنده):</label>
+                <input type="text" id="github_username" placeholder="e.g. ArianFR or https://github.com/username" dir="ltr"
+                       class="w-full bg-slate-950 border border-slate-800 rounded-xl px-4 py-2.5 text-sm text-sky-400 font-mono focus:outline-none focus:border-sky-500">
+                <span class="text-[10px] text-slate-500 block mt-1">سامانه به طور خودکار ستاره‌ها، زبان‌های برنامه‌نویسی و تاپ ریپازیتوری‌های شما را استخراج می‌کند.</span>
+            </div>
+
+            <div>
+                <label class="block text-xs font-bold text-slate-300 mb-1.5">پروژه‌های شاخص، تجارب تحقیقاتی یا صنعتی (برگ‌های برنده):</label>
+                <textarea id="key_projects" rows="4" placeholder="مثال:
+۱. پروژه ردیابی ویدیویی سونوگرافی با پایتون و OpenCV و الگوریتم Lucas-Kanade Optical Flow.
+۲. زیرساخت خودکارسازی سرورهای ابری با Docker, Docker Compose, Nginx و بهینه‌سازی کرنل لینوکس..."
+                          class="w-full bg-slate-950 border border-slate-800 rounded-xl px-4 py-2.5 text-sm text-slate-200 focus:outline-none focus:border-sky-500"></textarea>
+            </div>
+
+            <div>
+                <label class="block text-xs font-bold text-slate-300 mb-1.5">لیست مهارت‌ها، فریمورک‌ها و ابزارها:</label>
+                <input type="text" id="technical_skills" placeholder="Python, Docker, Linux, Git, PyTorch, C++, React, DevOps..." dir="ltr"
+                       class="w-full bg-slate-950 border border-slate-800 rounded-xl px-4 py-2.5 text-sm text-slate-200 focus:outline-none focus:border-sky-500">
+            </div>
+
+            <div class="flex justify-between pt-4">
+                <button type="button" onclick="prevStep(3)" class="bg-slate-800 hover:bg-slate-700 text-slate-300 font-bold px-6 py-2.5 rounded-xl text-xs transition">
+                    → بازگشت به مرحله قبل
+                </button>
+                <button type="button" onclick="nextStep(5)" class="bg-sky-500 hover:bg-sky-400 text-slate-950 font-bold px-6 py-2.5 rounded-xl text-xs transition">
+                    مرحله بعد: تمکن مالی و ساخت پرونده ←
+                </button>
+            </div>
+        </div>
+
+        <!-- Step 5 -->
+        <div id="step-5" class="step-panel hidden space-y-5">
+            <h3 class="text-base font-bold text-sky-400 border-b border-slate-800 pb-2 flex items-center gap-2">
+                <span>💰</span> مرحله ۵: تمکن مالی، اسکان و اتصال هوش مصنوعی
+            </h3>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div>
+                    <label class="block text-xs font-bold text-slate-300 mb-1.5">وضعیت تمکن مالی و ویزا:</label>
+                    <select id="financial_status" class="w-full bg-slate-950 border border-slate-800 rounded-xl px-4 py-2.5 text-sm text-slate-200 focus:outline-none focus:border-sky-500">
+                        <option value="حساب مسدود دانشجویی (Blocked Account)">افتتاح حساب مسدود دانشجویی (حدود ۱۱,۹۰۴€)</option>
+                        <option value="تعهدنامه رسمی مالی از آلمان (Verpflichtungserklärung)">تعهدنامه رسمی مالی از آشنایان در آلمان (VE)</option>
+                        <option value="بورسیه تحصیلی / خودگردان">درخواست بورسیه تحصیلی کامل</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-slate-300 mb-1.5">آیا خانواده یا اقوام در شهر مقصد دارید؟</label>
+                    <select id="family_in_target" class="w-full bg-slate-950 border border-slate-800 rounded-xl px-4 py-2.5 text-sm text-slate-200 focus:outline-none focus:border-sky-500">
+                        <option value="خیر">خیر (خوابگاه دانشجویی یا اجاره مستقل)</option>
+                        <option value="بله (امکان اسکان و ثبت آدرس فوری Anmeldung)">بله (امکان اسکان و ثبت آدرس فوری و معافیت احتمالی)</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Optional BYOK Section -->
+            <div class="bg-slate-950/80 p-5 rounded-2xl border border-slate-800/80 space-y-3">
+                <div class="flex items-center justify-between">
+                    <span class="text-xs font-bold text-amber-400">⚙️ تنظیمات اختصاصی هوش مصنوعی (اختیاری - BYOK)</span>
+                    <span class="text-[10px] text-slate-500">در صورت خالی ماندن، تنظیمات سرور اعمال می‌شود</span>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+                    <input type="text" id="custom_ai_base_url" placeholder="Base URL (e.g. 9router / opencode)" dir="ltr"
+                           class="bg-slate-900 border border-slate-800 rounded-xl px-3 py-2 text-xs text-slate-200 focus:outline-none focus:border-sky-500">
+                    <input type="password" id="custom_ai_api_key" placeholder="API Key اختصاصی" dir="ltr"
+                           class="bg-slate-900 border border-slate-800 rounded-xl px-3 py-2 text-xs text-slate-200 focus:outline-none focus:border-sky-500">
+                    <input type="text" id="custom_ai_model" placeholder="Model (e.g. gemini-2.0-flash)" dir="ltr"
+                           class="bg-slate-900 border border-slate-800 rounded-xl px-3 py-2 text-xs text-slate-200 focus:outline-none focus:border-sky-500">
+                </div>
+            </div>
+
+            <div id="submitErrorBox" class="hidden text-xs text-rose-400 bg-rose-500/10 border border-rose-500/20 p-3 rounded-xl"></div>
+
+            <div class="flex justify-between pt-4">
+                <button type="button" onclick="prevStep(4)" class="bg-slate-800 hover:bg-slate-700 text-slate-300 font-bold px-6 py-2.5 rounded-xl text-xs transition">
+                    → بازگشت به مرحله قبل
+                </button>
+                <button type="submit" id="finalSubmitBtn" class="bg-gradient-to-r from-emerald-500 to-teal-600 hover:from-emerald-400 hover:to-teal-500 text-white font-bold px-8 py-3 rounded-xl text-sm transition shadow-xl shadow-emerald-500/20 flex items-center gap-2">
+                    <span>🚀</span> کسر ۱ اعتبار و شروع ساخت پرونده با هوش مصنوعی
+                </button>
+            </div>
+        </div>
+    </form>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+    let currentStep = 1;
+
+    function nextStep(step) {
+        document.getElementById(`step-${currentStep}`).classList.add('hidden');
+        document.getElementById(`step-ind-${currentStep}`).classList.remove('active', 'bg-sky-500', 'text-slate-950');
+        document.getElementById(`step-ind-${currentStep}`).classList.add('bg-slate-800', 'text-slate-400');
+
+        currentStep = step;
+        document.getElementById(`step-${currentStep}`).classList.remove('hidden');
+        document.getElementById(`step-ind-${currentStep}`).classList.remove('bg-slate-800', 'text-slate-400');
+        document.getElementById(`step-ind-${currentStep}`).classList.add('active', 'bg-sky-500', 'text-slate-950');
+    }
+
+    function prevStep(step) {
+        nextStep(step);
+    }
+
+    async function handleWizardSubmit(e) {
+        e.preventDefault();
+        const btn = document.getElementById('finalSubmitBtn');
+        const errBox = document.getElementById('submitErrorBox');
+
+        errBox.classList.add('hidden');
+        btn.disabled = true;
+        btn.innerHTML = '<span>⏳</span> در حال ثبت و فعال‌سازی خط لوله...';
+
+        const payload = {
+            title: document.getElementById('title').value.trim(),
+            full_name: document.getElementById('full_name').value.trim(),
+            email: document.getElementById('email').value.trim(),
+            phone: document.getElementById('phone').value.trim(),
+            citizenship: document.getElementById('citizenship').value.trim(),
+            target_country: document.getElementById('target_country').value.trim(),
+            target_city: document.getElementById('target_city').value.trim(),
+            target_region: document.getElementById('target_region').value.trim(),
+            target_field: document.getElementById('target_field').value.trim(),
+            degree_sought: document.getElementById('degree_sought').value,
+            current_university: document.getElementById('current_university').value.trim(),
+            current_major: document.getElementById('current_major').value.trim(),
+            gpa: parseFloat(document.getElementById('gpa').value) || 15.0,
+            scale_max: parseFloat(document.getElementById('scale_max').value) || 20.0,
+            scale_min_pass: parseFloat(document.getElementById('scale_min_pass').value) || 10.0,
+            language_skills: document.getElementById('language_skills').value.trim(),
+            work_experience: document.getElementById('work_experience').value.trim(),
+            linkedin_text: document.getElementById('linkedin_text').value.trim(),
+            github_username: document.getElementById('github_username').value.trim(),
+            key_projects: document.getElementById('key_projects').value.trim(),
+            technical_skills: document.getElementById('technical_skills').value.trim(),
+            financial_status: document.getElementById('financial_status').value,
+            family_in_target: document.getElementById('family_in_target').value,
+            custom_ai_base_url: document.getElementById('custom_ai_base_url').value.trim(),
+            custom_ai_api_key: document.getElementById('custom_ai_api_key').value.trim(),
+            custom_ai_model: document.getElementById('custom_ai_model').value.trim()
+        };
+
+        try {
+            const res = await fetch('/api/dossier/create', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(payload)
+            });
+            const data = await res.json();
+            if (res.ok) {
+                window.location.href = `/dossiers/${data.dossier_id}`;
+            } else {
+                errBox.innerText = data.detail || 'خطا در ثبت پرونده.';
+                errBox.classList.remove('hidden');
+                btn.disabled = false;
+                btn.innerHTML = '<span>🚀</span> کسر ۱ اعتبار و شروع ساخت پرونده با هوش مصنوعی';
+            }
+        } catch (err) {
+            errBox.innerText = 'خطای ارتباط با سرور.';
+            errBox.classList.remove('hidden');
+            btn.disabled = false;
+            btn.innerHTML = '<span>🚀</span> کسر ۱ اعتبار و شروع ساخت پرونده با هوش مصنوعی';
+        }
+    }
+</script>
+{% endblock %}

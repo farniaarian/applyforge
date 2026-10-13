@@ -1,0 +1,26 @@
+# Python & Virtualenv
+__pycache__/
+*.py[cod]
+*$py.class
+venv/
+.venv/
+env/
+.pytest_cache/
+
+# Local databases and dossiers storage
+storage/
+storage/app.db
+storage/dossiers/
+*.db
+*.sqlite3
+
+# Environment & credentials
+.env
+*.local
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Graphify cache
+graphify-out/cache/

@@ -1,12 +1,12 @@
 # Graph Report - joyful-bohr  (2026-10-10)
 
 ## Corpus Check
-- 37 files · ~81,059 words
+- 38 files · ~81,931 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 5 file(s) not represented in the graph (top: .tex 4, .example 1)
 
 ## Summary
-- 309 nodes · 282 edges · 36 communities (35 shown, 1 thin omitted)
+- 318 nodes · 290 edges · 37 communities (36 shown, 1 thin omitted)
 - Extraction: 100% EXTRACTED · 0% INFERRED · 0% AMBIGUOUS
 - Token cost: 0 input · 0 output
 
@@ -52,9 +52,10 @@
 - Letter of Motivation (Motivationsschreiben)
 - Letter of Motivation (Motivationsschreiben)
 - Letter of Motivation (Motivationsschreiben)
+- سامانه کنترل نسخه و بایگانی اسناد (Version Control & Document Snapshots)
 
 ## God Nodes (most connected - your core abstractions)
-1. `فهرست رویدادها و تصمیمات کلیدی (Chronological Decision Log)` - 10 edges
+1. `فهرست رویدادها و تصمیمات کلیدی (Chronological Decision Log)` - 11 edges
 2. `SELECTED TECHNICAL PROJECTS` - 10 edges
 3. `SELECTED TECHNICAL PROJECTS` - 10 edges
 4. `SELECTED TECHNICAL PROJECTS` - 9 edges
@@ -71,7 +72,7 @@
 ## Import Cycles
 - None detected.
 
-## Communities (36 total, 1 thin omitted)
+## Communities (37 total, 1 thin omitted)
 
 ### Community 0 - "دانشنامه نکات کلیدی و تجربیات منتورینگ اپلای آلمان (Mentor Insights & Expert Tips)"
 Cohesion: 0.11
@@ -146,8 +147,8 @@ Cohesion: 0.17
 Nodes (15): json, os, re, extract_title_and_summary(), generate_dashboard_html(), get_file_category(), main(), Dynamic Dashboard Auto-Synchronizer for Arian Farnia's Master's Dossier… (+7 more)
 
 ### Community 19 - "فهرست رویدادها و تصمیمات کلیدی (Chronological Decision Log)"
-Cohesion: 0.17
-Nodes (11): [2026-10-10] — تصمیم استراتژیک ۱: انتخاب معماری دو مسیره (Dual-Track Architecture), [2026-10-10] — تصمیم استراتژیک ۲: بهره‌برداری از اقامت عمان و سفارت آلمان در مسقط, [2026-10-10] — تصمیم استراتژیک ۳: به‌روزرسانی ضوابط ویزا در تهران و سقف حساب مسدود, [2026-10-10] — تصمیم استراتژیک ۴: تلفیق امتیاز استقرار خانواده در شهر اولم (Ulm), [2026-10-10] — تصمیم استراتژیک ۵: استخراج پروژه فنی Hakim-Sono و تدوین رزومه جنرال, [2026-10-10] — تصمیم استراتژیک ۶: اولویت‌بندی دانشگاه HNU نوی‌اولم به دلیل شهریه رایگان, [2026-10-10] — تصمیم استراتژیک ۷: اکتشاف عمیق گیت‌هاب و ادغام پروژه‌های کمی، مالی، ترید و شبکه‌های پیشرفته, [2026-10-10] — تصمیم استراتژیک ۸: رعایت اصل صداقت آکادمیک ۱۰۰٪ در زبان آلمانی (حذف A1 و اصلاح به None / Planned) (+3 more)
+Cohesion: 0.15
+Nodes (12): [2026-10-10] — تصمیم استراتژیک ۱: انتخاب معماری دو مسیره (Dual-Track Architecture), [2026-10-10] — تصمیم استراتژیک ۱۰: استقرار سامانه دائمی کنترل نسخه و بایگانی اسناد قبلی (Snapshot Versioning System), [2026-10-10] — تصمیم استراتژیک ۲: بهره‌برداری از اقامت عمان و سفارت آلمان در مسقط, [2026-10-10] — تصمیم استراتژیک ۳: به‌روزرسانی ضوابط ویزا در تهران و سقف حساب مسدود, [2026-10-10] — تصمیم استراتژیک ۴: تلفیق امتیاز استقرار خانواده در شهر اولم (Ulm), [2026-10-10] — تصمیم استراتژیک ۵: استخراج پروژه فنی Hakim-Sono و تدوین رزومه جنرال, [2026-10-10] — تصمیم استراتژیک ۶: اولویت‌بندی دانشگاه HNU نوی‌اولم به دلیل شهریه رایگان, [2026-10-10] — تصمیم استراتژیک ۷: اکتشاف عمیق گیت‌هاب و ادغام پروژه‌های کمی، مالی، ترید و شبکه‌های پیشرفته (+4 more)
 
 ### Community 20 - "SELECTED TECHNICAL PROJECTS"
 Cohesion: 0.10
@@ -213,16 +214,20 @@ Nodes (4): Academic Preparation & Applied Computer Vision Research, Career Visio
 Cohesion: 0.40
 Nodes (4): Academic Preparation & Applied Computer Vision Research, Career Vision & Integration, Letter of Motivation (Motivationsschreiben), Why Cognitive Systems at Universität Ulm?
 
+### Community 36 - "سامانه کنترل نسخه و بایگانی اسناد (Version Control & Document Snapshots)"
+Cohesion: 0.25
+Nodes (7): سامانه کنترل نسخه و بایگانی اسناد (Version Control & Document Snapshots), نسخه ۱ (V1 - Initial Hakim-Sono Focus), نسخه ۲ (V2 - Quantitative Trading & Network Security Focus), نسخه ۳ (V3 - Systems, Linux, Virtualization & DevOps Architecture - CURRENT ACTIVE), ۱. ساختار دایرکتوری‌های نسخه‌بندی (Archive Directory Tree), ۲. مشخصات و تفاوت‌های نسخه‌ها (Version Comparison & Timeline), ۳. سیاست بازگشت به نسخه‌های قبلی (Rollback Policy)
+
 ## Knowledge Gaps
-- **196 isolated node(s):** `🧭 نقشه جامع پرونده و مستندات (Master System Navigation)`, `⚡ چکیده استراتژی دو مسیره (Dual-Track Summary)`, `💡 برگ‌های برنده تثبیت‌شده در پرونده`, `۱. مدارک مورد نیاز (Application Dossier)`, `۲. زمان‌بندی و پورتال ثبت‌نام` (+191 more)
-  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 237 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
+- **202 isolated node(s):** `🧭 نقشه جامع پرونده و مستندات (Master System Navigation)`, `⚡ چکیده استراتژی دو مسیره (Dual-Track Summary)`, `💡 برگ‌های برنده تثبیت‌شده در پرونده`, `۱. مدارک مورد نیاز (Application Dossier)`, `۲. زمان‌بندی و پورتال ثبت‌نام` (+197 more)
+  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 244 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
 - **1 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
 - **What connects `🧭 نقشه جامع پرونده و مستندات (Master System Navigation)`, `⚡ چکیده استراتژی دو مسیره (Dual-Track Summary)`, `💡 برگ‌های برنده تثبیت‌شده در پرونده` to the rest of the system?**
-  _196 weakly-connected nodes found - possible documentation gaps or missing edges._
+  _202 weakly-connected nodes found - possible documentation gaps or missing edges._
 - **Should `دانشنامه نکات کلیدی و تجربیات منتورینگ اپلای آلمان (Mentor Insights & Expert Tips)` be split into smaller, more focused modules?**
   _Cohesion score 0.1111111111111111 - nodes in this community are weakly interconnected._
 - **Should `SELECTED TECHNICAL PROJECTS` be split into smaller, more focused modules?**

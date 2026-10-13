@@ -1,0 +1,213 @@
+{% extends "base.html" %}
+
+{% block title %}جزئیات پرونده: {{ dossier.title }} | ApplyForge{% endblock %}
+
+{% block content %}
+<div class="max-w-7xl mx-auto px-6 py-10">
+    <!-- Header -->
+    <div class="mb-6 flex flex-wrap items-center justify-between gap-4">
+        <div>
+            <a href="/dashboard" class="text-xs text-slate-400 hover:text-sky-400 flex items-center gap-1 mb-2">
+                <span>←</span> بازگشت به لیست پرونده‌ها
+            </a>
+            <h1 class="text-2xl md:text-3xl font-black text-white flex items-center gap-3">
+                <span>📁</span> {{ dossier.title }}
+            </h1>
+            <p class="text-xs text-slate-400 mt-1">
+                مقصد: <span class="text-slate-200 font-bold">{{ dossier.target_city }}، {{ dossier.target_country }}</span> |
+                رشته: <span class="text-slate-200 font-bold">{{ dossier.target_field }}</span>
+            </p>
+        </div>
+
+        <div class="flex items-center gap-3">
+            {% if dossier.status == "completed" %}
+                <a href="/dossiers/{{ dossier.id }}/dashboard-view" target="_blank"
+                   class="bg-gradient-to-r from-sky-500 to-indigo-600 hover:from-sky-400 hover:to-indigo-500 text-white font-bold px-5 py-2.5 rounded-xl text-xs shadow-lg shadow-sky-500/20 transition flex items-center gap-2">
+                    <span>🌐</span> باز کردن داشبورد تعاملی اختصاصی
+                </a>
+                <a href="/api/dossier/{{ dossier.id }}/download-zip"
+                   class="bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 font-bold px-4 py-2.5 rounded-xl text-xs transition flex items-center gap-2">
+                    <span>📥</span> دانلود پکیج (ZIP)
+                </a>
+            {% endif %}
+        </div>
+    </div>
+
+    <!-- Processing State -->
+    {% if dossier.status in ["pending", "processing"] %}
+    <div class="bg-slate-900 p-12 rounded-3xl border border-slate-800 text-center shadow-2xl space-y-6 max-w-2xl mx-auto my-12">
+        <div class="w-20 h-20 rounded-full bg-sky-500/10 text-sky-400 flex items-center justify-center text-3xl mx-auto animate-spin">
+            ⚙️
+        </div>
+        <div>
+            <h3 class="text-xl font-bold text-white mb-2">هوش مصنوعی در حال پردازش و استخراج پرونده است</h3>
+            <p class="text-xs text-slate-400 max-w-md mx-auto">
+                ایجنت‌های تخصصی قوانین حقوقی شهر <span class="text-sky-300 font-bold">{{ dossier.target_city }}</span>، دانشگاه‌های برتر، رزومه لاتک و انگیزه‌نامه را تدوین می‌کنند.
+            </p>
+        </div>
+
+        <!-- Live Step Box -->
+        <div class="bg-slate-950 p-4 rounded-2xl border border-slate-800 text-right">
+            <span class="text-[11px] text-slate-400 block mb-1">مرحله فعلی در حال اجرا:</span>
+            <div id="liveStepText" class="text-sm font-bold text-sky-400 font-mono">
+                {{ dossier.step_progress }}
+            </div>
+        </div>
+
+        <div class="w-full bg-slate-950 h-2 rounded-full overflow-hidden border border-slate-800">
+            <div class="bg-gradient-to-r from-sky-500 to-indigo-500 h-full w-2/3 animate-pulse rounded-full"></div>
+        </div>
+        <p class="text-[11px] text-slate-500">صفحه به صورت خودکار پس از پایان کار به‌روزرسانی خواهد شد...</p>
+    </div>
+
+    <!-- Failed State -->
+    {% elif dossier.status == "failed" %}
+    <div class="bg-slate-900 p-8 rounded-3xl border border-rose-500/30 text-right shadow-2xl max-w-2xl mx-auto my-12 space-y-4">
+        <div class="flex items-center gap-3 text-rose-400">
+            <span class="text-2xl">⚠️</span>
+            <h3 class="text-lg font-bold">خطا در پردازش پرونده</h3>
+        </div>
+        <p class="text-xs text-slate-300 leading-relaxed">
+            متأسفانه هنگام ارتباط با درگاه هوش مصنوعی یا پردازش داده‌ها خطایی رخ داده است:
+        </p>
+        <div class="bg-slate-950 p-4 rounded-xl border border-slate-800 text-rose-300 text-xs font-mono" dir="ltr">
+            {{ dossier.error_message or "خطای نامشخص" }}
+        </div>
+        <p class="text-xs text-slate-400">
+            لطفاً از صحت کلید API درگاه 9router یا opencode و وجود اعتبار در پنل هوش مصنوعی اطمینان حاصل نمایید.
+        </p>
+    </div>
+
+    <!-- Completed State -->
+    {% elif dossier.status == "completed" %}
+    <div class="bg-slate-900 rounded-3xl border border-slate-800 overflow-hidden shadow-2xl">
+        <!-- Tabs Bar -->
+        <div class="bg-slate-950/80 border-b border-slate-800 px-6 py-3 flex gap-2 overflow-x-auto">
+            <button onclick="switchTab('report')" id="btn-tab-report" class="tab-btn active px-4 py-2 rounded-xl text-xs font-bold transition bg-sky-500 text-slate-950">
+                📊 گزارش راهبردی
+            </button>
+            <button onclick="switchTab('cv_md')" id="btn-tab-cv_md" class="tab-btn px-4 py-2 rounded-xl text-xs font-bold transition bg-slate-800 text-slate-300 hover:text-white">
+                📄 رزومه (Markdown)
+            </button>
+            <button onclick="switchTab('cv_tex')" id="btn-tab-cv_tex" class="tab-btn px-4 py-2 rounded-xl text-xs font-bold transition bg-slate-800 text-slate-300 hover:text-white">
+                📑 سورس لاتک (LaTeX)
+            </button>
+            <button onclick="switchTab('sop')" id="btn-tab-sop" class="tab-btn px-4 py-2 rounded-xl text-xs font-bold transition bg-slate-800 text-slate-300 hover:text-white">
+                ✍️ انگیزه‌نامه (SOP)
+            </button>
+            <button onclick="switchTab('checklist')" id="btn-tab-checklist" class="tab-btn px-4 py-2 rounded-xl text-xs font-bold transition bg-slate-800 text-slate-300 hover:text-white">
+                📋 تقویم و چک‌لیست
+            </button>
+        </div>
+
+        <!-- Tab Contents -->
+        <div class="p-8">
+            <!-- 1. Report -->
+            <div id="content-report" class="tab-content space-y-4">
+                <div class="flex justify-between items-center mb-2">
+                    <h3 class="text-base font-bold text-white">گزارش راهبردی و تحلیل پذیرش</h3>
+                    <span class="text-xs text-slate-400">analysis_report.md</span>
+                </div>
+                <div class="bg-slate-950 p-6 rounded-2xl border border-slate-800 text-slate-200 text-sm leading-relaxed whitespace-pre-wrap">
+                    {{ file_contents.get('analysis_report.md', 'محتوایی یافت نشد.') }}
+                </div>
+            </div>
+
+            <!-- 2. CV Markdown -->
+            <div id="content-cv_md" class="tab-content hidden space-y-4">
+                <div class="flex justify-between items-center mb-2">
+                    <h3 class="text-base font-bold text-white">رزومه استاندارد بین‌المللی</h3>
+                    <span class="text-xs text-slate-400">cv_customized.md</span>
+                </div>
+                <div class="bg-slate-950 p-6 rounded-2xl border border-slate-800 text-slate-200 text-xs font-mono whitespace-pre-wrap" dir="ltr">
+                    {{ file_contents.get('cv_customized.md', 'محتوایی یافت نشد.') }}
+                </div>
+            </div>
+
+            <!-- 3. CV LaTeX -->
+            <div id="content-cv_tex" class="tab-content hidden space-y-4">
+                <div class="flex justify-between items-center mb-2">
+                    <h3 class="text-base font-bold text-white">سورس کامپایل‌پذیر LaTeX ModernCV</h3>
+                    <button onclick="copyLatexCode()" id="copyLatexBtn" class="bg-sky-500/20 hover:bg-sky-500/30 text-sky-400 text-xs font-bold px-3 py-1.5 rounded-lg border border-sky-500/30 transition">
+                        📋 کپی سورس لاتک
+                    </button>
+                </div>
+                <pre id="latexCodeBlock" class="bg-slate-950 p-6 rounded-2xl border border-slate-800 text-emerald-400 text-xs overflow-x-auto" dir="ltr">{{ file_contents.get('cv_customized.tex', '') }}</pre>
+            </div>
+
+            <!-- 4. SOP -->
+            <div id="content-sop" class="tab-content hidden space-y-4">
+                <div class="flex justify-between items-center mb-2">
+                    <h3 class="text-base font-bold text-white">انگیزه‌نامه و Statement of Purpose</h3>
+                    <span class="text-xs text-slate-400">motivation_letter.md</span>
+                </div>
+                <div class="bg-slate-950 p-6 rounded-2xl border border-slate-800 text-slate-200 text-sm leading-relaxed whitespace-pre-wrap font-sans" dir="ltr">
+                    {{ file_contents.get('motivation_letter.md', 'محتوایی یافت نشد.') }}
+                </div>
+            </div>
+
+            <!-- 5. Checklist -->
+            <div id="content-checklist" class="tab-content hidden space-y-4">
+                <div class="flex justify-between items-center mb-2">
+                    <h3 class="text-base font-bold text-white">چک‌لیست مدارک و نقشه تقویم زمانی</h3>
+                    <span class="text-xs text-slate-400">checklist_and_timeline.md</span>
+                </div>
+                <div class="bg-slate-950 p-6 rounded-2xl border border-slate-800 text-slate-200 text-sm leading-relaxed whitespace-pre-wrap">
+                    {{ file_contents.get('checklist_and_timeline.md', 'محتوایی یافت نشد.') }}
+                </div>
+            </div>
+        </div>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+    // تب‌های اسناد
+    function switchTab(tabId) {
+        const tabs = ['report', 'cv_md', 'cv_tex', 'sop', 'checklist'];
+        tabs.forEach(t => {
+            const content = document.getElementById('content-' + t);
+            const btn = document.getElementById('btn-tab-' + t);
+            if (content && btn) {
+                if (t === tabId) {
+                    content.classList.remove('hidden');
+                    btn.className = 'tab-btn active px-4 py-2 rounded-xl text-xs font-bold transition bg-sky-500 text-slate-950';
+                } else {
+                    content.classList.add('hidden');
+                    btn.className = 'tab-btn px-4 py-2 rounded-xl text-xs font-bold transition bg-slate-800 text-slate-300 hover:text-white';
+                }
+            }
+        });
+    }
+
+    function copyLatexCode() {
+        const text = document.getElementById('latexCodeBlock').innerText;
+        navigator.clipboard.writeText(text);
+        const btn = document.getElementById('copyLatexBtn');
+        btn.innerText = '✅ کپی شد!';
+        setTimeout(() => { btn.innerText = '📋 کپی سورس لاتک'; }, 2000);
+    }
+
+    // بررسی زنده وضعیت برای پرونده‌های در حال پردازش
+    {% if dossier.status in ["pending", "processing"] %}
+    const dossierId = {{ dossier.id }};
+    const pollInterval = setInterval(async () => {
+        try {
+            const res = await fetch(`/api/dossier/${dossierId}/status`);
+            if (res.ok) {
+                const data = await res.json();
+                document.getElementById('liveStepText').innerText = data.step_progress;
+                if (data.status === 'completed' || data.status === 'failed') {
+                    clearInterval(pollInterval);
+                    window.location.reload();
+                }
+            }
+        } catch (e) {
+            console.error('Polling error', e);
+        }
+    }, 2500);
+    {% endif %}
+</script>
+{% endblock %}

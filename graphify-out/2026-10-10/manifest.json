@@ -120,15 +120,15 @@
     "semantic_hash": ""
   },
   "README.md": {
-    "mtime": 1791584543.2710173,
-    "seen": 1791585364.946319,
-    "ast_hash": "b1a190d6cd62c7e0d7699b0a5a84f4e2",
+    "mtime": 1791587511.8285005,
+    "seen": 1791587596.554836,
+    "ast_hash": "633b743c1c7f2d11ac1a81d305ab6ac4",
     "semantic_hash": ""
   },
   "docs/CHANGELOG_AND_DECISIONS.md": {
-    "mtime": 1791586213.7020152,
-    "seen": 1791586339.675573,
-    "ast_hash": "9feb53b29ea94f2283debb1dc3652372",
+    "mtime": 1791587446.6241536,
+    "seen": 1791587596.55485,
+    "ast_hash": "6564ae02d4a999cc24f276bc11190542",
     "semantic_hash": ""
   },
   "docs/MENTOR_INSIGHTS_AND_TIPS.md": {
@@ -225,6 +225,12 @@
     "mtime": 1791587174.6875622,
     "seen": 1791587298.0817752,
     "ast_hash": "13affcb45e8fd25f2d76626df05764f2",
+    "semantic_hash": ""
+  },
+  "docs/VERSION_CONTROL_AND_SNAPSHOTS.md": {
+    "mtime": 1791587391.2281578,
+    "seen": 1791587596.554852,
+    "ast_hash": "d0999428954cd7971c8f72af35b3c824",
     "semantic_hash": ""
   }
 }

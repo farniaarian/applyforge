@@ -1,0 +1,76 @@
+{% extends "base.html" %}
+
+{% block title %}ورود به حساب کاربری | ApplyForge{% endblock %}
+
+{% block content %}
+<div class="max-w-md mx-auto my-16 px-6">
+    <div class="bg-slate-900 p-8 rounded-2xl border border-slate-800 shadow-2xl">
+        <h2 class="text-2xl font-black text-white text-center mb-2">ورود به پنل کاربری</h2>
+        <p class="text-xs text-slate-400 text-center mb-6">جهت مدیریت پرونده‌ها و مشاهده خروجی‌ها وارد شوید</p>
+
+        <form id="loginForm" class="space-y-4" onsubmit="handleLogin(event)">
+            <div>
+                <label class="block text-xs font-bold text-slate-300 mb-1.5">ایمیل:</label>
+                <input type="email" id="email" required placeholder="example@mail.com" dir="ltr"
+                       class="w-full bg-slate-950 border border-slate-800 rounded-xl px-4 py-2.5 text-sm text-slate-200 focus:outline-none focus:border-sky-500 transition">
+            </div>
+
+            <div>
+                <label class="block text-xs font-bold text-slate-300 mb-1.5">کلمه عبور:</label>
+                <input type="password" id="password" required placeholder="••••••••" dir="ltr"
+                       class="w-full bg-slate-950 border border-slate-800 rounded-xl px-4 py-2.5 text-sm text-slate-200 focus:outline-none focus:border-sky-500 transition">
+            </div>
+
+            <div id="errorBox" class="hidden text-xs text-rose-400 bg-rose-500/10 border border-rose-500/20 p-3 rounded-xl"></div>
+
+            <button type="submit" id="submitBtn"
+                    class="w-full bg-sky-500 hover:bg-sky-400 text-slate-950 font-bold py-3 rounded-xl text-sm transition shadow-lg shadow-sky-500/20 mt-2">
+                ورود به حساب
+            </button>
+        </form>
+
+        <p class="text-xs text-center text-slate-400 mt-6">
+            حساب کاربری ندارید؟
+            <a href="/register" class="text-sky-400 hover:underline font-bold">ثبت‌نام و دریافت ۱ اعتبار رایگان</a>
+        </p>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+    async function handleLogin(e) {
+        e.preventDefault();
+        const email = document.getElementById('email').value.trim();
+        const password = document.getElementById('password').value;
+        const errBox = document.getElementById('errorBox');
+        const btn = document.getElementById('submitBtn');
+
+        errBox.classList.add('hidden');
+        btn.disabled = true;
+        btn.innerText = 'در حال بررسی...';
+
+        try {
+            const res = await fetch('/api/auth/login', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ email, password })
+            });
+            const data = await res.json();
+            if (res.ok) {
+                window.location.href = '/dashboard';
+            } else {
+                errBox.innerText = data.detail || 'ایمیل یا کلمه عبور نادرست است.';
+                errBox.classList.remove('hidden');
+                btn.disabled = false;
+                btn.innerText = 'ورود به حساب';
+            }
+        } catch (err) {
+            errBox.innerText = 'خطای ارتباط با سرور رخ داد.';
+            errBox.classList.remove('hidden');
+            btn.disabled = false;
+            btn.innerText = 'ورود به حساب';
+        }
+    }
+</script>
+{% endblock %}

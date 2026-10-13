@@ -96,9 +96,20 @@ def scan_all_files():
             elif "CHANGELOG_AND_DECISIONS" in rel_path:
                 title = "لاگ تاریخچه تصمیمات و تغییرات پرونده (Decisions & Changelog)"
                 summary = "ثبت مستند ۹ تصمیم استراتژیک کلیدی پرونده: معماری دو مسیره (پلن A و B)، سفارت مسقط، تغییرات تمکن مالی ۱۱,۹۰۴€، پایگاه خانواده در اولم، استخراج پروژه‌های گیت‌هاب (MQL5، بات ترید، MasterDnsVPN، لینوکس و داکر)، و استاندارد صداقت زبانی."
+            elif "VERSION_CONTROL_AND_SNAPSHOTS" in rel_path:
+                title = "سامانه کنترل نسخه و بایگانی اسناد (Version Control & Document Snapshots)"
+                summary = "راهنمای ساختار آرشیو ۳ سطحی مدارک، رزومه‌ها و انگیزه‌نامه‌ها (V1 اولیه، V2 ترید و شبکه، و V3 سیستم‌ها و دوآپس) همراه با درخت فایل‌ها و سیاست بازگشت به نسخه‌های قبل (Rollback Policy)."
             elif "dashboard_sync.py" in rel_path:
                 title = "موتور همگام‌ساز خودکار داشبورد (Dashboard Sync Engine)"
                 summary = "اسکریپت پایتون ماژولار جهت پویش خودکار کلیه اسناد پروژه، استخراج ساختارها و تولید داشبورد تعاملی بدون از دست رفتن اطلاعات."
+
+            # Append version clarity to title if inside versions folder
+            if "v1_initial" in rel_path:
+                title += " (آرشیو نسخه ۱ - تمرکز حاکم-سونو)"
+            elif "v2_trading_network" in rel_path:
+                title += " (آرشیو نسخه ۲ - ترید و شبکه)"
+            elif "v3_systems_devops_current" in rel_path:
+                title += " (آرشیو نسخه ۳ - سیستم‌ها و دوآپس)"
 
             documents.append({
                 "id": doc_id,
@@ -1604,6 +1615,12 @@ def generate_dashboard_html(documents):
               ارزش طلایی تسلط بر داکر، سرورهای لینوکس و Nginx در اخذ سریع موقعیت‌های شغلی دانشجویی پردرآمد (Werkstudent با حقوق ۱۷ تا ۲۴ یورو در ساعت) در منطقه اولم.
             </p>
           </div>
+          <div class="card" style="background: var(--bg-card);">
+            <h4 style="color: var(--warning); font-size: 14px; margin-bottom: 8px;">🗂️ سامانه ۳ سطحی نسخه‌بندی اسناد</h4>
+            <p style="font-size: 12.5px; color: var(--text-muted); line-height: 1.7;">
+              بایگانی تفکیک‌شده ۳ نسل مدارک (V1 تمرکز اولیه حاکم-سونو، V2 ترید و شبکه، V3 سیستم‌ها و دوآپس فعال) برای بازیابی و مقایسه بدون ریسک بازنویسی.
+            </p>
+          </div>
         </div>
       </div>
 
@@ -1619,13 +1636,24 @@ def generate_dashboard_html(documents):
       </div>
 
       <!-- DIRECTLY EMBEDDED COMPLETE DOCUMENT 2: CHANGELOG & DECISIONS -->
-      <div class="card highlight-purple">
+      <div class="card highlight-purple" style="margin-bottom: 24px;">
         <div class="card-header">
           <h3 class="card-title">📋 متن کامل لاگ تاریخچه تصمیمات و تغییرات پرونده (docs/CHANGELOG_AND_DECISIONS.md)</h3>
           <button class="btn-action btn-sm" onclick="copyContentById('doc_docs_CHANGELOG_AND_DECISIONS_md_content')">📋 کپی متن کامل</button>
         </div>
         <div class="in-tab-doc-box">
           <div class="in-tab-doc-content" id="doc_docs_CHANGELOG_AND_DECISIONS_md_content">در حال بارگذاری...</div>
+        </div>
+      </div>
+
+      <!-- DIRECTLY EMBEDDED COMPLETE DOCUMENT 3: VERSION CONTROL & SNAPSHOTS -->
+      <div class="card highlight-blue">
+        <div class="card-header">
+          <h3 class="card-title">🗂️ متن کامل سامانه کنترل نسخه و بایگانی اسناد (docs/VERSION_CONTROL_AND_SNAPSHOTS.md)</h3>
+          <button class="btn-action btn-sm" onclick="copyContentById('doc_docs_VERSION_CONTROL_AND_SNAPSHOTS_md_content')">📋 کپی متن کامل</button>
+        </div>
+        <div class="in-tab-doc-box">
+          <div class="in-tab-doc-content" id="doc_docs_VERSION_CONTROL_AND_SNAPSHOTS_md_content">در حال بارگذاری...</div>
         </div>
       </div>
 
