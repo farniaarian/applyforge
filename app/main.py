@@ -22,6 +22,60 @@ from app.routers.web_routes import router as web_router
 
 BASE_DIR = Path(__file__).resolve().parent
 
+import asyncio
+import logging
+from datetime import datetime, timedelta
+from zoneinfo import ZoneInfo
+
+from app.services.agents.sentinel_agent import (
+    seed_default_regulations_if_empty,
+    run_sentinel_scan
+)
+from app.services.ai_service import AIService
+
+logger = logging.getLogger("applyforge.scheduler")
+
+async def daily_sentinel_scheduler():
+    """
+    برنامه‌ریزی خودکار اجرای روزانه رادار هوشمند قوانین راس ساعت ۰۹:۰۰ صبح (به وقت تهران)
+    """
+    logger.info("Sentinel Agent: Daily 09:00 AM scheduler background task started.")
+    tehran_tz = ZoneInfo("Asia/Tehran")
+    
+    while True:
+        try:
+            now_tehran = datetime.now(tehran_tz)
+            # هدف: ساعت 9:00 صبح به وقت تهران
+            target_tehran = now_tehran.replace(hour=9, minute=0, second=0, microsecond=0)
+            if now_tehran >= target_tehran:
+                target_tehran += timedelta(days=1)
+            
+            wait_seconds = (target_tehran - now_tehran).total_seconds()
+            logger.info(f"Sentinel Agent: Next daily scan scheduled for {target_tehran.strftime('%Y-%m-%d %H:%M:%S %Z')} (in {wait_seconds:.0f} seconds).")
+            
+            await asyncio.sleep(wait_seconds)
+            
+            logger.info("Sentinel Agent: Triggering daily 09:00 AM immigration intelligence scan...")
+            db = SessionLocal()
+            try:
+                settings = db.query(SystemSettings).first()
+                base_url = settings.ai_base_url if settings and settings.ai_base_url else DEFAULT_AI_BASE_URL
+                api_key = settings.ai_api_key if settings and settings.ai_api_key else DEFAULT_AI_API_KEY
+                model = settings.ai_model if settings and settings.ai_model else DEFAULT_AI_MODEL
+                
+                ai_service = AIService(base_url=base_url, api_key=api_key, model=model)
+                await run_sentinel_scan(ai_service=ai_service, db=db)
+                logger.info("Sentinel Agent: 09:00 AM daily scan completed.")
+            finally:
+                db.close()
+                
+        except asyncio.CancelledError:
+            logger.info("Sentinel Agent scheduler task cancelled.")
+            break
+        except Exception as e:
+            logger.error(f"Sentinel Agent scheduler unexpected error: {e}", exc_info=True)
+            await asyncio.sleep(60)
+
 @asynccontextmanager
 async def lifespan(app: FastAPI):
     # ۱. ایجاد تمام جداول در صورت عدم وجود
@@ -56,10 +110,23 @@ async def lifespan(app: FastAPI):
             )
             db.add(settings)
             db.commit()
+
+        # ۳. اطمینان از مقداردهی اولیه پایگاه داده رادار قوانین
+        seed_default_regulations_if_empty(db)
     finally:
         db.close()
 
+    # ۴. راه‌اندازی پس‌زمینه اسکن خودکار ساعت ۹ صبح
+    scheduler_task = asyncio.create_task(daily_sentinel_scheduler())
+
     yield
+
+    # متوقف‌سازی تسک پس‌زمینه هنگام خاموش شدن سرور
+    scheduler_task.cancel()
+    try:
+        await scheduler_task
+    except asyncio.CancelledError:
+        pass
 
 app = FastAPI(
     title="ApplyForge SaaS",

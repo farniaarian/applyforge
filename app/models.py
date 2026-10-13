@@ -39,6 +39,27 @@ class SystemSettings(Base):
     ai_api_key = Column(String(255), default="")
     ai_model = Column(String(100), default="google/gemini-2.0-flash-exp:free")
     site_title = Column(String(100), default="ApplyForge SaaS")
+    last_sentinel_run = Column(DateTime, nullable=True)
+    sentinel_status = Column(String(100), default="آماده و فعال")
+    updated_at = Column(DateTime, default=datetime.utcnow, onupdate=datetime.utcnow)
+
+
+class ImmigrationUpdate(Base):
+    __tablename__ = "immigration_updates"
+
+    id = Column(Integer, primary_key=True, index=True)
+    country = Column(String(100), index=True, nullable=False)  # Germany, Canada, France, Italy, UK, General
+    country_code = Column(String(10), default="")  # DE, CA, FR, IT, GB, ALL
+    category = Column(String(100), index=True, nullable=False)  # تمکن مالی، شهریه، ویزا و سفارت، کار دانشجویی، اقامت و تابعیت
+    title = Column(String(255), nullable=False)
+    summary = Column(Text, nullable=False)
+    key_changes = Column(Text, nullable=True)  # تغییرات کلیدی یا مبالغ جدید
+    impact_level = Column(String(50), default="high")  # critical, high, medium, info
+    source_name = Column(String(255), nullable=False)  # e.g. Auswärtiges Amt / DAAD
+    source_url = Column(String(500), nullable=True)
+    effective_date = Column(String(100), nullable=True)
+    is_active = Column(Boolean, default=True)
+    created_at = Column(DateTime, default=datetime.utcnow)
     updated_at = Column(DateTime, default=datetime.utcnow, onupdate=datetime.utcnow)
 
 

@@ -11,7 +11,7 @@ from pydantic import BaseModel, EmailStr
 from sqlalchemy.orm import Session
 
 from app.database import get_db, SessionLocal
-from app.models import User, Dossier, LicenseKey, SystemSettings
+from app.models import User, Dossier, LicenseKey, SystemSettings, ImmigrationUpdate
 from app.auth import (
     hash_password,
     verify_password,
@@ -21,7 +21,14 @@ from app.auth import (
 )
 from app.services.license_service import create_license_keys, redeem_license
 from app.services.orchestrator import process_dossier_pipeline
-from app.config import DOSSIERS_DIR
+from app.services.agents.sentinel_agent import run_sentinel_scan, seed_default_regulations_if_empty
+from app.services.ai_service import AIService
+from app.config import (
+    DOSSIERS_DIR,
+    DEFAULT_AI_BASE_URL,
+    DEFAULT_AI_API_KEY,
+    DEFAULT_AI_MODEL
+)
 
 router = APIRouter(prefix="/api", tags=["api"])
 
@@ -82,6 +89,18 @@ class UpdateSettingsRequest(BaseModel):
     ai_api_key: str
     ai_model: str
     site_title: str = "ApplyForge SaaS"
+
+class SentinelManualUpdateRequest(BaseModel):
+    country: str
+    country_code: str = ""
+    category: str
+    title: str
+    summary: str
+    key_changes: str = ""
+    impact_level: str = "مهم (High)"
+    source_name: str
+    source_url: str = ""
+    effective_date: str = "جاری"
 
 
 # --- مسیرهای احراز هویت ---
@@ -309,6 +328,7 @@ def admin_get_stats(admin: User = Depends(get_current_admin), db: Session = Depe
     total_dossiers = db.query(Dossier).count()
     total_licenses = db.query(LicenseKey).count()
     redeemed_licenses = db.query(LicenseKey).filter(LicenseKey.is_redeemed == True).count()
+    total_updates = db.query(ImmigrationUpdate).count()
     settings = db.query(SystemSettings).first()
 
     return {
@@ -316,7 +336,105 @@ def admin_get_stats(admin: User = Depends(get_current_admin), db: Session = Depe
         "total_dossiers": total_dossiers,
         "total_licenses": total_licenses,
         "redeemed_licenses": redeemed_licenses,
+        "total_updates": total_updates,
         "ai_base_url": settings.ai_base_url if settings else "تنظیم نشده",
         "ai_model": settings.ai_model if settings else "تنظیم نشده",
-        "has_api_key": bool(settings.ai_api_key) if settings else False
+        "has_api_key": bool(settings.ai_api_key) if settings else False,
+        "sentinel_status": settings.sentinel_status if settings else "فعال",
+        "last_sentinel_run": settings.last_sentinel_run.strftime("%Y-%m-%d %H:%M UTC") if (settings and settings.last_sentinel_run) else "هنوز اجرا نشده"
     }
+
+
+# --- مسیرهای رادار هوشمند قوانین مهاجرتی (Legal Sentinel Endpoints) ---
+@router.get("/sentinel/updates")
+def get_sentinel_updates(country: str = None, category: str = None, db: Session = Depends(get_db)):
+    """دریافت لیست بخشنامه‌ها و تغییرات معتبر ثبت‌شده توسط رادار قوانین"""
+    seed_default_regulations_if_empty(db)
+    query = db.query(ImmigrationUpdate).filter(ImmigrationUpdate.is_active == True)
+    if country and country.lower() != "all":
+        query = query.filter(ImmigrationUpdate.country.ilike(f"%{country}%"))
+    if category and category.lower() != "all":
+        query = query.filter(ImmigrationUpdate.category.ilike(f"%{category}%"))
+
+    records = query.order_by(ImmigrationUpdate.id.desc()).limit(50).all()
+    return [
+        {
+            "id": r.id,
+            "country": r.country,
+            "country_code": r.country_code,
+            "category": r.category,
+            "title": r.title,
+            "summary": r.summary,
+            "key_changes": r.key_changes,
+            "impact_level": r.impact_level,
+            "source_name": r.source_name,
+            "source_url": r.source_url,
+            "effective_date": r.effective_date,
+            "created_at": r.created_at.strftime("%Y-%m-%d") if r.created_at else ""
+        }
+        for r in records
+    ]
+
+
+@router.post("/admin/sentinel/scan")
+async def admin_trigger_sentinel_scan(
+    admin: User = Depends(get_current_admin),
+    db: Session = Depends(get_db)
+):
+    """اجرای دستی اسکن زنده رادار هوشمند قوانین توسط مدیر سیستم"""
+    settings = db.query(SystemSettings).first()
+    base_url = settings.ai_base_url if settings and settings.ai_base_url else DEFAULT_AI_BASE_URL
+    api_key = settings.ai_api_key if settings and settings.ai_api_key else DEFAULT_AI_API_KEY
+    model = settings.ai_model if settings and settings.ai_model else DEFAULT_AI_MODEL
+
+    ai_service = AIService(base_url=base_url, api_key=api_key, model=model)
+    result = await run_sentinel_scan(ai_service=ai_service, db=db)
+    return result
+
+
+@router.post("/admin/sentinel/update")
+def admin_create_or_edit_update(
+    req: SentinelManualUpdateRequest,
+    update_id: int = None,
+    admin: User = Depends(get_current_admin),
+    db: Session = Depends(get_db)
+):
+    """ثبت یا ویرایش دستی بخشنامه مهاجرتی توسط مدیر سیستم"""
+    if update_id:
+        record = db.query(ImmigrationUpdate).filter(ImmigrationUpdate.id == update_id).first()
+        if not record:
+            raise HTTPException(status_code=404, detail="رکورد مورد نظر یافت نشد.")
+    else:
+        record = ImmigrationUpdate()
+        db.add(record)
+
+    record.country = req.country.strip()
+    record.country_code = req.country_code.strip()
+    record.category = req.category.strip()
+    record.title = req.title.strip()
+    record.summary = req.summary.strip()
+    record.key_changes = req.key_changes.strip()
+    record.impact_level = req.impact_level.strip()
+    record.source_name = req.source_name.strip()
+    record.source_url = req.source_url.strip()
+    record.effective_date = req.effective_date.strip()
+    record.is_active = True
+    db.commit()
+
+    return {"success": True, "id": record.id, "message": "بخشنامه با موفقیت ذخیره شد."}
+
+
+@router.delete("/admin/sentinel/update/{update_id}")
+def admin_delete_update(
+    update_id: int,
+    admin: User = Depends(get_current_admin),
+    db: Session = Depends(get_db)
+):
+    """حذف یا غیرفعال‌سازی بخشنامه توسط مدیر سیستم"""
+    record = db.query(ImmigrationUpdate).filter(ImmigrationUpdate.id == update_id).first()
+    if not record:
+        raise HTTPException(status_code=404, detail="رکورد مورد نظر یافت نشد.")
+    db.delete(record)
+    db.commit()
+    return {"success": True, "message": "بخشنامه با موفقیت حذف شد."}
+

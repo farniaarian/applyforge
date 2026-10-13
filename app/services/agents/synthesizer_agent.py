@@ -102,12 +102,13 @@ async def run_synthesizer_agent(
 - شرایط خاص، معافیت‌ها یا تجارب غیرمعمول: {special_circs if special_circs else 'قید نشده'}
 - خواسته‌ها و اولویت‌های متقاضی: {app_wishes if app_wishes else 'قید نشده'}
 - تحلیل اختصاصی شرایط خاص توسط ایجنت حقوقی: {json.dumps(geolegal_res.get('special_circumstances_analysis', {}), ensure_ascii=False)}
+- آخرین هشدارهای رادار حقوقی (Sentinel Alerts): {json.dumps(geolegal_res.get('sentinel_alerts_applied', []), ensure_ascii=False)}
 
 ساختار سند باید شامل موارد زیر باشد:
 1. ارزیابی جامع شانس پذیرش بر مبنای نمره معادل استاندارد {target_country} و سوابق متقاضی.
 2. تحلیل استراتژی دو مسیره (پلن A فوق‌سریع و پلن B ممتاز).
 3. برگ‌های برنده تثبیت‌شده متقاضی و چرایی متمایز بودن او.
-4. تحلیل نقشه حقوقی ویزا، سفارت، تمکن/تعهد مالی و اسکان در شهر {target_city} ({target_country}).
+4. تحلیل نقشه حقوقی ویزا، سفارت، تمکن/تعهد مالی و اسکان در شهر {target_city} ({target_country}) با استناد به آخرین هشدارهای رادار قوانین.
 5. استراتژی راهبردی اختصاصی برای شرایط خاص، خواسته‌ها، اقامت کشور ثالث یا حضور خانواده در مقصد.
 6. گام‌های طلایی پیش رو تا روز دریافت ویزا.
 فقط متن فرمت‌بندی‌شده Markdown بدون تگ‌های اضافی بنویسید.
@@ -276,6 +277,21 @@ def generate_applicant_html_dashboard(
     visa = geolegal_res.get("visa_and_embassy_pathway", {})
     financial = geolegal_res.get("financial_proof", {})
     winning_cards = profile_res.get("winning_cards", [])
+    sentinel_alerts = geolegal_res.get("sentinel_alerts_applied", [])
+
+    sentinel_html = ""
+    if sentinel_alerts:
+        items = "".join([f"<li class='text-xs text-sky-200'>• {a}</li>" for a in sentinel_alerts])
+        sentinel_html = f"""
+        <div class="bg-gradient-to-r from-sky-950/80 to-slate-900 p-5 rounded-2xl border border-sky-500/30 mb-6">
+            <h4 class="text-sm font-bold text-sky-400 mb-2 flex items-center gap-2">
+                <span>📡</span> آخرین هشدارهای رادار هوشمند قوانین (Legal Sentinel Alerts)
+            </h4>
+            <ul class="space-y-1.5 list-none">
+                {items}
+            </ul>
+        </div>
+        """
 
     cards_html = ""
     for card in winning_cards:
@@ -404,6 +420,7 @@ def generate_applicant_html_dashboard(
 
         <!-- Tab 3: Legal & Visa -->
         <div id="tab-legal" class="hidden space-y-6">
+            {sentinel_html}
             <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
                 <div class="bg-slate-900 p-6 rounded-2xl border border-slate-800">
                     <h3 class="text-lg font-bold text-white mb-3">📜 مقررات شهریه و مبانی قانونی</h3>

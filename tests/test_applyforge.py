@@ -31,11 +31,10 @@ def override_get_db():
     finally:
         db.close()
 
-app.dependency_overrides[get_db] = override_get_db
-
 @pytest.fixture(autouse=True)
 def setup_test_db():
     Base.metadata.create_all(bind=test_engine)
+    app.dependency_overrides[get_db] = override_get_db
     # ایجاد ادمین تستی
     db = TestingSessionLocal()
     admin = User(
@@ -55,6 +54,7 @@ def setup_test_db():
     db.close()
     yield
     Base.metadata.drop_all(bind=test_engine)
+    app.dependency_overrides.pop(get_db, None)
 
 from app.services.grading_service import calculate_destination_gpa
 

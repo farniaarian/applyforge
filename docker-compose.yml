@@ -6,7 +6,7 @@ services:
     container_name: applyforge_app
     restart: unless-stopped
     ports:
-      - "${APPLYFORGE_PORT:-8002}:8000"
+      - "127.0.0.1:${APPLYFORGE_PORT:-8002}:8000"
     volumes:
       - ./storage:/app/storage
       - ./app:/app/app

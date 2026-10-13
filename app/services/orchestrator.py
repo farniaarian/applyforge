@@ -62,10 +62,12 @@ async def process_dossier_pipeline(dossier_id: int, db_factory):
         if github_user:
             github_res = await inspect_github_profile(github_user)
 
-        # گام ۲: اجرای ایجنت قوانین حقوقی، شهریه و ویزا (GeoLegal Agent)
-        dossier.step_progress = f"مرحله ۲ از ۵: تحلیل قوانین حقوقی، شهریه و ویزای شهر {raw_data.get('target_city', '')} توسط GeoLegal Agent..."
+        # گام ۲: واکشی رادار هوشمند قوانین و اجرای GeoLegal Agent
+        dossier.step_progress = f"مرحله ۲ از ۵: تطبیق با رادار هوشمند قوانین (Sentinel) و تحلیل حقوقی/ویزا توسط GeoLegal Agent..."
         db.commit()
-        geolegal_res = await run_geolegal_agent(ai_service=ai_service, data=raw_data)
+        from app.services.agents.sentinel_agent import get_active_legal_intelligence
+        sentinel_intel = get_active_legal_intelligence(country=target_country, db=db)
+        geolegal_res = await run_geolegal_agent(ai_service=ai_service, data=raw_data, sentinel_intelligence=sentinel_intel)
 
         # گام ۳: اجرای ایجنت تطبیق دانشگاهی (Academic Matchmaking Agent)
         dossier.step_progress = f"مرحله ۳ از ۵: تحلیل و تطبیق دانشگاه‌های برتر {raw_data.get('target_city', '')} (پلن A و B) توسط Academic Agent..."
@@ -98,6 +100,7 @@ async def process_dossier_pipeline(dossier_id: int, db_factory):
             "geolegal": geolegal_res,
             "academic": academic_res,
             "profile": profile_res,
+            "sentinel_intelligence": sentinel_intel,
             "files": generated_files
         }
 

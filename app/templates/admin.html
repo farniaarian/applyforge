@@ -18,8 +18,8 @@
         </div>
     </div>
 
-    <!-- Stats 4 Grid -->
-    <div class="grid grid-cols-2 md:grid-cols-4 gap-6">
+    <!-- Stats 5 Grid -->
+    <div class="grid grid-cols-2 md:grid-cols-5 gap-6">
         <div class="bg-slate-900 p-6 rounded-2xl border border-slate-800 text-center">
             <span class="text-xs text-slate-400 block mb-1">کل کاربران ثبت‌نامی</span>
             <span class="text-2xl font-black text-sky-400">{{ users|length }}</span>
@@ -41,6 +41,11 @@
                 {{ licenses|selectattr("is_redeemed", "equalto", True)|list|length }}
             </span>
             <span class="text-[10px] text-slate-500 block">فعال شده توسط مشتری</span>
+        </div>
+        <div class="bg-slate-900 p-6 rounded-2xl border border-slate-800 text-center col-span-2 md:col-span-1">
+            <span class="text-xs text-slate-400 block mb-1">بخشنامه‌های رادار قوانین</span>
+            <span class="text-2xl font-black text-rose-400">{{ sentinel_updates|length }}</span>
+            <span class="text-[10px] text-slate-500 block">رصد فعال Sentinel</span>
         </div>
     </div>
 
@@ -176,6 +181,98 @@
             </table>
         </div>
     </div>
+
+    <!-- Legal Sentinel Intelligence Panel -->
+    <div class="bg-slate-900 rounded-2xl border border-slate-800 overflow-hidden shadow-xl p-6 space-y-6">
+        <div class="flex flex-wrap items-center justify-between gap-4 border-b border-slate-800 pb-5">
+            <div>
+                <div class="flex items-center gap-2 mb-1">
+                    <span class="inline-flex items-center gap-1.5 text-xs font-bold text-emerald-400 bg-emerald-500/10 px-3 py-1 rounded-full border border-emerald-500/20">
+                        <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
+                        اسکن خودکار: هر روز ۰۹:۰۰ صبح
+                    </span>
+                    <span class="text-xs text-sky-400 font-bold bg-sky-500/10 px-3 py-1 rounded-full border border-sky-500/20">Legal Sentinel Agent</span>
+                </div>
+                <h3 class="text-lg font-bold text-white flex items-center gap-2">
+                    <span>📡</span> مدیریت رادار هوشمند قوانین و نوسانات تمکن مالی
+                </h3>
+                <p class="text-xs text-slate-400">
+                    رصد لحظه‌ای منابع رسمی (DAAD, Auswärtiges Amt, Campus France, IRCC, UKVI) و تزریق به ایجنت‌های GeoLegal و Synthesizer
+                </p>
+            </div>
+
+            <div class="flex items-center gap-3">
+                <button onclick="handleTriggerSentinelScan()" id="sentinelScanBtn"
+                        class="bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white font-bold px-5 py-3 rounded-xl text-xs transition flex items-center gap-2 shadow-lg shadow-emerald-500/20">
+                    <span>🔄</span> اجرای دستی اسکن رادار قوانین
+                </button>
+            </div>
+        </div>
+
+        <!-- Sentinel Status Indicators -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <div class="bg-slate-950/70 p-4 rounded-xl border border-slate-800">
+                <span class="text-xs text-slate-400 block mb-1">آخرین زمان اسکن هوشمند:</span>
+                <span class="text-sm font-bold text-sky-400 font-mono" id="sentinelLastRun">
+                    {{ settings.last_sentinel_run.strftime('%Y-%m-%d %H:%M UTC') if settings and settings.last_sentinel_run else 'هنوز اجرا نشده' }}
+                </span>
+            </div>
+            <div class="bg-slate-950/70 p-4 rounded-xl border border-slate-800">
+                <span class="text-xs text-slate-400 block mb-1">وضعیت سرویس رادار:</span>
+                <span class="text-sm font-bold text-emerald-400" id="sentinelStatusText">
+                    {{ settings.sentinel_status if settings else 'فعال' }}
+                </span>
+            </div>
+            <div class="bg-slate-950/70 p-4 rounded-xl border border-slate-800">
+                <span class="text-xs text-slate-400 block mb-1">تعداد بخشنامه‌های تحت پوشش:</span>
+                <span class="text-sm font-bold text-amber-400">{{ sentinel_updates|length }} قانون و تمکن ثبت‌شده</span>
+            </div>
+        </div>
+
+        <div id="sentinelScanAlert" class="hidden text-xs p-3 rounded-xl"></div>
+
+        <!-- Sentinel Table -->
+        <div class="overflow-x-auto border border-slate-800 rounded-xl">
+            <table class="w-full text-right text-xs">
+                <thead class="bg-slate-950/80 text-slate-400 border-b border-slate-800">
+                    <tr>
+                        <th class="p-3.5">کشور</th>
+                        <th class="p-3.5">دسته‌بندی</th>
+                        <th class="p-3.5">عنوان بخشنامه</th>
+                        <th class="p-3.5">اهمیت</th>
+                        <th class="p-3.5">منبع رسمی</th>
+                        <th class="p-3.5">تاریخ اعمال</th>
+                        <th class="p-3.5 text-center">عملیات</th>
+                    </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-800/60" id="sentinelTableBody">
+                    {% for u in sentinel_updates %}
+                    <tr class="hover:bg-slate-800/30 transition" id="sentinel-row-{{ u.id }}">
+                        <td class="p-3.5 font-bold text-white">{{ u.country }}</td>
+                        <td class="p-3.5 text-sky-300 font-mono">{{ u.category }}</td>
+                        <td class="p-3.5 font-semibold text-slate-200 max-w-xs truncate" title="{{ u.summary }}">{{ u.title }}</td>
+                        <td class="p-3.5">
+                            {% if "بحرانی" in u.impact_level %}
+                                <span class="bg-rose-500/10 text-rose-400 border border-rose-500/20 px-2 py-0.5 rounded-full font-bold">بحرانی</span>
+                            {% elif "مهم" in u.impact_level %}
+                                <span class="bg-amber-500/10 text-amber-400 border border-amber-500/20 px-2 py-0.5 rounded-full font-bold">مهم</span>
+                            {% else %}
+                                <span class="bg-slate-700 text-slate-300 px-2 py-0.5 rounded-full">عادی</span>
+                            {% endif %}
+                        </td>
+                        <td class="p-3.5 text-slate-400 truncate max-w-[150px]">{{ u.source_name }}</td>
+                        <td class="p-3.5 text-slate-400 font-mono">{{ u.effective_date or '-' }}</td>
+                        <td class="p-3.5 text-center">
+                            <button onclick="handleDeleteSentinelUpdate({{ u.id }})" class="text-rose-400 hover:text-rose-300 p-1" title="حذف">
+                                🗑️
+                            </button>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
 </div>
 {% endblock %}
 
@@ -253,6 +350,51 @@
         const text = document.getElementById('generatedKeysText').value;
         navigator.clipboard.writeText(text);
         alert('کدهای لایسنس کپی شدند!');
+    }
+
+    async function handleTriggerSentinelScan() {
+        const btn = document.getElementById('sentinelScanBtn');
+        const alertBox = document.getElementById('sentinelScanAlert');
+        btn.disabled = true;
+        btn.innerText = '⏳ در حال اجرای اسکن زنده توسط Sentinel Agent...';
+        alertBox.classList.add('hidden');
+
+        try {
+            const res = await fetch('/api/admin/sentinel/scan', { method: 'POST' });
+            const data = await res.json();
+            if (res.ok && data.success) {
+                alertBox.className = 'text-xs p-3 rounded-xl text-emerald-400 bg-emerald-500/10 border border-emerald-500/20';
+                alertBox.innerText = `✅ اسکن با موفقیت به پایان رسید. (${data.new_updates_count} آپدیت جدید اضافه شد) - ${data.summary}`;
+                alertBox.classList.remove('hidden');
+                setTimeout(() => window.location.reload(), 1500);
+            } else {
+                alertBox.className = 'text-xs p-3 rounded-xl text-amber-400 bg-amber-500/10 border border-amber-500/20';
+                alertBox.innerText = data.error || data.message || 'اسکن با هشدار انجام شد.';
+                alertBox.classList.remove('hidden');
+            }
+        } catch (e) {
+            alertBox.className = 'text-xs p-3 rounded-xl text-rose-400 bg-rose-500/10 border border-rose-500/20';
+            alertBox.innerText = 'خطا در برقراری ارتباط با سرور.';
+            alertBox.classList.remove('hidden');
+        } finally {
+            btn.disabled = false;
+            btn.innerHTML = '<span>🔄</span> اجرای دستی اسکن رادار قوانین';
+        }
+    }
+
+    async function handleDeleteSentinelUpdate(id) {
+        if (!confirm('آیا از حذف این بخشنامه اطمینان دارید؟')) return;
+        try {
+            const res = await fetch(`/api/admin/sentinel/update/${id}`, { method: 'DELETE' });
+            if (res.ok) {
+                const row = document.getElementById(`sentinel-row-${id}`);
+                if (row) row.remove();
+            } else {
+                alert('خطا در حذف رکورد.');
+            }
+        } catch (e) {
+            alert('خطای اتصال به سرور.');
+        }
     }
 </script>
 {% endblock %}

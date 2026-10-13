@@ -9,7 +9,8 @@ from fastapi.templating import Jinja2Templates
 from sqlalchemy.orm import Session
 
 from app.database import get_db
-from app.models import User, Dossier, LicenseKey, SystemSettings
+from app.models import User, Dossier, LicenseKey, SystemSettings, ImmigrationUpdate
+from app.services.agents.sentinel_agent import seed_default_regulations_if_empty
 from app.auth import get_optional_user, get_current_user, get_current_admin
 
 BASE_DIR = Path(__file__).resolve().parent.parent
@@ -39,10 +40,13 @@ def register_page(request: Request, user: User = Depends(get_optional_user)):
 def user_dashboard(request: Request, user: User = Depends(get_optional_user), db: Session = Depends(get_db)):
     if not user:
         return RedirectResponse("/login?next=/dashboard", status_code=302)
+    seed_default_regulations_if_empty(db)
     dossiers = db.query(Dossier).filter(Dossier.user_id == user.id).order_by(Dossier.id.desc()).all()
+    sentinel_updates = db.query(ImmigrationUpdate).filter(ImmigrationUpdate.is_active == True).order_by(ImmigrationUpdate.id.desc()).limit(20).all()
     return templates.TemplateResponse(request=request, name="dashboard.html", context={
         "user": user,
-        "dossiers": dossiers
+        "dossiers": dossiers,
+        "sentinel_updates": sentinel_updates
     })
 
 @router.get("/wizard", response_class=HTMLResponse)
@@ -106,6 +110,8 @@ def admin_panel(request: Request, user: User = Depends(get_optional_user), db: S
     users = db.query(User).order_by(User.id.desc()).limit(50).all()
     dossiers = db.query(Dossier).order_by(Dossier.id.desc()).limit(50).all()
     settings = db.query(SystemSettings).first()
+    seed_default_regulations_if_empty(db)
+    sentinel_updates = db.query(ImmigrationUpdate).order_by(ImmigrationUpdate.id.desc()).limit(50).all()
 
     return templates.TemplateResponse(request=request, name="admin.html", context={
         "user": user,
@@ -113,6 +119,7 @@ def admin_panel(request: Request, user: User = Depends(get_optional_user), db: S
         "licenses": licenses,
         "users": users,
         "dossiers": dossiers,
-        "settings": settings
+        "settings": settings,
+        "sentinel_updates": sentinel_updates
     })
 

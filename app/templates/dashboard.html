@@ -95,6 +95,110 @@
             </div>
         {% endif %}
     </div>
+
+    <!-- Live Regulatory & Financial Radar (Legal Sentinel) -->
+    <div class="mt-10 bg-slate-900/90 rounded-3xl border border-slate-800 overflow-hidden shadow-2xl">
+        <div class="p-8 border-b border-slate-800 flex flex-wrap items-center justify-between gap-4 bg-gradient-to-r from-slate-900 via-sky-950/30 to-slate-900">
+            <div>
+                <div class="flex items-center gap-2 mb-2">
+                    <span class="inline-flex items-center gap-1.5 text-[11px] font-bold text-emerald-400 bg-emerald-500/10 px-3 py-1 rounded-full border border-emerald-500/20">
+                        <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
+                        رادار فعال | اسکن روزانه ۹:۰۰ صبح
+                    </span>
+                    <span class="text-xs text-sky-400 font-bold bg-sky-500/10 px-3 py-1 rounded-full border border-sky-500/20">Legal Sentinel Agent</span>
+                </div>
+                <h3 class="text-xl md:text-2xl font-black text-white flex items-center gap-2">
+                    <span>📡</span> رادار زنده قوانین و نوسانات تمکن مالی
+                </h3>
+                <p class="text-xs text-slate-400 mt-1">
+                    رصد آخرین بخشنامه‌های رسمی، نوسانات تمکن حساب‌های مسدود (Sperrkonto)، قوانین شهریه و ساعات کار دانشجویی از مراجع معتبر بین‌المللی
+                </p>
+            </div>
+
+            <!-- Country Filter Pills -->
+            <div class="flex flex-wrap items-center gap-2" id="radarFilters">
+                <button onclick="filterRadar('all', this)" class="radar-filter-btn active bg-sky-500 text-slate-950 font-bold text-xs px-3.5 py-1.5 rounded-xl transition">
+                    همه مقاصد
+                </button>
+                <button onclick="filterRadar('Germany', this)" class="radar-filter-btn bg-slate-800 hover:bg-slate-700 text-slate-300 font-semibold text-xs px-3.5 py-1.5 rounded-xl border border-slate-700 transition">
+                    🇩🇪 آلمان
+                </button>
+                <button onclick="filterRadar('Canada', this)" class="radar-filter-btn bg-slate-800 hover:bg-slate-700 text-slate-300 font-semibold text-xs px-3.5 py-1.5 rounded-xl border border-slate-700 transition">
+                    🇨🇦 کانادا
+                </button>
+                <button onclick="filterRadar('France', this)" class="radar-filter-btn bg-slate-800 hover:bg-slate-700 text-slate-300 font-semibold text-xs px-3.5 py-1.5 rounded-xl border border-slate-700 transition">
+                    🇫🇷 فرانسه
+                </button>
+                <button onclick="filterRadar('Italy', this)" class="radar-filter-btn bg-slate-800 hover:bg-slate-700 text-slate-300 font-semibold text-xs px-3.5 py-1.5 rounded-xl border border-slate-700 transition">
+                    🇮🇹 ایتالیا
+                </button>
+                <button onclick="filterRadar('United Kingdom', this)" class="radar-filter-btn bg-slate-800 hover:bg-slate-700 text-slate-300 font-semibold text-xs px-3.5 py-1.5 rounded-xl border border-slate-700 transition">
+                    🇬🇧 بریتانیا
+                </button>
+            </div>
+        </div>
+
+        <!-- Radar Cards Grid -->
+        <div class="p-6 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" id="radarCardsGrid">
+            {% for item in sentinel_updates %}
+            <div class="radar-card bg-slate-950/70 p-6 rounded-2xl border border-slate-800/90 hover:border-sky-500/40 transition flex flex-col justify-between"
+                 data-country="{{ item.country }}">
+                <div>
+                    <div class="flex items-center justify-between gap-2 mb-3">
+                        <span class="text-xs font-bold px-2.5 py-1 rounded-lg bg-sky-500/10 text-sky-400 border border-sky-500/20">
+                            {% if item.country == "Germany" %}🇩🇪 آلمان
+                            {% elif item.country == "Canada" %}🇨🇦 کانادا
+                            {% elif item.country == "France" %}🇫🇷 فرانسه
+                            {% elif item.country == "Italy" %}🇮🇹 ایتالیا
+                            {% elif item.country == "United Kingdom" %}🇬🇧 بریتانیا
+                            {% else %}{{ item.country }}{% endif %}
+                        </span>
+                        
+                        {% if "بحرانی" in item.impact_level %}
+                            <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-rose-500/10 text-rose-400 border border-rose-500/30">
+                                ⚠️ {{ item.impact_level }}
+                            </span>
+                        {% elif "مهم" in item.impact_level %}
+                            <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-amber-500/10 text-amber-400 border border-amber-500/30">
+                                ⚡ {{ item.impact_level }}
+                            </span>
+                        {% else %}
+                            <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-slate-800 text-slate-300 border border-slate-700">
+                                ℹ️ {{ item.impact_level }}
+                            </span>
+                        {% endif %}
+                    </div>
+
+                    <div class="mb-2">
+                        <span class="text-[11px] text-slate-400 bg-slate-900 px-2 py-0.5 rounded font-mono">{{ item.category }}</span>
+                    </div>
+
+                    <h4 class="text-base font-bold text-white mb-2 leading-snug">
+                        {{ item.title }}
+                    </h4>
+
+                    <p class="text-xs text-slate-300 leading-relaxed mb-4">
+                        {{ item.summary }}
+                    </p>
+
+                    {% if item.key_changes %}
+                    <div class="bg-slate-900/90 p-3.5 rounded-xl border border-slate-800 mb-4 text-xs text-slate-200 whitespace-pre-line leading-relaxed">
+                        <span class="text-[10px] text-sky-400 font-bold block mb-1">📌 تغییرات کلیدی و مبالغ جدید:</span>
+                        {{ item.key_changes }}
+                    </div>
+                    {% endif %}
+                </div>
+
+                <div class="pt-3 border-t border-slate-800/80 flex items-center justify-between text-[11px] text-slate-400">
+                    <span class="truncate max-w-[180px]" title="{{ item.source_name }}">🏛️ {{ item.source_name }}</span>
+                    {% if item.effective_date %}
+                        <span class="text-slate-400 font-mono">📅 {{ item.effective_date }}</span>
+                    {% endif %}
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
 </div>
 
 <!-- Modal: Redeem License -->
@@ -169,8 +273,24 @@
             resBox.innerText = 'خطای اتصال به سرور رخ داد.';
             resBox.classList.remove('hidden');
             btn.disabled = false;
-            btn.innerText = 'ثبت و اعمال اعتبار';
         }
+    }
+
+    function filterRadar(country, btn) {
+        document.querySelectorAll('.radar-filter-btn').forEach(b => {
+            b.className = 'radar-filter-btn bg-slate-800 hover:bg-slate-700 text-slate-300 font-semibold text-xs px-3.5 py-1.5 rounded-xl border border-slate-700 transition';
+        });
+        btn.className = 'radar-filter-btn active bg-sky-500 text-slate-950 font-bold text-xs px-3.5 py-1.5 rounded-xl transition';
+
+        const cards = document.querySelectorAll('.radar-card');
+        cards.forEach(c => {
+            const cardCountry = c.getAttribute('data-country') || '';
+            if (country === 'all' || cardCountry.toLowerCase().includes(country.toLowerCase())) {
+                c.classList.remove('hidden');
+            } else {
+                c.classList.add('hidden');
+            }
+        });
     }
 </script>
 {% endblock %}
