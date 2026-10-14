@@ -4,43 +4,82 @@
 
 {% block content %}
 <div class="max-w-md mx-auto my-16 px-6">
-    <div class="bg-slate-900 p-8 rounded-2xl border border-slate-800 shadow-2xl">
-        <h2 class="text-2xl font-black text-white text-center mb-2">ورود به پنل کاربری</h2>
-        <p class="text-xs text-slate-400 text-center mb-6">جهت مدیریت پرونده‌ها و مشاهده خروجی‌ها وارد شوید</p>
+    <div class="bg-slate-900/90 p-8 rounded-3xl border border-slate-800 shadow-2xl backdrop-blur-xl space-y-6">
+        <div class="text-center space-y-2">
+            <div class="w-12 h-12 rounded-2xl bg-gradient-to-tr from-sky-500 via-indigo-600 to-sky-400 p-0.5 shadow-lg shadow-sky-500/20 mx-auto flex items-center justify-center">
+                <div class="w-full h-full bg-slate-950/40 rounded-[14px] flex items-center justify-center">
+                    <svg class="w-6 h-6 text-sky-200" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
+                    </svg>
+                </div>
+            </div>
+            <h2 class="text-2xl font-black text-white">ورود به حساب کاربری</h2>
+            <p class="text-xs text-slate-400">جهت مدیریت پرونده‌ها و دسترسی به اسناد هوشمند وارد شوید</p>
+        </div>
 
-        <div id="adminNoticeBox" class="hidden text-xs text-amber-300 bg-amber-500/10 border border-amber-500/20 p-3 rounded-xl mb-4 text-center font-medium"></div>
+        <div id="adminNoticeBox" class="hidden text-xs text-amber-300 bg-amber-500/10 border border-amber-500/20 p-3.5 rounded-2xl text-center font-medium"></div>
 
         <form id="loginForm" class="space-y-4" onsubmit="handleLogin(event)">
             <div>
                 <label class="block text-xs font-bold text-slate-300 mb-1.5">ایمیل یا نام کاربری:</label>
-                <input type="text" id="email" required placeholder="name@domain.com" dir="ltr"
-                       class="w-full bg-slate-950 border border-slate-800 rounded-xl px-4 py-2.5 text-sm text-slate-200 focus:outline-none focus:border-sky-500 transition">
+                <div class="relative">
+                    <input type="text" id="email" required placeholder="name@domain.com" dir="ltr"
+                           class="w-full bg-slate-950 border border-slate-800 rounded-xl pl-4 pr-10 py-2.5 text-xs text-slate-200 focus:outline-none focus:border-sky-500 transition font-mono">
+                    <div class="absolute inset-y-0 right-0 pr-3 flex items-center pointer-events-none text-slate-500">
+                        <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 12a4 4 0 10-8 0 4 4 0 008 0zm0 0v1.5a2.5 2.5 0 005 0V12a9 9 0 10-9 9m4.5-1.206a8.959 8.959 0 01-4.5 1.207"/></svg>
+                    </div>
+                </div>
             </div>
 
             <div>
                 <label class="block text-xs font-bold text-slate-300 mb-1.5">کلمه عبور:</label>
-                <input type="password" id="password" required placeholder="••••••••" dir="ltr"
-                       class="w-full bg-slate-950 border border-slate-800 rounded-xl px-4 py-2.5 text-sm text-slate-200 focus:outline-none focus:border-sky-500 transition">
+                <div class="relative">
+                    <input type="password" id="password" required placeholder="••••••••" dir="ltr"
+                           class="w-full bg-slate-950 border border-slate-800 rounded-xl pl-10 pr-10 py-2.5 text-xs text-slate-200 focus:outline-none focus:border-sky-500 transition font-mono">
+                    <div class="absolute inset-y-0 right-0 pr-3 flex items-center pointer-events-none text-slate-500">
+                        <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
+                    </div>
+                    <button type="button" onclick="togglePasswordVisibility('password', this)" class="absolute inset-y-0 left-0 pl-3 flex items-center text-slate-500 hover:text-slate-300" aria-label="نمایش کلمه عبور">
+                        <svg class="w-4 h-4 eye-icon" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/></svg>
+                    </button>
+                </div>
             </div>
 
-            <div id="errorBox" class="hidden text-xs text-rose-400 bg-rose-500/10 border border-rose-500/20 p-3 rounded-xl"></div>
+            <div id="errorBox" class="hidden text-xs text-rose-400 bg-rose-500/10 border border-rose-500/20 p-3 rounded-xl flex items-center gap-2">
+                <svg class="w-4 h-4 text-rose-400 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                <span id="errorText"></span>
+            </div>
 
             <button type="submit" id="submitBtn"
-                    class="w-full bg-sky-500 hover:bg-sky-400 text-slate-950 font-bold py-3 rounded-xl text-sm transition shadow-lg shadow-sky-500/20 mt-2">
+                    class="w-full bg-sky-500 hover:bg-sky-400 text-slate-950 font-bold py-3 rounded-xl text-xs transition-all shadow-lg shadow-sky-500/20 mt-2 hover:scale-[1.01]">
                 ورود به حساب
             </button>
         </form>
 
-        <p class="text-xs text-center text-slate-400 mt-6">
-            حساب کاربری ندارید؟
-            <a href="/register" class="text-sky-400 hover:underline font-bold">ثبت‌نام و استفاده از ۵۰٪ تخفیف اولین پرونده</a>
-        </p>
+        <div class="pt-4 border-t border-slate-800/80 text-center">
+            <p class="text-xs text-slate-400">
+                حساب کاربری ندارید؟
+                <a href="/register" class="text-sky-400 hover:underline font-bold">ثبت‌نام با ۵۰٪ تخفیف اولین پرونده</a>
+            </p>
+        </div>
     </div>
 </div>
 {% endblock %}
 
 {% block scripts %}
 <script>
+    function togglePasswordVisibility(fieldId, btn) {
+        const input = document.getElementById(fieldId);
+        if (!input) return;
+        if (input.type === 'password') {
+            input.type = 'text';
+            btn.classList.add('text-sky-400');
+        } else {
+            input.type = 'password';
+            btn.classList.remove('text-sky-400');
+        }
+    }
+
     document.addEventListener('DOMContentLoaded', () => {
         const params = new URLSearchParams(window.location.search);
         const noticeBox = document.getElementById('adminNoticeBox');
@@ -58,11 +97,12 @@
         const email = document.getElementById('email').value.trim();
         const password = document.getElementById('password').value;
         const errBox = document.getElementById('errorBox');
+        const errText = document.getElementById('errorText');
         const btn = document.getElementById('submitBtn');
 
         errBox.classList.add('hidden');
         btn.disabled = true;
-        btn.innerText = 'در حال بررسی...';
+        btn.innerText = 'در حال بررسی اطلاعات...';
 
         try {
             const res = await fetch('/api/auth/login', {
@@ -72,23 +112,26 @@
             });
             const data = await res.json();
             if (res.ok) {
+                showToast('ورود با موفقیت انجام شد.', 'success');
                 const params = new URLSearchParams(window.location.search);
                 const nextUrl = params.get('next');
-                if (nextUrl) {
-                    window.location.href = nextUrl;
-                } else if (data.user && data.user.role === 'admin') {
-                    window.location.href = '/admin';
-                } else {
-                    window.location.href = '/dashboard';
-                }
+                setTimeout(() => {
+                    if (nextUrl) {
+                        window.location.href = nextUrl;
+                    } else if (data.user && data.user.role === 'admin') {
+                        window.location.href = '/admin';
+                    } else {
+                        window.location.href = '/dashboard';
+                    }
+                }, 600);
             } else {
-                errBox.innerText = data.detail || 'ایمیل یا کلمه عبور نادرست است.';
+                errText.innerText = data.detail || 'ایمیل یا کلمه عبور نادرست است.';
                 errBox.classList.remove('hidden');
                 btn.disabled = false;
                 btn.innerText = 'ورود به حساب';
             }
         } catch (err) {
-            errBox.innerText = 'خطای ارتباط با سرور رخ داد.';
+            errText.innerText = 'خطای ارتباط با سرور رخ داد.';
             errBox.classList.remove('hidden');
             btn.disabled = false;
             btn.innerText = 'ورود به حساب';

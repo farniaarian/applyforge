@@ -3,61 +3,71 @@
 {% block title %}پنل مدیریت سیستم و لایسنس‌ها | ApplyForge Admin{% endblock %}
 
 {% block content %}
-<div class="max-w-7xl mx-auto px-6 py-10 space-y-10">
+<div class="max-w-7xl mx-auto px-5 lg:px-8 py-10 space-y-10">
     <!-- Header banner -->
-    <div class="bg-gradient-to-r from-amber-500/10 to-slate-900 p-8 rounded-3xl border border-amber-500/30 flex flex-wrap items-center justify-between gap-6 shadow-2xl">
-        <div>
-            <span class="text-xs font-bold text-amber-400 bg-amber-500/10 px-3 py-1 rounded-full border border-amber-500/20">مدیریت کل سیستم</span>
-            <h1 class="text-2xl md:text-3xl font-black text-white mt-1">پنل مدیریت ApplyForge SaaS</h1>
-            <p class="text-xs text-slate-400 mt-1">پیکربندی هوش مصنوعی، تنظیمات درگاه‌های 9router و opencode و تولید کدهای لایسنس فروش</p>
+    <div class="bg-gradient-to-r from-amber-500/10 via-slate-900 to-slate-900 p-6 md:p-8 rounded-3xl border border-amber-500/25 flex flex-wrap items-center justify-between gap-6 shadow-2xl backdrop-blur-xl">
+        <div class="space-y-1.5">
+            <span class="inline-flex items-center gap-1.5 text-xs font-bold text-amber-400 bg-amber-500/10 px-3 py-1 rounded-full border border-amber-500/20">
+                <span class="w-1.5 h-1.5 rounded-full bg-amber-400"></span>
+                مدیریت کل سیستم
+            </span>
+            <h1 class="text-2xl md:text-3xl font-black text-white">پنل مدیریت ApplyForge SaaS</h1>
+            <p class="text-xs text-slate-400">پیکربندی هوش مصنوعی، تنظیمات درگاه‌های 9router و opencode و صدور کدهای لایسنس فروش</p>
         </div>
         <div class="flex items-center gap-3">
-            <a href="/dashboard" class="bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-bold px-4 py-2.5 rounded-xl border border-slate-700 transition">
+            <a href="/dashboard" class="bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-bold px-4 py-2.5 rounded-xl border border-slate-700 transition flex items-center gap-1.5 shadow-sm">
+                <svg class="w-4 h-4 text-sky-400" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 7v10a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2h-6l-2-2H5a2 2 0 00-2 2z"/></svg>
                 بازگشت به پرتال کاربری
             </a>
         </div>
     </div>
 
     <!-- Stats 5 Grid -->
-    <div class="grid grid-cols-2 md:grid-cols-5 gap-6">
-        <div class="bg-slate-900 p-6 rounded-2xl border border-slate-800 text-center">
-            <span class="text-xs text-slate-400 block mb-1">کل کاربران ثبت‌نامی</span>
-            <span class="text-2xl font-black text-sky-400">{{ users|length }}</span>
-            <span class="text-[10px] text-slate-500 block">کاربر فعال</span>
+    <div class="grid grid-cols-2 md:grid-cols-5 gap-4">
+        <div class="bg-slate-900/80 p-5 rounded-2xl border border-slate-800 text-center space-y-1 shadow-sm">
+            <span class="text-[11px] text-slate-400 block">کل کاربران ثبت‌نامی</span>
+            <span class="text-2xl font-black text-sky-400 font-mono">{{ users|length }}</span>
+            <span class="text-[10px] text-slate-500 block">کاربر ثبت‌شده</span>
         </div>
-        <div class="bg-slate-900 p-6 rounded-2xl border border-slate-800 text-center">
-            <span class="text-xs text-slate-400 block mb-1">کل پرونده‌های ثبت‌شده</span>
-            <span class="text-2xl font-black text-indigo-400">{{ dossiers|length }}</span>
-            <span class="text-[10px] text-slate-500 block">پرونده</span>
+        <div class="bg-slate-900/80 p-5 rounded-2xl border border-slate-800 text-center space-y-1 shadow-sm">
+            <span class="text-[11px] text-slate-400 block">کل پرونده‌های ثبت‌شده</span>
+            <span class="text-2xl font-black text-indigo-400 font-mono">{{ dossiers|length }}</span>
+            <span class="text-[10px] text-slate-500 block">پرونده پذیرش</span>
         </div>
-        <div class="bg-slate-900 p-6 rounded-2xl border border-slate-800 text-center">
-            <span class="text-xs text-slate-400 block mb-1">کدهای لایسنس تولیدی</span>
-            <span class="text-2xl font-black text-amber-400">{{ licenses|length }}</span>
+        <div class="bg-slate-900/80 p-5 rounded-2xl border border-slate-800 text-center space-y-1 shadow-sm">
+            <span class="text-[11px] text-slate-400 block">کدهای لایسنس تولیدی</span>
+            <span class="text-2xl font-black text-amber-400 font-mono">{{ licenses|length }}</span>
             <span class="text-[10px] text-slate-500 block">کد صادر شده</span>
         </div>
-        <div class="bg-slate-900 p-6 rounded-2xl border border-slate-800 text-center">
-            <span class="text-xs text-slate-400 block mb-1">لایسنس‌های مصرف‌شده</span>
-            <span class="text-2xl font-black text-emerald-400">
+        <div class="bg-slate-900/80 p-5 rounded-2xl border border-slate-800 text-center space-y-1 shadow-sm">
+            <span class="text-[11px] text-slate-400 block">لایسنس‌های مصرف‌شده</span>
+            <span class="text-2xl font-black text-emerald-400 font-mono">
                 {{ licenses|selectattr("is_redeemed", "equalto", True)|list|length }}
             </span>
             <span class="text-[10px] text-slate-500 block">فعال شده توسط مشتری</span>
         </div>
-        <div class="bg-slate-900 p-6 rounded-2xl border border-slate-800 text-center col-span-2 md:col-span-1">
-            <span class="text-xs text-slate-400 block mb-1">بخشنامه‌های رادار قوانین</span>
-            <span class="text-2xl font-black text-rose-400">{{ sentinel_updates|length }}</span>
+        <div class="bg-slate-900/80 p-5 rounded-2xl border border-slate-800 text-center col-span-2 md:col-span-1 space-y-1 shadow-sm">
+            <span class="text-[11px] text-slate-400 block">بخشنامه‌های رادار قوانین</span>
+            <span class="text-2xl font-black text-rose-400 font-mono">{{ sentinel_updates|length }}</span>
             <span class="text-[10px] text-slate-500 block">رصد فعال Sentinel</span>
         </div>
     </div>
 
+    <!-- AI Settings & License Generator 2 Columns Grid -->
     <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
         <!-- 1. AI Settings Form -->
-        <div class="bg-slate-900 p-6 rounded-2xl border border-slate-800 space-y-4">
-            <h3 class="text-base font-bold text-white flex items-center gap-2">
-                <span>🤖</span> تنظیمات درگاه هوش مصنوعی (9router / opencode)
-            </h3>
-            <p class="text-xs text-slate-400">
-                این تنظیمات به صورت پیش‌فرض برای کلیه تحلیل‌های سیستم اعمال می‌شود.
-            </p>
+        <div class="bg-slate-900/80 p-6 md:p-8 rounded-3xl border border-slate-800 space-y-4 shadow-xl">
+            <div class="flex items-center gap-2.5 border-b border-slate-800 pb-3">
+                <div class="w-8 h-8 rounded-xl bg-sky-500/10 text-sky-400 flex items-center justify-center">
+                    <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+                    </svg>
+                </div>
+                <div>
+                    <h3 class="text-base font-bold text-white">تنظیمات درگاه هوش مصنوعی (9router / opencode)</h3>
+                    <p class="text-[11px] text-slate-400">این تنظیمات به عنوان پیکربندی پیش‌فرض سرور برای کلیه پردازش‌ها اعمال می‌شود.</p>
+                </div>
+            </div>
 
             <form onsubmit="handleSaveSettings(event)" class="space-y-4">
                 <div>
@@ -65,7 +75,7 @@
                     <input type="text" id="ai_base_url" required dir="ltr"
                            value="{{ settings.ai_base_url if settings else 'https://api.9router.com/v1' }}"
                            placeholder="https://api.9router.com/v1 or https://opencode.ai/api"
-                           class="w-full bg-slate-950 border border-slate-800 rounded-xl px-4 py-2.5 text-xs text-sky-400 font-mono focus:outline-none focus:border-sky-500">
+                           class="w-full bg-slate-950 border border-slate-800 rounded-xl px-4 py-2.5 text-xs text-sky-400 font-mono focus:outline-none focus:border-sky-500 transition">
                 </div>
 
                 <div>
@@ -73,7 +83,7 @@
                     <input type="password" id="ai_api_key" dir="ltr"
                            value="{{ settings.ai_api_key if settings else '' }}"
                            placeholder="sk-..."
-                           class="w-full bg-slate-950 border border-slate-800 rounded-xl px-4 py-2.5 text-xs text-slate-200 font-mono focus:outline-none focus:border-sky-500">
+                           class="w-full bg-slate-950 border border-slate-800 rounded-xl px-4 py-2.5 text-xs text-slate-200 font-mono focus:outline-none focus:border-sky-500 transition">
                 </div>
 
                 <div>
@@ -81,50 +91,55 @@
                     <input type="text" id="ai_model" required dir="ltr"
                            value="{{ settings.ai_model if settings else 'google/gemini-2.0-flash-exp:free' }}"
                            placeholder="e.g. google/gemini-2.0-flash-exp:free or deepseek/deepseek-chat"
-                           class="w-full bg-slate-950 border border-slate-800 rounded-xl px-4 py-2.5 text-xs text-slate-200 font-mono focus:outline-none focus:border-sky-500">
+                           class="w-full bg-slate-950 border border-slate-800 rounded-xl px-4 py-2.5 text-xs text-slate-200 font-mono focus:outline-none focus:border-sky-500 transition">
                 </div>
 
                 <div>
                     <label class="block text-xs font-bold text-slate-300 mb-1">عنوان سایت:</label>
                     <input type="text" id="site_title"
                            value="{{ settings.site_title if settings else 'ApplyForge SaaS' }}"
-                           class="w-full bg-slate-950 border border-slate-800 rounded-xl px-4 py-2.5 text-xs text-slate-200 focus:outline-none focus:border-sky-500">
+                           class="w-full bg-slate-950 border border-slate-800 rounded-xl px-4 py-2.5 text-xs text-slate-200 focus:outline-none focus:border-sky-500 transition">
                 </div>
 
                 <div id="settingsAlert" class="hidden text-xs p-3 rounded-xl"></div>
 
                 <button type="submit" id="saveSettingsBtn"
-                        class="w-full bg-sky-500 hover:bg-sky-400 text-slate-950 font-bold py-2.5 rounded-xl text-xs transition">
+                        class="w-full bg-sky-500 hover:bg-sky-400 text-slate-950 font-bold py-2.5 rounded-xl text-xs transition-all shadow-md shadow-sky-500/20">
                     ذخیره تنظیمات هوش مصنوعی
                 </button>
             </form>
         </div>
 
         <!-- 2. License Generator Form -->
-        <div class="bg-slate-900 p-6 rounded-2xl border border-slate-800 space-y-4">
-            <h3 class="text-base font-bold text-white flex items-center gap-2">
-                <span>🎟️</span> تولید کدهای لایسنس جدید (برای فروش)
-            </h3>
-            <p class="text-xs text-slate-400">
-                کدهای یکتای لایسنس تولید کنید و آنها را مستقیماً در کانال، وب‌سایت یا شبکه‌های اجتماعی به مشتریان بفروشید.
-            </p>
+        <div class="bg-slate-900/80 p-6 md:p-8 rounded-3xl border border-slate-800 space-y-4 shadow-xl">
+            <div class="flex items-center gap-2.5 border-b border-slate-800 pb-3">
+                <div class="w-8 h-8 rounded-xl bg-amber-500/10 text-amber-400 flex items-center justify-center">
+                    <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M15 5v2m0 4v2m0 4v2M5 5a2 2 0 00-2 2v3a2 2 0 110 4v3a2 2 0 002 2h14a2 2 0 002-2v-3a2 2 0 110-4V7a2 2 0 00-2-2H5z" />
+                    </svg>
+                </div>
+                <div>
+                    <h3 class="text-base font-bold text-white">صدور کدهای لایسنس جدید (جهت فروش)</h3>
+                    <p class="text-[11px] text-slate-400">کدهای یکتای لایسنس با تعداد دلخواه صادر کنید و در اختیار متقاضیان قرار دهید.</p>
+                </div>
+            </div>
 
             <form onsubmit="handleGenerateLicenses(event)" class="space-y-4">
                 <div class="grid grid-cols-2 gap-4">
                     <div>
                         <label class="block text-xs font-bold text-slate-300 mb-1">تعداد کدهای لایسنس:</label>
                         <input type="number" id="genCount" min="1" max="100" value="5" required
-                               class="w-full bg-slate-950 border border-slate-800 rounded-xl px-4 py-2.5 text-xs text-slate-200 focus:outline-none focus:border-sky-500">
+                               class="w-full bg-slate-950 border border-slate-800 rounded-xl px-4 py-2.5 text-xs text-slate-200 focus:outline-none focus:border-sky-500 font-mono transition">
                     </div>
                     <div>
                         <label class="block text-xs font-bold text-slate-300 mb-1">اعتبار هر کد (تعداد پرونده):</label>
                         <input type="number" id="genCredits" min="1" max="50" value="1" required
-                               class="w-full bg-slate-950 border border-slate-800 rounded-xl px-4 py-2.5 text-xs text-slate-200 focus:outline-none focus:border-sky-500">
+                                class="w-full bg-slate-950 border border-slate-800 rounded-xl px-4 py-2.5 text-xs text-slate-200 focus:outline-none focus:border-sky-500 font-mono transition">
                     </div>
                 </div>
 
                 <button type="submit" id="genBtn"
-                        class="w-full bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-400 hover:to-orange-400 text-slate-950 font-bold py-2.5 rounded-xl text-xs transition shadow-lg shadow-amber-500/20">
+                        class="w-full bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-400 hover:to-orange-400 text-slate-950 font-bold py-2.5 rounded-xl text-xs transition-all shadow-lg shadow-amber-500/20">
                     تولید کدهای لایسنس
                 </button>
             </form>
@@ -132,8 +147,11 @@
             <!-- Generated Keys Result Box -->
             <div id="genResultBox" class="hidden space-y-2 pt-2">
                 <div class="flex items-center justify-between">
-                    <span class="text-xs font-bold text-emerald-400">کدهای جدید تولید شدند:</span>
-                    <button onclick="copyGeneratedKeys()" class="text-xs text-sky-400 hover:underline">کپی همه کدها</button>
+                    <span class="text-xs font-bold text-emerald-400">کدهای لایسنس صادر شدند:</span>
+                    <button onclick="copyGeneratedKeys()" class="text-xs text-sky-400 hover:underline flex items-center gap-1">
+                        <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>
+                        کپی همه کدها
+                    </button>
                 </div>
                 <textarea id="generatedKeysText" readonly rows="4" dir="ltr"
                           class="w-full bg-slate-950 border border-slate-800 rounded-xl p-3 text-xs font-mono text-amber-300 focus:outline-none"></textarea>
@@ -142,17 +160,20 @@
     </div>
 
     <!-- Licenses Table -->
-    <div class="bg-slate-900 rounded-2xl border border-slate-800 overflow-hidden shadow-xl">
+    <div class="bg-slate-900/80 rounded-3xl border border-slate-800 overflow-hidden shadow-2xl">
         <div class="p-6 border-b border-slate-800 flex items-center justify-between">
             <h3 class="text-base font-bold text-white flex items-center gap-2">
-                <span>📋</span> جدول لایسنس‌های اخیر
+                <svg class="w-5 h-5 text-amber-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4" />
+                </svg>
+                جدول لایسنس‌های اخیر
             </h3>
-            <span class="text-xs text-slate-400">{{ licenses|length }} رکورد اخیر</span>
+            <span class="text-xs text-slate-400 font-mono">{{ licenses|length }} رکورد اخیر</span>
         </div>
 
         <div class="overflow-x-auto">
             <table class="w-full text-right text-xs">
-                <thead class="bg-slate-950/60 text-slate-400 border-b border-slate-800">
+                <thead class="bg-slate-950/80 text-slate-400 border-b border-slate-800">
                     <tr>
                         <th class="p-4">کد لایسنس</th>
                         <th class="p-4">اعتبار (پرونده)</th>
@@ -163,18 +184,18 @@
                 </thead>
                 <tbody class="divide-y divide-slate-800/60">
                     {% for l in licenses %}
-                    <tr class="hover:bg-slate-800/30 transition">
+                    <tr class="hover:bg-slate-800/25 transition-colors">
                         <td class="p-4 font-mono font-bold text-amber-400" dir="ltr">{{ l.key_code }}</td>
-                        <td class="p-4 font-bold text-slate-200">{{ l.credits_granted }}</td>
+                        <td class="p-4 font-bold text-slate-200 font-mono">{{ l.credits_granted }}</td>
                         <td class="p-4">
                             {% if l.is_redeemed %}
-                                <span class="bg-rose-500/10 text-rose-400 border border-rose-500/20 px-2 py-0.5 rounded-full font-bold">استفاده شده</span>
+                                <span class="bg-rose-500/10 text-rose-400 border border-rose-500/20 px-2.5 py-0.5 rounded-full font-bold">استفاده شده</span>
                             {% else %}
-                                <span class="bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 px-2 py-0.5 rounded-full font-bold">آماده فروش / معتبر</span>
+                                <span class="bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 px-2.5 py-0.5 rounded-full font-bold">معتبر / فعال</span>
                             {% endif %}
                         </td>
                         <td class="p-4 text-slate-400 font-mono">{{ l.redeemed_by.email if l.redeemed_by else '-' }}</td>
-                        <td class="p-4 text-slate-500">{{ l.created_at.strftime('%Y-%m-%d %H:%M') if l.created_at else '-' }}</td>
+                        <td class="p-4 text-slate-500 font-mono">{{ l.created_at.strftime('%Y-%m-%d %H:%M') if l.created_at else '-' }}</td>
                     </tr>
                     {% endfor %}
                 </tbody>
@@ -183,56 +204,59 @@
     </div>
 
     <!-- Legal Sentinel Intelligence Panel -->
-    <div class="bg-slate-900 rounded-2xl border border-slate-800 overflow-hidden shadow-xl p-6 space-y-6">
+    <div class="bg-slate-900/80 rounded-3xl border border-slate-800 overflow-hidden shadow-2xl p-6 md:p-8 space-y-6">
         <div class="flex flex-wrap items-center justify-between gap-4 border-b border-slate-800 pb-5">
-            <div>
+            <div class="space-y-1">
                 <div class="flex items-center gap-2 mb-1">
                     <span class="inline-flex items-center gap-1.5 text-xs font-bold text-emerald-400 bg-emerald-500/10 px-3 py-1 rounded-full border border-emerald-500/20">
-                        <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
+                        <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
                         اسکن خودکار: هر روز ۰۹:۰۰ صبح
                     </span>
-                    <span class="text-xs text-sky-400 font-bold bg-sky-500/10 px-3 py-1 rounded-full border border-sky-500/20">Legal Sentinel Agent</span>
+                    <span class="text-xs text-sky-400 font-bold bg-sky-500/10 px-3 py-1 rounded-full border border-sky-500/20 font-mono">Legal Sentinel</span>
                 </div>
                 <h3 class="text-lg font-bold text-white flex items-center gap-2">
-                    <span>📡</span> مدیریت رادار هوشمند قوانین و نوسانات تمکن مالی
+                    مدیریت رادار هوشمند قوانین و نوسانات تمکن مالی
                 </h3>
                 <p class="text-xs text-slate-400">
-                    رصد لحظه‌ای منابع رسمی (DAAD, Auswärtiges Amt, Campus France, IRCC, UKVI) و تزریق به ایجنت‌های GeoLegal و Synthesizer
+                    رصد لحظه‌ای منابع رسمی (DAAD, Auswärtiges Amt, Campus France, IRCC, UKVI) و تزریق به ایجنت‌های GeoLegal و پرونده‌سازی
                 </p>
             </div>
 
             <div class="flex items-center gap-3">
                 <button onclick="handleTriggerSentinelScan()" id="sentinelScanBtn"
-                        class="bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white font-bold px-5 py-3 rounded-xl text-xs transition flex items-center gap-2 shadow-lg shadow-emerald-500/20">
-                    <span>🔄</span> اجرای دستی اسکن رادار قوانین
+                        class="bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white font-bold px-5 py-2.5 rounded-xl text-xs transition flex items-center gap-2 shadow-lg shadow-emerald-500/20 hover:scale-[1.02]">
+                    <svg class="w-4 h-4 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+                    </svg>
+                    اجرای دستی اسکن رادار قوانین
                 </button>
             </div>
         </div>
 
         <!-- Sentinel Status Indicators -->
         <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-            <div class="bg-slate-950/70 p-4 rounded-xl border border-slate-800">
-                <span class="text-xs text-slate-400 block mb-1">آخرین زمان اسکن هوشمند:</span>
-                <span class="text-sm font-bold text-sky-400 font-mono" id="sentinelLastRun">
+            <div class="bg-slate-950/70 p-4 rounded-2xl border border-slate-800 space-y-1">
+                <span class="text-[11px] text-slate-400 block">آخرین زمان اسکن هوشمند:</span>
+                <span class="text-xs font-bold text-sky-400 font-mono" id="sentinelLastRun">
                     {{ settings.last_sentinel_run.strftime('%Y-%m-%d %H:%M UTC') if settings and settings.last_sentinel_run else 'هنوز اجرا نشده' }}
                 </span>
             </div>
-            <div class="bg-slate-950/70 p-4 rounded-xl border border-slate-800">
-                <span class="text-xs text-slate-400 block mb-1">وضعیت سرویس رادار:</span>
-                <span class="text-sm font-bold text-emerald-400" id="sentinelStatusText">
+            <div class="bg-slate-950/70 p-4 rounded-2xl border border-slate-800 space-y-1">
+                <span class="text-[11px] text-slate-400 block">وضعیت سرویس رادار:</span>
+                <span class="text-xs font-bold text-emerald-400" id="sentinelStatusText">
                     {{ settings.sentinel_status if settings else 'فعال' }}
                 </span>
             </div>
-            <div class="bg-slate-950/70 p-4 rounded-xl border border-slate-800">
-                <span class="text-xs text-slate-400 block mb-1">تعداد بخشنامه‌های تحت پوشش:</span>
-                <span class="text-sm font-bold text-amber-400">{{ sentinel_updates|length }} قانون و تمکن ثبت‌شده</span>
+            <div class="bg-slate-950/70 p-4 rounded-2xl border border-slate-800 space-y-1">
+                <span class="text-[11px] text-slate-400 block">تعداد بخشنامه‌های تحت پوشش:</span>
+                <span class="text-xs font-bold text-amber-400 font-mono">{{ sentinel_updates|length }} قانون و تمکن ثبت‌شده</span>
             </div>
         </div>
 
-        <div id="sentinelScanAlert" class="hidden text-xs p-3 rounded-xl"></div>
+        <div id="sentinelScanAlert" class="hidden text-xs p-3.5 rounded-2xl"></div>
 
         <!-- Sentinel Table -->
-        <div class="overflow-x-auto border border-slate-800 rounded-xl">
+        <div class="overflow-x-auto border border-slate-800 rounded-2xl">
             <table class="w-full text-right text-xs">
                 <thead class="bg-slate-950/80 text-slate-400 border-b border-slate-800">
                     <tr>
@@ -247,7 +271,7 @@
                 </thead>
                 <tbody class="divide-y divide-slate-800/60" id="sentinelTableBody">
                     {% for u in sentinel_updates %}
-                    <tr class="hover:bg-slate-800/30 transition" id="sentinel-row-{{ u.id }}">
+                    <tr class="hover:bg-slate-800/25 transition-colors" id="sentinel-row-{{ u.id }}">
                         <td class="p-3.5 font-bold text-white">{{ u.country }}</td>
                         <td class="p-3.5 text-sky-300 font-mono">{{ u.category }}</td>
                         <td class="p-3.5 font-semibold text-slate-200 max-w-xs truncate" title="{{ u.summary }}">{{ u.title }}</td>
@@ -257,14 +281,14 @@
                             {% elif "مهم" in u.impact_level %}
                                 <span class="bg-amber-500/10 text-amber-400 border border-amber-500/20 px-2 py-0.5 rounded-full font-bold">مهم</span>
                             {% else %}
-                                <span class="bg-slate-700 text-slate-300 px-2 py-0.5 rounded-full">عادی</span>
+                                <span class="bg-slate-800 text-slate-300 px-2 py-0.5 rounded-full">عادی</span>
                             {% endif %}
                         </td>
                         <td class="p-3.5 text-slate-400 truncate max-w-[150px]">{{ u.source_name }}</td>
                         <td class="p-3.5 text-slate-400 font-mono">{{ u.effective_date or '-' }}</td>
                         <td class="p-3.5 text-center">
-                            <button onclick="handleDeleteSentinelUpdate({{ u.id }})" class="text-rose-400 hover:text-rose-300 p-1" title="حذف">
-                                🗑️
+                            <button onclick="handleDeleteSentinelUpdate({{ u.id }})" class="text-rose-400 hover:text-rose-300 p-1.5 rounded-lg hover:bg-rose-500/10 transition-colors" title="حذف بخشنامه">
+                                <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg>
                             </button>
                         </td>
                     </tr>
@@ -300,8 +324,9 @@
             const data = await res.json();
             if (res.ok) {
                 alertBox.className = 'text-xs p-3 rounded-xl text-emerald-400 bg-emerald-500/10 border border-emerald-500/20';
-                alertBox.innerText = '✅ تنظیمات با موفقیت ذخیره شد.';
+                alertBox.innerText = 'تنظیمات هوش مصنوعی با موفقیت ذخیره شد.';
                 alertBox.classList.remove('hidden');
+                showToast('تنظیمات هوش مصنوعی بروزرسانی شد.', 'success');
             } else {
                 alertBox.className = 'text-xs p-3 rounded-xl text-rose-400 bg-rose-500/10 border border-rose-500/20';
                 alertBox.innerText = data.detail || 'خطا در ذخیره تنظیمات.';
@@ -336,6 +361,7 @@
             if (res.ok) {
                 keysText.value = data.keys.join('\n');
                 resBox.classList.remove('hidden');
+                showToast(`${data.keys.length} کد لایسنس جدید صادر شد.`, 'success');
             } else {
                 alert('خطا در تولید لایسنس.');
             }
@@ -349,36 +375,37 @@
     function copyGeneratedKeys() {
         const text = document.getElementById('generatedKeysText').value;
         navigator.clipboard.writeText(text);
-        alert('کدهای لایسنس کپی شدند!');
+        showToast('تمامی کدهای لایسنس کپی شدند.', 'success');
     }
 
     async function handleTriggerSentinelScan() {
         const btn = document.getElementById('sentinelScanBtn');
         const alertBox = document.getElementById('sentinelScanAlert');
         btn.disabled = true;
-        btn.innerText = '⏳ در حال اجرای اسکن زنده توسط Sentinel Agent...';
+        btn.innerHTML = `<svg class="w-4 h-4 text-white animate-spin" fill="none" viewBox="0 0 24 24"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle><path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v8H4z"></path></svg> در حال اجرای اسکن زنده رادار...`;
         alertBox.classList.add('hidden');
 
         try {
             const res = await fetch('/api/admin/sentinel/scan', { method: 'POST' });
             const data = await res.json();
             if (res.ok && data.success) {
-                alertBox.className = 'text-xs p-3 rounded-xl text-emerald-400 bg-emerald-500/10 border border-emerald-500/20';
-                alertBox.innerText = `✅ اسکن با موفقیت به پایان رسید. (${data.new_updates_count} آپدیت جدید اضافه شد) - ${data.summary}`;
+                alertBox.className = 'text-xs p-3.5 rounded-2xl text-emerald-400 bg-emerald-500/10 border border-emerald-500/20';
+                alertBox.innerText = `اسکن با موفقیت به پایان رسید (${data.new_updates_count} بخشنامه جدید دریافت شد) - ${data.summary}`;
                 alertBox.classList.remove('hidden');
-                setTimeout(() => window.location.reload(), 1500);
+                showToast('اسکن زنده رادار به پایان رسید.', 'success');
+                setTimeout(() => window.location.reload(), 1600);
             } else {
-                alertBox.className = 'text-xs p-3 rounded-xl text-amber-400 bg-amber-500/10 border border-amber-500/20';
+                alertBox.className = 'text-xs p-3.5 rounded-2xl text-amber-400 bg-amber-500/10 border border-amber-500/20';
                 alertBox.innerText = data.error || data.message || 'اسکن با هشدار انجام شد.';
                 alertBox.classList.remove('hidden');
             }
         } catch (e) {
-            alertBox.className = 'text-xs p-3 rounded-xl text-rose-400 bg-rose-500/10 border border-rose-500/20';
+            alertBox.className = 'text-xs p-3.5 rounded-2xl text-rose-400 bg-rose-500/10 border border-rose-500/20';
             alertBox.innerText = 'خطا در برقراری ارتباط با سرور.';
             alertBox.classList.remove('hidden');
         } finally {
             btn.disabled = false;
-            btn.innerHTML = '<span>🔄</span> اجرای دستی اسکن رادار قوانین';
+            btn.innerHTML = `<svg class="w-4 h-4 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" /></svg> اجرای دستی اسکن رادار قوانین`;
         }
     }
 
@@ -389,6 +416,7 @@
             if (res.ok) {
                 const row = document.getElementById(`sentinel-row-${id}`);
                 if (row) row.remove();
+                showToast('بخشنامه با موفقیت حذف گردید.', 'success');
             } else {
                 alert('خطا در حذف رکورد.');
             }

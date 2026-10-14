@@ -63,100 +63,182 @@
 <!-- Hero Section -->
 <section class="relative overflow-hidden pt-12 pb-24 md:pt-20 md:pb-32 border-b border-slate-900">
     <!-- Ambient backdrops -->
-    <div class="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] h-[350px] bg-gradient-to-tr from-sky-600/15 to-indigo-600/15 blur-[140px] rounded-full pointer-events-none"></div>
+    <div class="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] h-[350px] bg-gradient-to-tr from-sky-600/15 via-indigo-600/10 to-sky-400/10 blur-[140px] rounded-full pointer-events-none"></div>
 
     <div class="max-w-7xl mx-auto px-6 relative z-10 text-center space-y-8">
         <!-- Live Alert Badge -->
-        <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-slate-900/90 border border-slate-800 text-xs shadow-xl">
-            <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+        <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-slate-900/90 border border-slate-800 text-xs shadow-xl backdrop-blur-md">
+            <span class="relative flex h-2 w-2">
+                <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+                <span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-400"></span>
+            </span>
             <span class="text-slate-300 font-medium">پلتفرم هوشمند پذیرش تحصیلی و مهاجرت بین‌المللی</span>
-            <span class="text-sky-400 font-bold bg-sky-500/10 px-2 py-0.5 rounded-md border border-sky-500/20">نسخه ۲۰۲۶</span>
+            <span class="text-sky-400 font-bold bg-sky-500/10 px-2 py-0.5 rounded-md border border-sky-500/20 font-mono">2026 EDITION</span>
         </div>
 
         <!-- Main Headline -->
         <h1 class="text-3xl sm:text-5xl lg:text-6xl font-black text-white leading-[1.25] tracking-tight max-w-5xl mx-auto">
             پرونده کامل، رزومه استاندارد <span class="font-mono text-sky-400">LaTeX</span> و انگیزه‌نامه برنده
             <br/>
-            <span class="text-transparent bg-clip-text bg-gradient-to-r from-sky-400 via-indigo-300 to-sky-200">
+            <span class="text-transparent bg-clip-text bg-gradient-to-r from-sky-400 via-indigo-200 to-sky-200">
                 برای هر دانشگاه و هر کشور دنیا — در ۵ دقیقه
             </span>
         </h1>
 
         <!-- Subheading -->
         <p class="text-base sm:text-lg text-slate-300 max-w-3xl mx-auto leading-relaxed font-normal">
-            بدون نیاز به وکلای گران‌قیمت چند ده میلیونی؛ سوابق تحصیلی، کدهای <span class="text-sky-400 font-bold">GitHub</span> و تجارب کاری خود را به یک بسته جامع پذیرش تبدیل کنید — کاملاً منطبق بر آخرین تغییرات رسمی تمکن مالی و قوانین سفارت‌ها در سال ۲۰۲۶.
+            بدون نیاز به وکلای سنتی چند ده میلیونی؛ سوابق تحصیلی، مخازن کدهای <span class="text-sky-400 font-bold font-mono">GitHub</span> و تجارب کاری خود را به یک بسته جامع پذیرش تبدیل کنید — کاملاً منطبق بر آخرین تغییرات رسمی تمکن مالی و قوانین سفارت‌ها در سال ۲۰۲۶.
         </p>
 
         <!-- CTA Buttons -->
         <div class="flex flex-wrap items-center justify-center gap-4 pt-2">
             {% if user %}
                 <a href="/wizard" class="bg-gradient-to-r from-sky-500 to-indigo-600 hover:from-sky-400 hover:to-indigo-500 text-white font-black px-8 py-4 rounded-2xl text-sm shadow-xl shadow-sky-500/25 transition-all hover:scale-[1.02] flex items-center gap-2">
-                    <span>➕</span> ایجاد پرونده جدید
+                    <svg class="w-5 h-5 text-sky-200" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" />
+                    </svg>
+                    ایجاد پرونده جدید
                 </a>
-                <a href="/dashboard" class="bg-slate-900 hover:bg-slate-800 text-slate-200 font-bold px-7 py-4 rounded-2xl text-sm border border-slate-700/80 transition">
+                <a href="/dashboard" class="bg-slate-900/90 hover:bg-slate-800 text-slate-200 font-bold px-7 py-4 rounded-2xl text-sm border border-slate-700/80 transition-all flex items-center gap-2">
+                    <svg class="w-5 h-5 text-slate-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 10h16M4 14h16M4 18h16" />
+                    </svg>
                     ورود به میز کار من
                 </a>
             {% else %}
                 <a href="/register" class="bg-gradient-to-r from-sky-500 to-indigo-600 hover:from-sky-400 hover:to-indigo-500 text-white font-black px-8 py-4 rounded-2xl text-sm shadow-xl shadow-sky-500/25 transition-all hover:scale-[1.02] flex items-center gap-2">
-                    <span>🏷️</span> ساخت پرونده با ۵۰٪ تخفیف ویژه
+                    <svg class="w-5 h-5 text-sky-200" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M7 7h.01M7 3h5c.512 0 1.024.195 1.414.586l7 7a2 2 0 010 2.828l-7 7a2 2 0 01-2.828 0l-7-7A1.994 1.994 0 013 12V7a4 4 0 014-4z" />
+                    </svg>
+                    ساخت پرونده با ۵۰٪ تخفیف ویژه
                 </a>
-                <a href="#radar" class="bg-slate-900 hover:bg-slate-800 text-slate-200 font-bold px-7 py-4 rounded-2xl text-sm border border-slate-700/80 transition flex items-center gap-2">
-                    <span>📡</span> مشاهده رادار زنده قوانین
+                <a href="#radar" class="bg-slate-900/90 hover:bg-slate-800 text-slate-200 font-bold px-7 py-4 rounded-2xl text-sm border border-slate-700/80 transition-all flex items-center gap-2">
+                    <svg class="w-5 h-5 text-emerald-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
+                    </svg>
+                    مشاهده رادار زنده قوانین
                 </a>
             {% endif %}
         </div>
 
         <!-- Trust & Speed Badges -->
-        <div class="pt-6 flex flex-wrap items-center justify-center gap-6 text-xs text-slate-400">
-            <div class="flex items-center gap-1.5 bg-slate-900/60 px-3.5 py-1.5 rounded-xl border border-slate-800">
-                <span class="text-sky-400">⚡</span> تولید پکیج کامل در ۵ دقیقه
+        <div class="pt-6 flex flex-wrap items-center justify-center gap-4 text-xs text-slate-400">
+            <div class="flex items-center gap-2 bg-slate-900/60 px-4 py-2 rounded-xl border border-slate-800">
+                <svg class="w-4 h-4 text-sky-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
+                </svg>
+                <span>تولید پکیج کامل در کمتر از ۵ دقیقه</span>
             </div>
-            <div class="flex items-center gap-1.5 bg-slate-900/60 px-3.5 py-1.5 rounded-xl border border-slate-800">
-                <span class="text-emerald-400">🏛️</span> مستند به مراجع رسمی DAAD، IRCC و Campus France
+            <div class="flex items-center gap-2 bg-slate-900/60 px-4 py-2 rounded-xl border border-slate-800">
+                <svg class="w-4 h-4 text-emerald-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4" />
+                </svg>
+                <span>مستند به مراجع رسمی DAAD، IRCC و Campus France</span>
             </div>
-            <div class="flex items-center gap-1.5 bg-slate-900/60 px-3.5 py-1.5 rounded-xl border border-slate-800">
-                <span class="text-indigo-400">🌍</span> پشتیبانی از تمامی مقاصد دنیا
+            <div class="flex items-center gap-2 bg-slate-900/60 px-4 py-2 rounded-xl border border-slate-800">
+                <svg class="w-4 h-4 text-indigo-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                </svg>
+                <span>پشتیبانی از تمامی دانشگاه‌های جهان</span>
             </div>
-            <div class="flex items-center gap-1.5 bg-slate-900/60 px-3.5 py-1.5 rounded-xl border border-slate-800">
-                <span class="text-amber-400">📄</span> سورس آماده کامپایل ModernCV بدون خطا
+            <div class="flex items-center gap-2 bg-slate-900/60 px-4 py-2 rounded-xl border border-slate-800">
+                <svg class="w-4 h-4 text-amber-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+                </svg>
+                <span>سورس کامپایل‌پذیر ModernCV بدون خطا</span>
             </div>
         </div>
 
-        <!-- Interactive Hero Showcase Card -->
+        <!-- Interactive Hero Showcase Card with Live Interactive Simulator -->
         <div class="pt-8 max-w-4xl mx-auto">
-            <div class="bg-slate-900/90 rounded-3xl border border-slate-800 p-6 md:p-8 shadow-2xl text-right space-y-6 relative overflow-hidden">
+            <div class="bg-slate-900/90 rounded-3xl border border-slate-800 p-6 md:p-8 shadow-2xl text-right space-y-6 relative overflow-hidden backdrop-blur-xl">
+                <!-- Mac-style window controls -->
                 <div class="flex flex-wrap items-center justify-between gap-4 border-b border-slate-800/80 pb-4">
-                    <div class="flex items-center gap-3">
+                    <div class="flex items-center gap-2">
                         <div class="w-3 h-3 rounded-full bg-rose-500/80"></div>
                         <div class="w-3 h-3 rounded-full bg-amber-500/80"></div>
                         <div class="w-3 h-3 rounded-full bg-emerald-500/80"></div>
-                        <span class="text-xs text-slate-400 font-mono mr-2">ApplyForge Master Dossier Preview</span>
+                        <span class="text-xs text-slate-400 font-mono mr-3">ApplyForge Admission Cockpit</span>
                     </div>
-                    <span class="text-xs font-bold text-emerald-400 bg-emerald-500/10 px-3 py-1 rounded-full border border-emerald-500/20">
-                        خروجی‌های آماده تحویل شما
+                    <span class="text-xs font-bold text-emerald-400 bg-emerald-500/10 px-3 py-1 rounded-full border border-emerald-500/20 flex items-center gap-1.5">
+                        <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+                        شبیه‌ساز زنده تبدیل معدل و برآورد شانس
                     </span>
                 </div>
 
+                <!-- Interactive Live GPA & Chancing Preview Widget -->
+                <div class="bg-slate-950/80 p-5 rounded-2xl border border-slate-800/90 space-y-4">
+                    <div class="flex flex-wrap items-center justify-between gap-4">
+                        <div>
+                            <span class="text-xs font-bold text-slate-300 block">معدل خود را انتخاب کنید و تبدیل فوری را ببینید:</span>
+                            <span class="text-[11px] text-slate-500">فرمول معکوس رسمی دانشگاه‌های اروپا و مقیاس WES</span>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <span class="text-xs text-slate-400">معدل:</span>
+                            <span id="demoGpaVal" class="text-lg font-black text-sky-400 font-mono">16.20</span>
+                            <span class="text-xs text-slate-500">از ۲۰</span>
+                        </div>
+                    </div>
+
+                    <input type="range" id="demoGpaSlider" min="10" max="20" step="0.1" value="16.2" oninput="updateGpaDemo(this.value)"
+                           class="w-full h-2 bg-slate-800 rounded-lg appearance-none cursor-pointer accent-sky-400">
+
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-2 text-center text-xs">
+                        <div class="bg-slate-900/90 p-3 rounded-xl border border-slate-800">
+                            <span class="text-[10px] text-slate-400 block mb-0.5">آلمان و اتریش (سیستم معکوس)</span>
+                            <span id="demoGermanGrade" class="text-base font-black text-emerald-400 font-mono">2.14 (Gut)</span>
+                        </div>
+                        <div class="bg-slate-900/90 p-3 rounded-xl border border-slate-800">
+                            <span class="text-[10px] text-slate-400 block mb-0.5">آمریکا و کانادا (مقیاس WES)</span>
+                            <span id="demoUsGrade" class="text-base font-black text-sky-400 font-mono">3.30 / 4.0</span>
+                        </div>
+                        <div class="bg-slate-900/90 p-3 rounded-xl border border-slate-800">
+                            <span class="text-[10px] text-slate-400 block mb-0.5">رتبه تحصیلی بریتانیا</span>
+                            <span id="demoUkGrade" class="text-base font-black text-indigo-400 font-mono">Upper Second (2:1)</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 4 Core Deliverables Grid -->
                 <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 text-center">
-                    <div class="bg-slate-950/80 p-4 rounded-2xl border border-slate-800 space-y-1">
-                        <span class="text-2xl block">📄</span>
-                        <h4 class="text-xs font-bold text-white">رزومه لاتک ModernCV</h4>
+                    <div class="bg-slate-950/70 p-4 rounded-2xl border border-slate-800 space-y-2 hover:border-slate-700 transition-colors">
+                        <div class="w-8 h-8 rounded-xl bg-sky-500/10 text-sky-400 flex items-center justify-center mx-auto">
+                            <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+                            </svg>
+                        </div>
+                        <h4 class="text-xs font-bold text-white">رزومه ModernCV لاتک</h4>
                         <p class="text-[10px] text-slate-400">سورس Tex و Markdown</p>
                     </div>
-                    <div class="bg-slate-950/80 p-4 rounded-2xl border border-slate-800 space-y-1">
-                        <span class="text-2xl block">✍️</span>
+
+                    <div class="bg-slate-950/70 p-4 rounded-2xl border border-slate-800 space-y-2 hover:border-slate-700 transition-colors">
+                        <div class="w-8 h-8 rounded-xl bg-emerald-500/10 text-emerald-400 flex items-center justify-center mx-auto">
+                            <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z" />
+                            </svg>
+                        </div>
                         <h4 class="text-xs font-bold text-white">انگیزه‌نامه تخصصی (SOP)</h4>
                         <p class="text-[10px] text-slate-400">منطبق بر دانشگاه و استاد</p>
                     </div>
-                    <div class="bg-slate-950/80 p-4 rounded-2xl border border-slate-800 space-y-1">
-                        <span class="text-2xl block">📊</span>
+
+                    <div class="bg-slate-950/70 p-4 rounded-2xl border border-slate-800 space-y-2 hover:border-slate-700 transition-colors">
+                        <div class="w-8 h-8 rounded-xl bg-indigo-500/10 text-indigo-400 flex items-center justify-center mx-auto">
+                            <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
+                            </svg>
+                        </div>
                         <h4 class="text-xs font-bold text-white">معادل‌سازی رسمی معدل</h4>
-                        <p class="text-[10px] text-slate-400">مقیاس استاندارد مقصد</p>
+                        <p class="text-[10px] text-slate-400">استاندارد معکوس مقصد</p>
                     </div>
-                    <div class="bg-slate-950/80 p-4 rounded-2xl border border-slate-800 space-y-1">
-                        <span class="text-2xl block">🌐</span>
+
+                    <div class="bg-slate-950/70 p-4 rounded-2xl border border-slate-800 space-y-2 hover:border-slate-700 transition-colors">
+                        <div class="w-8 h-8 rounded-xl bg-amber-500/10 text-amber-400 flex items-center justify-center mx-auto">
+                            <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+                            </svg>
+                        </div>
                         <h4 class="text-xs font-bold text-white">داشبورد تعاملی وب</h4>
-                        <p class="text-[10px] text-slate-400">پورتال اختصاصی متقاضی</p>
+                        <p class="text-[10px] text-slate-400">پورتال مستقل متقاضی</p>
                     </div>
                 </div>
             </div>
@@ -164,7 +246,7 @@
     </div>
 </section>
 
-<!-- Section: Features & Capabilities -->
+<!-- Section: Features & Capabilities (Bento Grid) -->
 <section id="features" class="py-24 max-w-7xl mx-auto px-6 space-y-16">
     <div class="text-center space-y-4 max-w-3xl mx-auto">
         <span class="text-xs font-bold text-sky-400 bg-sky-500/10 px-3.5 py-1.5 rounded-full border border-sky-500/20">امکانات فوق‌پیشرفته</span>
@@ -180,8 +262,10 @@
         <!-- Feature 1: Universal GPA Engine -->
         <div class="bg-slate-900/70 p-8 rounded-3xl border border-slate-800 hover:border-sky-500/40 transition-all space-y-4 flex flex-col justify-between">
             <div class="space-y-4">
-                <div class="w-12 h-12 rounded-2xl bg-sky-500/10 text-sky-400 flex items-center justify-center text-2xl font-black">
-                    📐
+                <div class="w-12 h-12 rounded-2xl bg-sky-500/10 text-sky-400 flex items-center justify-center">
+                    <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z" />
+                    </svg>
                 </div>
                 <h3 class="text-lg font-bold text-white">معادل‌سازی رسمی معدل برای هر کشور</h3>
                 <p class="text-xs text-slate-300 leading-relaxed">
@@ -196,77 +280,87 @@
                     • <strong>ایتالیا و فرانسه:</strong> مقیاس‌های ۱۱۰ و ۲۰ نمره‌ای همراه با بررسی شانس بورسیه استانی DSU.
                 </p>
             </div>
-            <span class="text-[11px] font-mono text-sky-400 block pt-2 border-t border-slate-800/80">Universal Grading Engine</span>
+            <span class="text-[11px] font-mono text-sky-400 block pt-3 border-t border-slate-800/80">Universal Grading Engine</span>
         </div>
 
         <!-- Feature 2: LaTeX CV & SOP -->
         <div class="bg-slate-900/70 p-8 rounded-3xl border border-slate-800 hover:border-sky-500/40 transition-all space-y-4 flex flex-col justify-between">
             <div class="space-y-4">
-                <div class="w-12 h-12 rounded-2xl bg-emerald-500/10 text-emerald-400 flex items-center justify-center text-2xl font-black">
-                    📄
+                <div class="w-12 h-12 rounded-2xl bg-emerald-500/10 text-emerald-400 flex items-center justify-center">
+                    <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+                    </svg>
                 </div>
                 <h3 class="text-lg font-bold text-white">رزومه کامپایل‌پذیر ModernCV و انگیزه‌نامه</h3>
                 <p class="text-xs text-slate-300 leading-relaxed">
-                    تولید سورس بدون نقص <code class="text-emerald-400">LaTeX ModernCV</code> با قالب‌های بین‌المللی که مستقیماً در Overleaf و پورتال‌های دانشگاهی کامپایل می‌شود. به همراه انگیزه‌نامه (SOP) اختصاصی که دستاوردها و اهداف شما را به آزمایشگاه‌ها و رشته انتخابی پیوند می‌دهد.
+                    تولید سورس بدون نقص <code class="text-emerald-400 font-mono">LaTeX ModernCV</code> با قالب‌های بین‌المللی که مستقیماً در Overleaf و پورتال‌های دانشگاهی کامپایل می‌شود. به همراه انگیزه‌نامه (SOP) اختصاصی که دستاوردها و اهداف شما را به آزمایشگاه‌ها و رشته انتخابی پیوند می‌دهد.
                 </p>
             </div>
-            <span class="text-[11px] font-mono text-emerald-400 block pt-2 border-t border-slate-800/80">LaTeX & Motivation Synthesizer</span>
+            <span class="text-[11px] font-mono text-emerald-400 block pt-3 border-t border-slate-800/80">LaTeX & Motivation Synthesizer</span>
         </div>
 
         <!-- Feature 3: GitHub & Work Experience -->
         <div class="bg-slate-900/70 p-8 rounded-3xl border border-slate-800 hover:border-sky-500/40 transition-all space-y-4 flex flex-col justify-between">
             <div class="space-y-4">
-                <div class="w-12 h-12 rounded-2xl bg-indigo-500/10 text-indigo-400 flex items-center justify-center text-2xl font-black">
-                    ⭐
+                <div class="w-12 h-12 rounded-2xl bg-indigo-500/10 text-indigo-400 flex items-center justify-center">
+                    <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4" />
+                    </svg>
                 </div>
                 <h3 class="text-lg font-bold text-white">استخراج برگ‌های برنده از GitHub و سوابق کاری</h3>
                 <p class="text-xs text-slate-300 leading-relaxed">
                     بررسی مخازن گیت‌هاب، فناوری‌ها، پروژه‌های شاخص و سوابق کاری شما؛ و ترجمه آن‌ها به برگ‌های برنده ملموس رقابتی که نظر کمیته پذیرش و اساتید راهنما را جلب نموده و نقاط ضعف معدل را پوشش می‌دهد.
                 </p>
             </div>
-            <span class="text-[11px] font-mono text-indigo-400 block pt-2 border-t border-slate-800/80">Winning Cards Profiler</span>
+            <span class="text-[11px] font-mono text-indigo-400 block pt-3 border-t border-slate-800/80">Winning Cards Profiler</span>
         </div>
 
         <!-- Feature 4: Special Circumstances -->
         <div class="bg-slate-900/70 p-8 rounded-3xl border border-slate-800 hover:border-sky-500/40 transition-all space-y-4 flex flex-col justify-between">
             <div class="space-y-4">
-                <div class="w-12 h-12 rounded-2xl bg-amber-500/10 text-amber-400 flex items-center justify-center text-2xl font-black">
-                    🧩
+                <div class="w-12 h-12 rounded-2xl bg-amber-500/10 text-amber-400 flex items-center justify-center">
+                    <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M11 4a2 2 0 114 0v1a1 1 0 001 1h3a1 1 0 011 1v3a1 1 0 01-1 1h-1a2 2 0 100 4h1a1 1 0 011 1v3a1 1 0 01-1 1h-3a1 1 0 01-1-1v-1a2 2 0 10-4 0v1a1 1 0 01-1 1H7a1 1 0 01-1-1v-3a1 1 0 00-1-1H4a2 2 0 110-4h1a1 1 0 001-1V7a1 1 0 011-1h3a1 1 0 001-1V4z" />
+                    </svg>
                 </div>
                 <h3 class="text-lg font-bold text-white">پوشش شرایط خاص و ریزه‌کاری‌های شخصی</h3>
                 <p class="text-xs text-slate-300 leading-relaxed">
                     آیا بستگانی در مقصد دارید؟ آیا تابعیت یا اقامت کشور ثالث دارید؟ آیا با مسائل نظام وظیفه یا گپ تحصیلی مواجهید؟ ایجنت حقوقی، تمام این ریزجزییات غیرمعمول را در راهبرد ویزا، محل مصاحبه سفارت و کاهش هزینه‌های اسکان لحاظ می‌کند.
                 </p>
             </div>
-            <span class="text-[11px] font-mono text-amber-400 block pt-2 border-t border-slate-800/80">Special Circumstances Agent</span>
+            <span class="text-[11px] font-mono text-amber-400 block pt-3 border-t border-slate-800/80">Special Circumstances Agent</span>
         </div>
 
         <!-- Feature 5: Academic Matchmaking -->
         <div class="bg-slate-900/70 p-8 rounded-3xl border border-slate-800 hover:border-sky-500/40 transition-all space-y-4 flex flex-col justify-between">
             <div class="space-y-4">
-                <div class="w-12 h-12 rounded-2xl bg-rose-500/10 text-rose-400 flex items-center justify-center text-2xl font-black">
-                    🎯
+                <div class="w-12 h-12 rounded-2xl bg-rose-500/10 text-rose-400 flex items-center justify-center">
+                    <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+                    </svg>
                 </div>
                 <h3 class="text-lg font-bold text-white">تطبیق دانشگاه‌ها در دو پلن راهبردی (Plan A & B)</h3>
                 <p class="text-xs text-slate-300 leading-relaxed">
                     معرفی دقیق دانشگاه و دپارتمان‌های مقصد در دو مسیر: پلن A (اقدام سریع و کم‌ریسک) و پلن B (دانشگاه ممتاز و تحقیقاتی)، به همراه نوع پورتال، ددلاین‌ها، شهریه واقعی و شروط آزمون زبان.
                 </p>
             </div>
-            <span class="text-[11px] font-mono text-rose-400 block pt-2 border-t border-slate-800/80">Academic Matchmaker</span>
+            <span class="text-[11px] font-mono text-rose-400 block pt-3 border-t border-slate-800/80">Academic Matchmaker</span>
         </div>
 
         <!-- Feature 6: Dedicated Web Dashboard -->
         <div class="bg-slate-900/70 p-8 rounded-3xl border border-slate-800 hover:border-sky-500/40 transition-all space-y-4 flex flex-col justify-between">
             <div class="space-y-4">
-                <div class="w-12 h-12 rounded-2xl bg-teal-500/10 text-teal-400 flex items-center justify-center text-2xl font-black">
-                    🌐
+                <div class="w-12 h-12 rounded-2xl bg-teal-500/10 text-teal-400 flex items-center justify-center">
+                    <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9m-9 9a9 9 0 019-9" />
+                    </svg>
                 </div>
                 <h3 class="text-lg font-bold text-white">داشبورد تعاملی آنلاین برای هر پرونده</h3>
                 <p class="text-xs text-slate-300 leading-relaxed">
                     علاوه بر فایل‌های دانلودی Markdown و LaTeX، یک وب‌سایت دارک‌مود اختصاصی با تب‌های مستقل برای مرور آنلاین، آمادگی قبل از مصاحبه و پرینت مدارک در اختیار شما قرار می‌گیرد.
                 </p>
             </div>
-            <span class="text-[11px] font-mono text-teal-400 block pt-2 border-t border-slate-800/80">Interactive Web Cockpit</span>
+            <span class="text-[11px] font-mono text-teal-400 block pt-3 border-t border-slate-800/80">Interactive Web Cockpit</span>
         </div>
     </div>
 </section>
@@ -277,11 +371,14 @@
         <div class="flex flex-wrap items-end justify-between gap-6 border-b border-slate-800/80 pb-8">
             <div class="space-y-3">
                 <div class="flex items-center gap-2">
-                    <span class="inline-flex items-center gap-1.5 text-xs font-bold text-emerald-400 bg-emerald-500/10 px-3.5 py-1 rounded-full border border-emerald-500/20">
-                        <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
+                    <span class="inline-flex items-center gap-2 text-xs font-bold text-emerald-400 bg-emerald-500/10 px-3.5 py-1 rounded-full border border-emerald-500/20">
+                        <span class="relative flex h-2 w-2">
+                            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+                            <span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-400"></span>
+                        </span>
                         رادار فعال | اسکن روزانه ۹:۰۰ صبح
                     </span>
-                    <span class="text-xs text-sky-400 font-bold bg-sky-500/10 px-3 py-1 rounded-full border border-sky-500/20">Legal Sentinel Agent</span>
+                    <span class="text-xs text-sky-400 font-bold bg-sky-500/10 px-3 py-1 rounded-full border border-sky-500/20 font-mono">Legal Sentinel</span>
                 </div>
                 <h2 class="text-2xl md:text-4xl font-black text-white">
                     رادار و مجله هوشمند قوانین مهاجرتی و تمکن مالی
@@ -297,19 +394,19 @@
                     همه مقاصد
                 </button>
                 <button onclick="filterLandingRadar('Germany', this)" class="landing-filter-btn bg-slate-900 hover:bg-slate-800 text-slate-300 font-semibold text-xs px-4 py-2 rounded-xl border border-slate-800 transition">
-                    🇩🇪 آلمان
+                    آلمان
                 </button>
                 <button onclick="filterLandingRadar('Canada', this)" class="landing-filter-btn bg-slate-900 hover:bg-slate-800 text-slate-300 font-semibold text-xs px-4 py-2 rounded-xl border border-slate-800 transition">
-                    🇨🇦 کانادا
+                    کانادا
                 </button>
                 <button onclick="filterLandingRadar('France', this)" class="landing-filter-btn bg-slate-900 hover:bg-slate-800 text-slate-300 font-semibold text-xs px-4 py-2 rounded-xl border border-slate-800 transition">
-                    🇫🇷 فرانسه
+                    فرانسه
                 </button>
                 <button onclick="filterLandingRadar('Italy', this)" class="landing-filter-btn bg-slate-900 hover:bg-slate-800 text-slate-300 font-semibold text-xs px-4 py-2 rounded-xl border border-slate-800 transition">
-                    🇮🇹 ایتالیا
+                    ایتالیا
                 </button>
                 <button onclick="filterLandingRadar('United Kingdom', this)" class="landing-filter-btn bg-slate-900 hover:bg-slate-800 text-slate-300 font-semibold text-xs px-4 py-2 rounded-xl border border-slate-800 transition">
-                    🇬🇧 بریتانیا
+                    بریتانیا
                 </button>
             </div>
         </div>
@@ -322,25 +419,28 @@
                 <div class="space-y-3">
                     <div class="flex items-center justify-between gap-2">
                         <span class="text-xs font-bold px-3 py-1 rounded-xl bg-sky-500/10 text-sky-400 border border-sky-500/20">
-                            {% if item.country == "Germany" %}🇩🇪 آلمان
-                            {% elif item.country == "Canada" %}🇨🇦 کانادا
-                            {% elif item.country == "France" %}🇫🇷 فرانسه
-                            {% elif item.country == "Italy" %}🇮🇹 ایتالیا
-                            {% elif item.country == "United Kingdom" %}🇬🇧 بریتانیا
-                            {% else %}🌍 {{ item.country }}{% endif %}
+                            {% if item.country == "Germany" %}آلمان
+                            {% elif item.country == "Canada" %}کانادا
+                            {% elif item.country == "France" %}فرانسه
+                            {% elif item.country == "Italy" %}ایتالیا
+                            {% elif item.country == "United Kingdom" %}بریتانیا
+                            {% else %}{{ item.country }}{% endif %}
                         </span>
 
                         {% if "بحرانی" in item.impact_level %}
-                            <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-rose-500/10 text-rose-400 border border-rose-500/30">
-                                ⚠️ {{ item.impact_level }}
+                            <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-rose-500/10 text-rose-400 border border-rose-500/30 flex items-center gap-1">
+                                <span class="w-1.5 h-1.5 rounded-full bg-rose-400"></span>
+                                {{ item.impact_level }}
                             </span>
                         {% elif "مهم" in item.impact_level %}
-                            <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-amber-500/10 text-amber-400 border border-amber-500/30">
-                                ⚡ {{ item.impact_level }}
+                            <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-amber-500/10 text-amber-400 border border-amber-500/30 flex items-center gap-1">
+                                <span class="w-1.5 h-1.5 rounded-full bg-amber-400"></span>
+                                {{ item.impact_level }}
                             </span>
                         {% else %}
-                            <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-slate-800 text-slate-300 border border-slate-700">
-                                ℹ️ {{ item.impact_level }}
+                            <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-slate-800 text-slate-300 border border-slate-700 flex items-center gap-1">
+                                <span class="w-1.5 h-1.5 rounded-full bg-slate-400"></span>
+                                {{ item.impact_level }}
                             </span>
                         {% endif %}
                     </div>
@@ -350,7 +450,7 @@
                     </div>
 
                     <h3 class="text-base font-bold text-white leading-snug">
-                        <a href="/news/{{ item.id }}" class="hover:text-sky-300 transition">
+                        <a href="/news/{{ item.id }}" class="hover:text-sky-300 transition-colors">
                             {{ item.title }}
                         </a>
                     </h3>
@@ -361,15 +461,15 @@
 
                     {% if item.key_changes %}
                     <div class="bg-slate-950/70 p-3.5 rounded-2xl border border-slate-800/80 text-xs text-slate-200 whitespace-pre-line leading-relaxed">
-                        <span class="text-[10px] text-sky-400 font-bold block mb-1">📌 تغییرات کلیدی و مبالغ جدید:</span>
+                        <span class="text-[10px] text-sky-400 font-bold block mb-1">نکات کلیدی و مبالغ جدید:</span>
                         {{ item.key_changes }}
                     </div>
                     {% endif %}
                 </div>
 
                 <div class="pt-4 border-t border-slate-800/80 flex items-center justify-between text-xs">
-                    <span class="text-slate-400 truncate max-w-[170px]" title="{{ item.source_name }}">🏛️ {{ item.source_name }}</span>
-                    <a href="/news/{{ item.id }}" class="text-sky-400 hover:text-sky-300 font-bold flex items-center gap-1 transition">
+                    <span class="text-slate-400 truncate max-w-[170px]" title="{{ item.source_name }}">{{ item.source_name }}</span>
+                    <a href="/news/{{ item.id }}" class="text-sky-400 hover:text-sky-300 font-bold flex items-center gap-1 transition-colors">
                         تحلیل کامل <span>←</span>
                     </a>
                 </div>
@@ -397,12 +497,12 @@
                 <thead class="bg-slate-950 text-slate-400 border-b border-slate-800">
                     <tr>
                         <th class="p-5 font-bold">معیار مقایسه</th>
-                        <th class="p-5 font-black text-sky-400 bg-sky-950/20 border-r border-l border-sky-500/20">⚡ پلتفرم ApplyForge SaaS</th>
+                        <th class="p-5 font-black text-sky-400 bg-sky-950/20 border-r border-l border-sky-500/20">پلتفرم ApplyForge SaaS</th>
                         <th class="p-5 font-semibold text-slate-400">موسسات و وکلای سنتی مهاجرت</th>
                     </tr>
                 </thead>
                 <tbody class="divide-y divide-slate-800/70 text-slate-300">
-                    <tr class="hover:bg-slate-800/30 transition">
+                    <tr class="hover:bg-slate-800/30 transition-colors">
                         <td class="p-5 font-bold text-white">هزینه نهایی</td>
                         <td class="p-5 font-black text-emerald-400 bg-sky-950/10 border-r border-l border-sky-500/20">
                             ۵۰٪ تخفیف ویژه برای اولین پرونده (سپس تعرفه اقتصادی لایسنس)
@@ -411,7 +511,7 @@
                             بین ۳۰ الی ۱۰۰ میلیون تومان حق مشاوره و قرارداد
                         </td>
                     </tr>
-                    <tr class="hover:bg-slate-800/30 transition">
+                    <tr class="hover:bg-slate-800/30 transition-colors">
                         <td class="p-5 font-bold text-white">مدت زمان تحویل مدارک</td>
                         <td class="p-5 font-bold text-sky-400 bg-sky-950/10 border-r border-l border-sky-500/20">
                             کمتر از ۵ دقیقه به صورت آنی
@@ -420,7 +520,7 @@
                             بین ۱ تا ۳ ماه انتظار برای نگارش یک رزومه و انگیزه‌نامه معمولی
                         </td>
                     </tr>
-                    <tr class="hover:bg-slate-800/30 transition">
+                    <tr class="hover:bg-slate-800/30 transition-colors">
                         <td class="p-5 font-bold text-white">به‌روز بودن قوانین تمکن و سفارت</td>
                         <td class="p-5 font-bold text-sky-400 bg-sky-950/10 border-r border-l border-sky-500/20">
                             رصد روزانه و خودکار ساعت ۹ صبح از DAAD, IRCC, UKVI
@@ -429,7 +529,7 @@
                             متکی به حافظه شخصی و اطلاعات غالباً تاریخ‌گذشته
                         </td>
                     </tr>
-                    <tr class="hover:bg-slate-800/30 transition">
+                    <tr class="hover:bg-slate-800/30 transition-colors">
                         <td class="p-5 font-bold text-white">فرمت و کیفیت خروجی رزومه</td>
                         <td class="p-5 font-bold text-sky-400 bg-sky-950/10 border-r border-l border-sky-500/20">
                             سورس کامپایل‌پذیر LaTeX ModernCV + مارک‌داون استاندارد ATS
@@ -438,7 +538,7 @@
                             فایل‌های وُرد یا پی‌دی‌اف‌های قالب آماده Canava غیرقابل ویرایش
                         </td>
                     </tr>
-                    <tr class="hover:bg-slate-800/30 transition">
+                    <tr class="hover:bg-slate-800/30 transition-colors">
                         <td class="p-5 font-bold text-white">محدودیت دانشگاه و مقصد</td>
                         <td class="p-5 font-bold text-sky-400 bg-sky-950/10 border-r border-l border-sky-500/20">
                             تمامی دانشگاه‌ها و شهرهای دنیا بدون هیچ محدودیت
@@ -508,7 +608,9 @@
         <details class="bg-slate-900/80 p-6 rounded-2xl border border-slate-800 group" open>
             <summary class="font-bold text-white text-sm cursor-pointer list-none flex items-center justify-between">
                 <span>چگونه می‌توانم از ۵۰٪ تخفیف اولین پرونده خود استفاده کنم؟</span>
-                <span class="text-sky-400 text-lg group-open:rotate-180 transition-transform">▾</span>
+                <svg class="w-5 h-5 text-sky-400 group-open:rotate-180 transition-transform duration-200" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+                </svg>
             </summary>
             <p class="text-xs text-slate-300 leading-relaxed mt-4 pt-4 border-t border-slate-800/80">
                 تمامی متقاضیان در هنگام ثبت‌نام از ۵۰٪ تخفیف ویژه افتتاحیه برای ساخت اولین پرونده برخوردار می‌شوند. با تهیه کد لایسنس تخفیف‌دار و وارد کردن آن در بخش فعال‌سازی، حساب شما فوراً شارژ می‌گردد.
@@ -518,7 +620,9 @@
         <details class="bg-slate-900/80 p-6 rounded-2xl border border-slate-800 group">
             <summary class="font-bold text-white text-sm cursor-pointer list-none flex items-center justify-between">
                 <span>آیا رزومه LaTeX تولید شده استاندارد است و در Overleaf کامپایل می‌شود؟</span>
-                <span class="text-sky-400 text-lg group-open:rotate-180 transition-transform">▾</span>
+                <svg class="w-5 h-5 text-sky-400 group-open:rotate-180 transition-transform duration-200" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+                </svg>
             </summary>
             <p class="text-xs text-slate-300 leading-relaxed mt-4 pt-4 border-t border-slate-800/80">
                 بله، سورس تولید شده به فرمت کاملاً معتبر پکیج ModernCV است. تمام کاراکترهای ویژه به درستی اسکیپ شده و مستقیماً در Overleaf یا هر کامپایلر استاندارد لاتک خروجی PDF تمیز و بی‌نقص تولید می‌کند.
@@ -528,7 +632,9 @@
         <details class="bg-slate-900/80 p-6 rounded-2xl border border-slate-800 group">
             <summary class="font-bold text-white text-sm cursor-pointer list-none flex items-center justify-between">
                 <span>رادار قوانین مهاجرتی (Legal Sentinel) چگونه مبالغ تمکن را به‌روز نگه می‌دارد؟</span>
-                <span class="text-sky-400 text-lg group-open:rotate-180 transition-transform">▾</span>
+                <svg class="w-5 h-5 text-sky-400 group-open:rotate-180 transition-transform duration-200" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+                </svg>
             </summary>
             <p class="text-xs text-slate-300 leading-relaxed mt-4 pt-4 border-t border-slate-800/80">
                 این ایجنت به صورت خودکار هر روز راس ساعت ۹:۰۰ صبح مراجع رسمی از جمله وزارت امور خارجه آلمان (Auswärtiges Amt)، اداره مهاجرت کانادا (IRCC) و سازمان Campus France را اسکن کرده و مبالغ جدید حساب‌های مسدود (مثل افزایش رقم Sperrkonto به ۱۱,۹۰۴ یورو) را در سیستم ذخیره می‌کند.
@@ -538,7 +644,9 @@
         <details class="bg-slate-900/80 p-6 rounded-2xl border border-slate-800 group">
             <summary class="font-bold text-white text-sm cursor-pointer list-none flex items-center justify-between">
                 <span>اگر شرایط خاصی مانند اقامت کشور دیگر یا خانواده در مقصد داشته باشم چه می‌شود؟</span>
-                <span class="text-sky-400 text-lg group-open:rotate-180 transition-transform">▾</span>
+                <svg class="w-5 h-5 text-sky-400 group-open:rotate-180 transition-transform duration-200" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+                </svg>
             </summary>
             <p class="text-xs text-slate-300 leading-relaxed mt-4 pt-4 border-t border-slate-800/80">
                 در مرحله سوم ویزارد، بخشی برای ثبت شرایط خاص در نظر گرفته شده است. این اطلاعات توسط ایجنت حقوقی تحلیل شده و برای مسائلی مانند اثبات اسکان، دریافت نوبت سریع‌تر از سفارت در کشور ثالث و تعهدنامه مالی بستگان راهکار عملی پیشنهاد می‌دهد.
@@ -549,7 +657,7 @@
 
 <!-- Final CTA Section -->
 <section class="py-20 max-w-7xl mx-auto px-6">
-    <div class="bg-gradient-to-r from-sky-600/30 via-indigo-600/30 to-sky-600/20 p-10 md:p-16 rounded-3xl border border-sky-500/30 text-center space-y-6 shadow-2xl relative overflow-hidden">
+    <div class="bg-gradient-to-r from-sky-600/25 via-indigo-600/25 to-sky-600/15 p-10 md:p-16 rounded-3xl border border-sky-500/30 text-center space-y-6 shadow-2xl relative overflow-hidden backdrop-blur-xl">
         <h2 class="text-3xl md:text-5xl font-black text-white leading-tight">
             همین امروز مسیر اپلای و مهاجرت تحصیلی خود را دگرگون کنید
         </h2>
@@ -558,12 +666,18 @@
         </p>
         <div class="pt-4">
             {% if user %}
-                <a href="/wizard" class="bg-sky-500 hover:bg-sky-400 text-slate-950 font-black px-10 py-4 rounded-2xl text-sm transition-all shadow-xl shadow-sky-500/25 inline-flex items-center gap-2">
-                    <span>➕</span> ساخت فوری پرونده جدید
+                <a href="/wizard" class="bg-sky-500 hover:bg-sky-400 text-slate-950 font-black px-10 py-4 rounded-2xl text-sm transition-all shadow-xl shadow-sky-500/25 inline-flex items-center gap-2 hover:scale-[1.02]">
+                    <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" />
+                    </svg>
+                    ساخت فوری پرونده جدید
                 </a>
             {% else %}
-                <a href="/register" class="bg-sky-500 hover:bg-sky-400 text-slate-950 font-black px-10 py-4 rounded-2xl text-sm transition-all shadow-xl shadow-sky-500/25 inline-flex items-center gap-2">
-                    <span>🏷️</span> ثبت‌نام و دریافت ۵۰٪ تخفیف اولین پرونده
+                <a href="/register" class="bg-sky-500 hover:bg-sky-400 text-slate-950 font-black px-10 py-4 rounded-2xl text-sm transition-all shadow-xl shadow-sky-500/25 inline-flex items-center gap-2 hover:scale-[1.02]">
+                    <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M7 7h.01M7 3h5c.512 0 1.024.195 1.414.586l7 7a2 2 0 010 2.828l-7 7a2 2 0 01-2.828 0l-7-7A1.994 1.994 0 013 12V7a4 4 0 014-4z" />
+                    </svg>
+                    ثبت‌نام و دریافت ۵۰٪ تخفیف اولین پرونده
                 </a>
             {% endif %}
         </div>
@@ -573,6 +687,31 @@
 
 {% block scripts %}
 <script>
+    function updateGpaDemo(val) {
+        const gpa = parseFloat(val);
+        document.getElementById('demoGpaVal').innerText = gpa.toFixed(2);
+        
+        // Bavarian Formula: German = 1 + 3 * (20 - GPA) / (20 - 10)
+        let german = 1 + 3 * ((20 - gpa) / 10.0);
+        german = Math.max(1.0, Math.min(german, 4.0));
+        let germanLabel = 'Sehr Gut';
+        if (german > 1.5 && german <= 2.5) germanLabel = 'Gut';
+        else if (german > 2.5 && german <= 3.5) germanLabel = 'Befriedigend';
+        else if (german > 3.5) germanLabel = 'Ausreichend';
+        document.getElementById('demoGermanGrade').innerText = `${german.toFixed(2)} (${germanLabel})`;
+
+        // US WES Scale (Linear approximation)
+        let usGpa = 2.0 + 2.0 * ((gpa - 10.0) / 10.0);
+        usGpa = Math.max(2.0, Math.min(usGpa, 4.0));
+        document.getElementById('demoUsGrade').innerText = `${usGpa.toFixed(2)} / 4.0`;
+
+        // UK Honors
+        let uk = 'Lower Second (2:2)';
+        if (gpa >= 17.0) uk = 'First Class (1st)';
+        else if (gpa >= 15.0) uk = 'Upper Second (2:1)';
+        document.getElementById('demoUkGrade').innerText = uk;
+    }
+
     function filterLandingRadar(country, btn) {
         document.querySelectorAll('.landing-filter-btn').forEach(b => {
             b.className = 'landing-filter-btn bg-slate-900 hover:bg-slate-800 text-slate-300 font-semibold text-xs px-4 py-2 rounded-xl border border-slate-800 transition';
