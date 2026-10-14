@@ -13,7 +13,7 @@
         <form id="loginForm" class="space-y-4" onsubmit="handleLogin(event)">
             <div>
                 <label class="block text-xs font-bold text-slate-300 mb-1.5">ایمیل یا نام کاربری:</label>
-                <input type="text" id="email" required placeholder="ایمیل یا root" dir="ltr"
+                <input type="text" id="email" required placeholder="name@domain.com" dir="ltr"
                        class="w-full bg-slate-950 border border-slate-800 rounded-xl px-4 py-2.5 text-sm text-slate-200 focus:outline-none focus:border-sky-500 transition">
             </div>
 
@@ -31,12 +31,6 @@
             </button>
         </form>
 
-        <div class="mt-4 pt-4 border-t border-slate-800/80 text-center">
-            <button type="button" onclick="fillAdminCreds()" class="text-[11px] text-amber-400/90 hover:text-amber-300 font-medium flex items-center justify-center gap-1.5 mx-auto bg-amber-500/10 hover:bg-amber-500/20 px-3 py-1.5 rounded-lg border border-amber-500/20 transition">
-                <span>⚡ ورود سریع با حساب مدیر کل سیستم (root)</span>
-            </button>
-        </div>
-
         <p class="text-xs text-center text-slate-400 mt-6">
             حساب کاربری ندارید؟
             <a href="/register" class="text-sky-400 hover:underline font-bold">ثبت‌نام و استفاده از ۵۰٪ تخفیف اولین پرونده</a>
@@ -51,18 +45,13 @@
         const params = new URLSearchParams(window.location.search);
         const noticeBox = document.getElementById('adminNoticeBox');
         if (params.get('next') === '/admin') {
-            noticeBox.innerText = '🛡️ برای دسترسی به پنل مدیریت، لطفاً با حساب کاربری مدیر سیستم (root) وارد شوید.';
+            noticeBox.innerText = '🛡️ برای دسترسی به پنل مدیریت، لطفاً با حساب کاربری مدیر سیستم وارد شوید.';
             noticeBox.classList.remove('hidden');
         } else if (params.get('error') === 'admin_required') {
-            noticeBox.innerText = '⚠️ حساب شما سطح دسترسی مدیر را ندارد. لطفاً با حساب root وارد شوید.';
+            noticeBox.innerText = '⚠️ این حساب کاربری دسترسی لازم جهت ورود به پنل مدیریت را ندارد.';
             noticeBox.classList.remove('hidden');
         }
     });
-
-    function fillAdminCreds() {
-        document.getElementById('email').value = 'root';
-        document.getElementById('password').value = 'zoxfev-6mufhE-qecmav';
-    }
 
     async function handleLogin(e) {
         e.preventDefault();

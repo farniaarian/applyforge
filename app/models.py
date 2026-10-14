@@ -10,7 +10,7 @@ class User(Base):
     email = Column(String(255), unique=True, index=True, nullable=False)
     hashed_password = Column(String(255), nullable=False)
     role = Column(String(50), default="user")  # 'admin' یا 'user'
-    credits = Column(Integer, default=0)  # اعتبار پرونده (شروع بدون اعتبار هدیه؛ ۵۰٪ تخفیف اولین پرونده)
+    credits = Column(Integer, default=0)  # اعتبار پرونده
     created_at = Column(DateTime, default=datetime.utcnow)
 
     dossiers = relationship("Dossier", back_populates="owner", cascade="all, delete-orphan")
