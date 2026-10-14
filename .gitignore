@@ -22,5 +22,15 @@ storage/dossiers/
 .DS_Store
 Thumbs.db
 
-# Graphify cache
-graphify-out/cache/
+# Personal applicant files (Private)
+profile/
+applications/
+mentorship/
+intelligence/
+docs/
+tools/
+dashboard.html
+master_cv_general.tex
+
+# Graphify knowledge graph
+graphify-out/
